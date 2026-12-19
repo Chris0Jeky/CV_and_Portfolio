@@ -3,14 +3,15 @@
 Cristian Tcaci's static [portfolio](https://chris0jeky.github.io/CV_and_Portfolio/),
 with project case studies and three CV layouts.
 
-- [Portfolio entry point](Portfolio/portfolio.html) and [project case studies](Portfolio/projects/).
+- [Front page](index.html): how one person runs a fleet of agents, drawn from public pull requests.
+- [Portfolio](Portfolio/portfolio.html) and [project case studies](Portfolio/projects/).
 - CV layouts: [standard](CV/cv.html), [academic](CV/cv-academic.html), and
   [tabloid print](CV/cv-tabloid.html).
 
 ## Preview locally
 
 From the checkout root, run a local server on loopback, then open
-[http://127.0.0.1:8000/](http://127.0.0.1:8000/). The root page opens the portfolio.
+[http://127.0.0.1:8000/](http://127.0.0.1:8000/). The root page is the front page; it links to the portfolio and the CV.
 
 ```sh
 python -m http.server --bind 127.0.0.1 8000

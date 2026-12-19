@@ -42,7 +42,13 @@ CV (professional resume):
   CV/style.css                      ← CV styling
 
 ENTRY:
-  index.html                        ← Redirect to portfolio
+  index.html                        ← Front page: one person, a fleet of agents (sea chart of pull requests)
+  fleet/chart.js                    ← Draws the chart
+  fleet/page.js                     ← Everything else on the front page
+  fleet/style.css                   ← Front page styles, day and night
+  fleet/fleet.json, titles.json     ← Snapshot of public pull requests, read from GitHub on 19 December 2026;
+                                      the figures in index.html and the IdleHarbor count in
+                                      fleet/page.js come from the same reading, so change them together
 
 ARCHIVE (reference only — do not edit):
   Portfolio/archive/*               ← Previous versions
@@ -98,12 +104,15 @@ The portfolio uses a dark premium aesthetic. Preserve these principles:
 - **Animations**: Subtle, purposeful. No gratuitous motion. Respect `prefers-reduced-motion`.
 - **Spacing**: Consistent rhythm using CSS custom properties
 
+The front page (`index.html`, `fleet/`) is the exception: an engraved sea chart with its own day and night
+palettes in `fleet/style.css`, set in Newsreader and IBM Plex Sans. Keep it as it is when applying the rules above.
+
 When adding new visual elements, derive colors and spacing from existing custom properties. Never introduce a new color palette.
 
 ## CDN dependency rules
 
 Current CDN dependencies (do not remove without replacement):
-- Google Fonts (Inter, Space Grotesk, Lato, Montserrat)
+- Google Fonts (Inter, Space Grotesk, Lato, Montserrat, Newsreader, IBM Plex Sans)
 - Font Awesome 6.5.1
 - tsparticles
 - AOS (Animate On Scroll)
