@@ -25,20 +25,22 @@ const PLACES = {
 async function chart() {
   const fleet = await (await fetch(new URL("fleet.json", import.meta.url))).json();
   const canvas = $("sea"), card = $("card"), sheet = canvas.parentElement, range = $("date"), towns = $("towns"), tide = $("tide");
-  let titles = null, asked = null, held = "", tally = -1, pinned = null, pace = 1, at = 0, seen = false, frame = 0, before = 0;
+  let titles = null, asked = null, missed = false, opener = null, held = "", tally = -1, pinned = null, pace = 1, at = 0, seen = false, frame = 0, before = 0;
   const labels = [];
   let running = !still.matches, rest = 0, counts = [], pointer = null, over = -1, dayShown = "";
-  const wantTitles = () => asked ??= fetch(new URL("titles.json", import.meta.url)).then(r => r.json()).then(t => { titles = t; held = ""; }, () => {});
+  /** Load the titles once. After a failure only a click tries again, so that drawing never repeats the request. */
+  const wantTitles = (again = false) => missed && !again ? Promise.resolve()
+    : asked ??= fetch(new URL("titles.json", import.meta.url)).then(r => r.json()).then(t => { titles = t; missed = false; }, () => { asked = null; missed = true; });
   const art = createChart(canvas, fleet, {
     mark: showShip,
-    counts(c) { counts = c; labels.forEach((b, id) => { b.hidden = !c[id]; }); const n = c.reduce((a, b) => a + b); if (n !== tally) { tally = n; $("tally").textContent = number(n) + " in harbour"; } }
+    counts(c) { counts = c; labels.forEach((b, id) => { b.hidden = !c[id] && b !== document.activeElement; }); const n = c.reduce((a, b) => a + b); if (n !== tally) { tally = n; $("tally").textContent = number(n) + " in harbour"; } }
   });
   const LAST = art.last + DAY * 2;
   range.max = Math.ceil(LAST / 60); range.step = 6;
 
   fleet.ports.forEach((p, id) => {
     const li = make("li"), b = make("button", p.name);
-    b.type = "button"; b.setAttribute("aria-expanded", "false"); b.addEventListener("click", () => port(id, b));
+    b.type = "button"; b.setAttribute("aria-expanded", "false"); b.addEventListener("click", e => port(id, b, e.detail === 0));
     li.append(b); labels.push(b);
   });
   for (const id of [3, 0, 6, 1, 9, 2, 8, 4, 7, 5]) towns.append(labels[id].parentNode);   // Tab goes north to south
@@ -50,41 +52,46 @@ async function chart() {
     if (left < 10) { left = clamp(x - w / 2, 10, W - w - 10); y += (y + r + 24 + h > H ? -1 : 1) * (r + 12 + h / 2); }
     box.style.left = left + "px"; box.style.top = canvas.offsetTop + clamp(y - h / 2, 10, H - h - 10) + "px";
   }
-  function shut() { pinned = null; card.hidden = true; held = ""; card.classList.remove("pinned"); labels.forEach(b => b.setAttribute("aria-expanded", "false")); }
-  function closer(back) {
+  function shut() {                                 // focus goes back to the button that opened the card
+    const inside = card.contains(document.activeElement);
+    pinned = null; card.hidden = true; held = ""; card.classList.remove("pinned"); labels.forEach(b => b.setAttribute("aria-expanded", "false"));
+    if (inside) opener?.focus({preventScroll: true});
+  }
+  function closer() {
     const b = make("button", "×"); b.type = "button"; b.setAttribute("aria-label", "Close");
-    b.addEventListener("click", () => { shut(); art.pick(-1); redraw(); back?.focus(); }); return b;
+    b.addEventListener("click", () => { shut(); art.pick(-1); redraw(); opener?.focus({preventScroll: true}); }); return b;
   }
   const speak = () => { $("say").textContent = [...card.querySelectorAll("b, span")].map(e => e.textContent).join(". "); };
   function showShip(m) {
     if (!m) { if (pinned !== "port") shut(); return; }
     if (pinned === "port") return;
-    const key = m.i + (m.pinned ? "p" : "") + (titles ? "t" : "");
+    const key = m.i + (m.pinned ? "p" : "") + (titles ? "t" : missed ? "m" : "");
     if (key !== held) {
       held = key; wantTitles();
       const v = art.info(m.i), t = titles?.[m.i], known = v.port < 9, p = fleet.ports[v.port], repo = known ? p.id : t?.[2];
-      card.replaceChildren(make("b", !titles ? "Reading the log…" : t[1] || "Title not shown"),
+      card.replaceChildren(make("b", titles ? t[1] || "Title not shown" : missed ? "Title not available" : "Reading the log…"),
         make("span", `${known ? p.name : repo || "Other ports"}${t ? " #" + t[0] : ""}`),
         make("span", `${v.ok ? "Merged" : "Closed without merging"} ${date(v.end)}, ${number(v.size)} ${v.size === 1 ? "line" : "lines"} changed`));
       if (m.pinned) {
         if (t?.[1]) { const a = make("a", "Open it on GitHub"); a.target = "_blank"; a.rel = "noopener noreferrer"; a.href = `https://github.com/Chris0Jeky/${repo}/pull/${t[0]}`; card.append(a); }
-        card.append(closer($("pick")));
+        card.append(closer());
       }
       card.classList.toggle("pinned", m.pinned); card.hidden = false;
-      if (m.pinned && titles) speak();
+      if (m.pinned && (titles || missed)) speak();
     }
     place(card, m.x, m.y, m.r);
   }
-  function port(id, button) {
+  function port(id, button, keyed) {
     const was = button.getAttribute("aria-expanded") === "true";
     shut(); art.pick(-1);
     if (was) return redraw();
     const p = fleet.ports[id], q = art.ports[id];
-    pinned = "port"; button.setAttribute("aria-expanded", "true");
+    pinned = "port"; opener = button; button.setAttribute("aria-expanded", "true");
     card.replaceChildren(make("b", p.name), make("span", PLACES[p.id] || "Every other public repository, from research code to this site."), make("span", `${number(counts[id])} merged by ${date(Math.min(at, art.last))}`));
     if (PLACES[p.id]) { const a = make("a", "Open it on GitHub"); a.target = "_blank"; a.rel = "noopener noreferrer"; a.href = "https://github.com/Chris0Jeky/" + p.id; card.append(a); }
-    card.append(closer(button)); card.classList.add("pinned"); card.hidden = false;
+    card.append(closer()); card.classList.add("pinned"); card.hidden = false;
     speak(); place(card, q.tx, q.ty, q.R);
+    if (keyed) card.querySelector("a, button").focus({preventScroll: true});
   }
 
   // The date scale along the lower border: one bar a day.
@@ -112,18 +119,21 @@ async function chart() {
   }
   function fit() {
     const narrow = innerWidth <= 900, box = $("title").getBoundingClientRect(), s = sheet.getBoundingClientRect();
-    art.fit(narrow ? null : {x: box.left - s.left - 10, y: 0, w: box.width + 16, h: box.bottom - s.top + 14});
+    art.fit(narrow ? null : {x: box.left - s.left - 10, y: 0, w: box.width + 16, h: box.bottom - s.top + 14, words: $("title").querySelector(".count").getBoundingClientRect().bottom - s.top});
     const {w, small} = art.size;
     art.ports.forEach((p, id) => { const b = labels[id], half = b.offsetWidth / 2; b.style.left = clamp(p.tx, half + 2, w - half - 4) + "px"; b.style.top = p.ty + p.R + (small ? -2 : 0) + "px"; });
     if (pinned === "port") shut();
     redraw();
   }
+  function look() {                                 // the vessel under the pointer
+    over = art.near(pointer.x, pointer.y); art.hover(over); canvas.style.cursor = over >= 0 ? "pointer" : "";
+  }
   function tick(now) {
     frame = 0;
     const dt = Math.min(.05, (now - before) / 1000 || 0); before = now;
-    if (pointer && !pinned) { over = art.near(pointer.x, pointer.y); art.hover(over); canvas.style.cursor = over >= 0 ? "pointer" : ""; }
-    // The clock slows down while somebody is looking at one vessel.
-    const aim = art.picked >= 0 ? .05 : over >= 0 ? .1 : 1; pace += (aim - pace) * (1 - Math.exp(-5 * dt));
+    if (pointer && !pinned) look();
+    // The clock slows down under the pointer, and stops while a vessel's card is open.
+    const aim = art.picked >= 0 ? 0 : over >= 0 ? .1 : 1; pace += (aim - pace) * (1 - Math.exp(-5 * dt));
     if (at < art.last + DAY) at += dt * DAY * 1.2 * pace; else if ((rest += dt) > 14) { rest = 0; at = 0; }
     redraw(dt); wake();
   }
@@ -137,24 +147,24 @@ async function chart() {
   canvas.addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse") return;
     pointer = spot(e); wantTitles();
-    if (!running && !pinned) { over = art.near(pointer.x, pointer.y); art.hover(over); canvas.style.cursor = over >= 0 ? "pointer" : ""; redraw(); }
+    if (!running && !pinned) { look(); redraw(); }
   });
   canvas.addEventListener("pointerleave", () => { pointer = null; over = -1; art.hover(-1); if (!running) redraw(); });
   canvas.addEventListener("click", e => { const q = spot(e); choose(art.near(q.x, q.y, e.pointerType === "touch" ? 40 : 24)); });
   function choose(i) {
-    shut(); art.hover(-1); art.pick(i); pinned = i >= 0 ? "ship" : null;
-    if (i >= 0) wantTitles().then(() => { if (art.picked === i) redraw(); });
+    shut(); art.hover(-1); art.pick(i); pinned = i >= 0 ? "ship" : null; opener = $("pick");
+    if (i >= 0) wantTitles(true).then(() => { if (art.picked === i) redraw(); });
     redraw();
   }
   $("pick").addEventListener("click", async () => {
-    await wantTitles();
+    await wantTitles(true);
     const told = i => titles?.[i]?.[1] !== "";     // one with a title to read
     let i = art.any(told);
     if (i < 0) { at = 170 * DAY; redraw(); i = art.any(told); }
     choose(i);
     if (innerWidth <= 900) canvas.scrollIntoView({block: "center", behavior: still.matches ? "auto" : "smooth"});
   });
-  addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) { shut(); art.pick(-1); redraw(); } });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) { pointer = null; over = -1; shut(); art.hover(-1); art.pick(-1); redraw(); } });
   $("play").addEventListener("click", () => run(!running));
   range.addEventListener("input", () => { at = range.value * 60; rest = 0; if (pinned === "port") shut(); redraw(); });
   still.addEventListener("change", () => run(!still.matches));
@@ -305,4 +315,10 @@ function glyphs(fleet) {
 }
 
 label();
-chart().catch(e => console.error(e));
+chart().catch(e => {                                // no chart: show the still one, and say so
+  console.error(e);
+  const img = make("img", undefined, "still-chart");
+  img.src = new URL("chart-still.webp", import.meta.url); img.alt = "The chart as it stood on 30 September 2026, with 3,045 pull requests in harbour.";
+  $("sea").replaceWith(img); document.body.classList.add("chartless");
+  $("pick").replaceWith(make("p", "The moving chart could not load. This is how it stood on 30 September 2026."));
+});

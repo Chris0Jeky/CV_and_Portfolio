@@ -78,6 +78,9 @@ export function createChart(canvas, fleet, hooks) {
       }
     }
     rose = small ? {x: w * .2, y: h * .8, r: 42} : {x: w * .335, y: h * .8, r: clamp(h * .105, 60, 92)};
+    if (!small && quiet.words) {                      // on a short screen the compass stays below the words
+      const top = quiet.words + 14; rose.r = clamp((h - 12 - top) / 2, 34, rose.r); rose.y = min(max(rose.y, top + rose.r), h - rose.r - 10);
+    }
     keys = (small ? [[.43, .455, 7], [.36, .115, 5]] : [[.53, .545, 13], [.49, .93, 8], [.57, .19, 7]]).map(([x, y, r]) => [x * w, y * h, r]);
     sound();
   }

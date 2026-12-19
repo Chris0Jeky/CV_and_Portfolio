@@ -41,8 +41,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip:focus { top: 12px; }
 .source { margin-top: 28px; color: var(--muted); font-size: 15px; }
 
-/* Preview-only notes */
-
 .top { display: flex; align-items: baseline; gap: 12px 32px; padding: 16px var(--gap) 14px; }
 .top a { color: var(--text); text-decoration: none; }
 .top a:hover { text-decoration: underline; }
@@ -56,6 +54,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet { position: relative; height: clamp(600px, calc(100svh - 196px), 920px); overflow: hidden; }
 .frame { border: 1.5px solid var(--rule); outline: 1px solid var(--rule); outline-offset: 5px; }
 #sea { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+html:not(.js) #sea { display: none; }
 .still-chart { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: right; }
 .title { position: absolute; left: clamp(22px, 3vw, 48px); top: clamp(22px, 4.6vh, 54px); width: min(40%, 560px); pointer-events: none; }
 .title a, .title button { pointer-events: auto; }
@@ -67,7 +66,10 @@ h1 { font-size: clamp(44px, 5.7vw, 88px); line-height: .98; letter-spacing: -.03
 .acts button:hover { background: var(--note); border-color: var(--note); }
 html:not(.js) :is(.acts button, .rail, .dial, .try, .track, .clockface) { display: none; }
 .towns button { position: absolute; min-height: 24px; padding: 3px 4px; transform: translateX(-50%); border: 0; background: none; color: var(--text); font: 500 15px/1.1 var(--serif); white-space: nowrap; text-shadow: 0 0 3px var(--land), 0 0 3px var(--land), 0 0 5px var(--land), 0 0 7px var(--land); }
-.towns button[hidden] { display: none; }
+.towns button[hidden] { display: block; visibility: hidden; }   /* keeps its width, so it can be placed */
+.chartless .rail { display: none; }
+.chartless [data-port] canvas { visibility: hidden; }
+.chartless .acts p { max-width: 17em; margin: 0; background: var(--sea); font-size: 15px; }
 .towns button:hover, .towns button[aria-expanded="true"] { text-decoration: underline; text-decoration-color: var(--note); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .card { position: absolute; z-index: 3; width: min(310px, calc(100% - 24px)); padding: 14px 16px 15px; border: 1.5px solid var(--note); background: var(--panel); font-size: 15px; line-height: 1.45; pointer-events: none; }
 .card.pinned { pointer-events: auto; }
@@ -207,7 +209,7 @@ footer p { margin-top: 8px; max-width: 92ch; font-size: 15px; color: var(--muted
 
 @media (max-width: 900px) {
   .sheet { height: auto; display: flex; flex-direction: column; }
-  .still-chart { height: 680px; }
+  .still-chart { position: relative; display: block; height: 680px; object-position: 62%; }
   .title { position: relative; left: 0; top: 0; order: -1; width: auto; padding: 26px 18px 24px; background: var(--sea); border-bottom: 1.5px solid var(--rule); z-index: 2; }
   #sea { position: relative; inset: auto; height: 680px; }
   .towns { position: absolute; left: 0; right: 0; bottom: 0; height: 680px; pointer-events: none; }
