@@ -30,10 +30,10 @@ async function chart() {
   let running = !still.matches, rest = 0, counts = [], pointer = null, over = -1, dayShown = "";
   /** Load the titles once. After a failure only a click tries again, so that drawing never repeats the request. */
   const wantTitles = (again = false) => missed && !again ? Promise.resolve()
-    : asked ??= fetch(new URL("titles.json", import.meta.url)).then(r => r.json()).then(t => { titles = t; missed = false; }, () => { asked = null; missed = true; });
+    : asked ??= fetch(new URL("titles.json", import.meta.url)).then(r => r.json()).then(t => { titles = t; missed = false; }, () => { asked = null; missed = true; }).then(() => { if (!running) redraw(); });
   const art = createChart(canvas, fleet, {
     mark: showShip,
-    counts(c) { counts = c; labels.forEach((b, id) => { b.hidden = !c[id] && b !== document.activeElement; }); const n = c.reduce((a, b) => a + b); if (n !== tally) { tally = n; $("tally").textContent = number(n) + " in harbour"; } }
+    counts(c) { counts = c; labels.forEach((b, id) => { b.hidden = !c[id] && b !== document.activeElement && !(pinned === "port" && b === opener); }); const n = c.reduce((a, b) => a + b); if (n !== tally) { tally = n; $("tally").textContent = number(n) + " in harbour"; } }
   });
   const LAST = art.last + DAY * 2;
   range.max = Math.ceil(LAST / 60); range.step = 6;
@@ -133,7 +133,7 @@ async function chart() {
     const dt = Math.min(.05, (now - before) / 1000 || 0); before = now;
     if (pointer && !pinned) look();
     // The clock slows down under the pointer, and stops while a vessel's card is open.
-    const aim = art.picked >= 0 ? 0 : over >= 0 ? .1 : 1; pace += (aim - pace) * (1 - Math.exp(-5 * dt));
+    if (art.picked >= 0) pace = 0; else pace += ((over >= 0 ? .1 : 1) - pace) * (1 - Math.exp(-5 * dt));
     if (at < art.last + DAY) at += dt * DAY * 1.2 * pace; else if ((rest += dt) > 14) { rest = 0; at = 0; }
     redraw(dt); wake();
   }
@@ -150,10 +150,9 @@ async function chart() {
     if (!running && !pinned) { look(); redraw(); }
   });
   canvas.addEventListener("pointerleave", () => { pointer = null; over = -1; art.hover(-1); if (!running) redraw(); });
-  canvas.addEventListener("click", e => { const q = spot(e); choose(art.near(q.x, q.y, e.pointerType === "touch" ? 40 : 24)); });
+  canvas.addEventListener("click", e => { const q = spot(e), i = art.near(q.x, q.y, e.pointerType === "touch" ? 40 : 24); if (i >= 0) wantTitles(true); choose(i); });
   function choose(i) {
     shut(); art.hover(-1); art.pick(i); pinned = i >= 0 ? "ship" : null; opener = $("pick");
-    if (i >= 0) wantTitles(true).then(() => { if (art.picked === i) redraw(); });
     redraw();
   }
   $("pick").addEventListener("click", async () => {
@@ -318,7 +317,8 @@ label();
 chart().catch(e => {                                // no chart: show the still one, and say so
   console.error(e);
   const img = make("img", undefined, "still-chart");
-  img.src = new URL("chart-still.webp", import.meta.url); img.alt = "The chart as it stood on 30 September 2026, with 3,045 pull requests in harbour.";
+  const show = () => { img.src = new URL(night() ? "chart-still-night.webp" : "chart-still.webp", import.meta.url); };
+  show(); repaint.push(show); img.alt = "The chart as it stood on 30 September 2026, with 3,045 pull requests in harbour.";
   $("sea").replaceWith(img); document.body.classList.add("chartless");
   $("pick").replaceWith(make("p", "The moving chart could not load. This is how it stood on 30 September 2026."));
 });
