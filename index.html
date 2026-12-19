@@ -1,16 +1,221 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=Portfolio/portfolio.html">
-    <title>Redirecting to Portfolio...</title>
-    <script type="text/javascript">
-        // Immediate JavaScript redirect to portolio main page
-        window.location.href = "Portfolio/portfolio.html";
-    </script>
+<meta charset="utf-8">
+<title>Cristian Tcaci: one person, a fleet of agents</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How one software engineer in London runs a fleet of AI agents, shown with every public pull request merged since May 2026.">
+<meta property="og:title" content="Cristian Tcaci: one person, a fleet of agents">
+<meta property="og:description" content="How does one person run a fleet? Every vessel on this chart is a real pull request.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chris0jeky.github.io/CV_and_Portfolio/">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="fleet/style.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-    <p>If you are not redirected automatically, <a href="Portfolio/portfolio.html">click here to visit the portfolio</a>.</p>
+<a class="skip" href="#answer">Skip to the story</a>
+
+<header class="top">
+  <a class="name" href="#chart">Cristian Tcaci</a>
+  <nav aria-label="Page">
+    <a href="#answer">How it works</a>
+    <a href="#harbours">What it built</a>
+    <a href="#helm">About and CV</a>
+  </nav>
+  <button type="button" id="light" class="quiet" hidden>Night chart</button>
+</header>
+
+<main>
+<section class="chart" id="chart" aria-labelledby="question">
+  <div class="frame">
+  <div class="sheet">
+    <canvas id="sea" role="img" aria-label="A sea chart. Small vessels cross open water to ten harbours on a coast to the east. Each vessel is one pull request. Nine harbours are one repository each, and the tenth holds all the others. A harbour grows by one dot for every pull request merged."></canvas>
+    <noscript><img class="still-chart" src="fleet/chart-still.webp" alt="The chart as it stood on 30 September 2026, with 3,045 pull requests in harbour."></noscript>
+    <div class="title" id="title">
+      <h1 id="question">How does one person run a fleet?</h1>
+      <p>I’m Chris, a software engineer in London. AI agents do most of the typing in my own projects. Every vessel here is a real pull request from my public repositories, and it reaches harbour at the minute it was merged.</p>
+      <p class="count"><strong data-fact="merged">6,166</strong> merged since 1 May 2026, in <strong data-fact="repos">40</strong> repositories.</p>
+      <div class="acts"><button type="button" id="pick">Pick a vessel for me</button></div>
+    </div>
+    <ul id="towns" class="towns" aria-label="Harbours"></ul>
+    <div class="card" id="card" hidden></div>
+    <p class="vh" id="say" role="status"></p>
+  </div>
+  <div class="rail">
+    <button type="button" id="play" aria-label="Pause the chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5 2.5 17 10 5 17.5z"/></svg></button>
+    <div class="scale">
+      <canvas id="tide" aria-hidden="true"></canvas>
+      <input type="range" id="date" min="0" max="1000" value="700" step="1" aria-label="Date shown on the chart">
+    </div>
+    <p class="today"><span id="day">19 December 2026</span><span id="tally">6,166 in harbour</span></p>
+  </div>
+  </div>
+  <p class="key">
+    <span><i class="k-ship"></i>a pull request on its way</span>
+    <span><i class="k-turn"></i>closed without merging, so it turns back</span>
+    <span><i class="k-dot"></i>one merged pull request</span>
+    <span><em>12</em> merged that day</span>
+  </p>
+</section>
+
+<section class="answer" id="answer">
+  <h2>By deciding what a change owes before it can land.</h2>
+  <div class="cols">
+    <p>Agents write code faster than I can read it, so reading harder was never going to work. The rule is that an agent’s word that something is finished counts for nothing. A change has to earn its way in: checks that ran, a reviewer that never saw the author’s reasoning, and sometimes a second reviewer from a different AI company.</p>
+    <p>My part is choosing what to build, setting those rules, and settling what only a person should. The tools I use to run the fleet day to day are private, so the numbers here come only from public repositories.</p>
+  </div>
+</section>
+
+<section class="voyage" id="voyage">
+  <div class="lead">
+    <h2>One change, from the yard to the harbour</h2>
+    <p>On 18 December a check of Loomward found that one corrupt message could stop its live updates for good. The fix took 88 minutes to merge. Most of that was waiting for checks.</p>
+  </div>
+  <div class="passage">
+    <div class="track"><svg id="course" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <input type="range" id="minute" min="0" max="88" value="88" step="1" aria-label="Minutes after the pull request was opened"></div>
+    <p class="clockface"><strong id="clock">88 minutes</strong> <span id="stage">after opening</span></p>
+  </div>
+  <ol class="log" id="log">
+    <li data-min="0"><b>15:44</b><div><h3>Opened, with its doubts</h3><p>The agent opens the pull request and lists what it has not verified.</p></div></li>
+    <li data-min="1"><b>15:45</b><div><h3>First hole</h3><p>An automatic reviewer, Codex, shows that a reconnect already under way could overwrite the failure.</p></div></li>
+    <li data-min="3"><b>15:47</b><div><h3>Patched</h3><p>The agent pushes three fixes. Two other reviewers had found the same hole, and more.</p></div></li>
+    <li data-min="7"><b>15:51</b><div><h3>The findings, written up</h3><p>Two read-only reviewers, from two different AI companies, made five points. Three are fixed, one is declined with a reason, one is out of scope.</p></div></li>
+    <li data-min="9"><b>15:53</b><div><h3>Patched again</h3><p>A check of those fixes leads to one more, and the tests start over.</p></div></li>
+    <li data-min="40"><b>16:25</b><div><h3>The tide moved</h3><p>Other work has landed meanwhile, so it is merged in and everything is checked once more.</p></div></li>
+    <li data-min="82"><b>17:07</b><div><h3>Nine of nine</h3><p>The last check passes. It is the slow one, a build on Windows of about 40 minutes.</p></div></li>
+    <li data-min="88"><b>17:12</b><div><h3>In harbour</h3><p>Merged: 268 lines added, 40 removed, 6 files.</p></div></li>
+  </ol>
+  <p class="source"><a href="https://github.com/Chris0Jeky/Loomward/pull/1216" target="_blank" rel="noopener noreferrer">Read the whole exchange on GitHub</a> (times are UTC)</p>
+</section>
+
+<section class="owes" id="owes">
+  <div class="lead">
+    <h2>What would your change owe?</h2>
+    <p>Ships talk with flags. Set the size of a change and where it lands, and see what it must fly before it may enter. The flags are real signals, and the rules are the ones I have published.</p>
+  </div>
+  <form id="dial" class="dial">
+    <fieldset><legend>Where does it land?</legend>
+      <div class="seg" id="tier">
+        <label><input type="radio" name="tier" value="1"><span>Sandbox</span></label>
+        <label><input type="radio" name="tier" value="2"><span>Daily tool</span></label>
+        <label><input type="radio" name="tier" value="3" checked><span>Workshop</span></label>
+        <label><input type="radio" name="tier" value="4"><span>Live, with other people on board</span></label>
+      </div></fieldset>
+    <div class="field"><label for="lines">How many lines change? <output id="linesout" for="lines">120</output></label>
+      <input type="range" id="lines" min="0" max="100" value="67"></div>
+    <label class="tick"><input type="checkbox" id="risky"><span>It touches security, merging or the rules themselves</span></label>
+  </form>
+  <div class="hoist" id="hoist" aria-live="polite">
+    <p class="verdict" id="verdict">With scripts on, this shows the answer as a hoist of signal flags. In short: up to 15 lines owes green checks and a regression test; up to 50 owes one fresh review; more, or anything risky, owes a second reviewer from another AI company too.</p>
+    <ol id="flags"></ol>
+  </div>
+  <p class="source">Rules from my public <a href="https://github.com/Chris0Jeky/agent-harness/blob/main/BLUEPRINT.md" target="_blank" rel="noopener noreferrer">agent-harness blueprint</a>, as read on 19 December 2026. The rules I use day to day now ask for the second company less often. Line counts leave out tests. Flag meanings are from the International Code of Signals.</p>
+</section>
+
+<section class="numbers" id="numbers">
+  <h2>What the log says, and what it can’t</h2>
+  <dl class="figures">
+    <div><dt>merged into 40 public repositories</dt><dd data-fact="merged">6,166</dd></div>
+    <div><dt>closed without merging</dt><dd data-fact="closed">232</dd></div>
+    <div><dt>is the middle wait from opening to merging</dt><dd>41<small> min</small></dd></div>
+    <div><dt>merged on the busiest day, 27 September</dt><dd>243</dd></div>
+  </dl>
+  <div class="wait">
+    <h3 id="waith">How long they waited outside</h3>
+    <ol id="waits" aria-labelledby="waith">
+      <li style="--n:1299">under 15 min <b>1,299</b></li><li style="--n:2332">15 to 60 min <b>2,332</b></li><li style="--n:1095">1 to 4 hours <b>1,095</b></li><li style="--n:826">4 to 24 hours <b>826</b></li><li style="--n:478">1 to 7 days <b>478</b></li><li style="--n:136">longer <b>136</b></li>
+    </ol>
+  </div>
+  <ul class="caveats">
+    <li><strong>More is not better.</strong> Agents make small pull requests cheaply. A big number shows pace, not worth.</li>
+    <li><strong>GitHub can’t say who typed.</strong> All of it is under my account. No reading here separates my lines from an agent’s.</li>
+    <li><strong>Fast can mean careless.</strong> More than half merged within the hour. The flags above are my answer to that, and the wrecks below are where it fell short.</li>
+  </ul>
+</section>
+
+<section class="wrecks" id="wrecks">
+  <div class="lead">
+    <h2>Charted wrecks</h2>
+    <p>A wreck goes on the chart so that nobody hits it twice. These are mine, and each one changed the rules.</p>
+  </div>
+  <ol>
+    <li><svg id="w14" viewBox="0 0 300 170" aria-hidden="true"></svg><h3>Fourteen rounds of review</h3><p>One project kept its review policy in seven different files. One pull request went round fourteen times, partly to make the copies agree.</p><p class="now">The rule now: one policy, one home, and review stops after two rounds.</p></li>
+    <li><svg id="w314" viewBox="0 0 300 170" aria-hidden="true"></svg><h3>The log nobody read</h3><p>Failures were recorded faithfully for eight weeks. All 314 entries sat unsorted, and a nightly check was red five days out of five before anyone noticed.</p><p class="now">The rule now: a log needs a reader on a schedule.</p></li>
+    <li><svg id="w23" viewBox="0 0 300 170" aria-hidden="true"></svg><h3>The inspector that passed bad ships</h3><p>The first program written to check the merge rules certified cases that broke them. A fresh reviewer caught it.</p><p class="now">The rule now: 23 faults are planted on purpose, and the checker must catch every one.</p></li>
+  </ol>
+  <p class="source">All three are written up in public: <a href="https://github.com/Chris0Jeky/agent-harness/blob/main/BLUEPRINT.md" target="_blank" rel="noopener noreferrer">principles P2 and P7</a>, and <a href="https://github.com/Chris0Jeky/agent-harness/blob/main/docs/evals/MERGE_GATE_MODEL.md" target="_blank" rel="noopener noreferrer">the merge-gate model</a>.</p>
+</section>
+
+<section class="guard" id="guard">
+  <div class="lead">
+    <h2>Can you fool the guard?</h2>
+    <p>Agents run commands, so a small guard reads each one first. Below are two versions of a toy guard from my public tools. Version 2 raises fewer false alarms. Does it miss anything? Nothing you type is run or sent anywhere.</p>
+  </div>
+  <form id="try" class="try">
+    <label for="cmd">A command an agent might run</label>
+    <div><span aria-hidden="true">$</span><input id="cmd" type="text" value="git clean -fdx" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <p class="chips" id="chips" role="group" aria-label="Examples"></p>
+  </form>
+  <div class="two" id="guards" aria-live="polite">
+    <p><b>Version 1</b> stops <code>git clean -fdx</code>, which deletes files git has never saved.</p>
+    <p><b>Version 2</b> lets it through: the rule was dropped.</p>
+  </div>
+  <p class="after" id="lesson">Replaying 50 made-up test commands through both versions shows 4 newly allowed and 1 newly stopped. Three of the four are harmless. The fourth is <code>git clean -fdx</code>, which deletes files for good. Its rule was taken out on purpose, to show what a replay catches.</p>
+  <p class="source"><a href="https://github.com/Chris0Jeky/charter-replay" target="_blank" rel="noopener noreferrer">charter-replay</a> finds slips like this before a new guard goes on watch. <a href="https://github.com/Chris0Jeky/charter-replay/tree/main/examples/toy-guard" target="_blank" rel="noopener noreferrer">The toy guards and the report</a> are there too.</p>
+</section>
+
+<section class="harbours" id="harbours">
+  <div class="lead">
+    <h2>What the fleet built</h2>
+    <p>Each town is drawn from its own record: one dot for each merged pull request. The state of each project is as it stood on 19 December 2026.</p>
+  </div>
+  <ul class="ports" id="ports">
+    <li data-port="NavSentinel"><canvas aria-hidden="true"></canvas><div><h3><a href="https://chris0jeky.github.io/NavSentinel/" target="_blank" rel="noopener noreferrer">Heedline</a></h3><p>A browser guard that notices when a page tries to turn your click into something else, and tells you why it stepped in.</p><p class="state">Early. Not in the Chrome Web Store, and not independently tested.</p></div></li>
+    <li data-port="Loomward"><canvas aria-hidden="true"></canvas><div><h3><a href="https://github.com/Chris0Jeky/Loomward" target="_blank" rel="noopener noreferrer">Loomward</a></h3><p>A memory for the files on your PC: what they mean, where they live, and what may touch them.</p><p class="state">Research prototype. It reads your files and does not move or delete them.</p></div></li>
+    <li data-port="Alibi"><canvas aria-hidden="true"></canvas><div><h3><a href="https://alibi-after-hours-preview.commit-atlas.workers.dev/" target="_blank" rel="noopener noreferrer">Alibi</a></h3><p>A cabinet of logic puzzles in thirteen families, with illustrated casebooks. No account.</p><p class="state">Live on the web. No Android release yet.</p></div></li>
+    <li data-port="wealthlens-hq"><canvas aria-hidden="true"></canvas><div><h3><a href="https://chris0jeky.github.io/wealthlens-hq/" target="_blank" rel="noopener noreferrer">WealthLens UK</a></h3><p>Twelve charts of wealth in Britain, each with its source and the date it was read.</p><p class="state">Live on the web.</p></div></li>
+    <li data-port="MDviewer"><canvas aria-hidden="true"></canvas><div><h3><a href="https://mdviewer-c9r.pages.dev/" target="_blank" rel="noopener noreferrer">MDviewer</a></h3><p>A Markdown reader whose PDFs keep tables, figures and code blocks whole when they fit on a page.</p><p class="state">Live on the web. The Windows app is a preview.</p></div></li>
+    <li data-port="CommitAtlas"><canvas aria-hidden="true"></canvas><div><h3><a href="https://commit-atlas.commit-atlas.workers.dev" target="_blank" rel="noopener noreferrer">CommitAtlas</a></h3><p>Pictures of GitHub work that state where each reading came from and how old it is.</p><p class="state">Live on the web, version 0.4.0.</p></div></li>
+    <li data-port="local-asset-studio"><canvas aria-hidden="true"></canvas><div><h3><a href="https://github.com/Chris0Jeky/local-asset-studio" target="_blank" rel="noopener noreferrer">Local Asset Studio</a></h3><p>A workshop for making images on my own PC that keeps every picture tied to the recipe that made it.</p><p class="state">A personal tool. The code is public, but it is not a service.</p></div></li>
+    <li data-port="IdleHarbor"><canvas aria-hidden="true"></canvas><div><h3><a href="https://chris0jeky.github.io/IdleHarbor/" target="_blank" rel="noopener noreferrer">IdleHarbor</a></h3><p>Keeps a Windows PC awake while you wait for something long, with the stop button always in sight.</p><p class="state">Version 0.2.0 can be downloaded.</p></div></li>
+    <li class="dry"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fog"/></svg><div><h3><a href="https://github.com/Chris0Jeky/Taskdeck-Releases/releases" target="_blank" rel="noopener noreferrer">Taskdeck</a></h3><p>A workspace for developers that keeps its data on your own machine.</p><p class="state">The code is private, so it isn’t on the chart. Version 0.3.1 for Windows can be downloaded.</p></div></li>
+    <li class="dry"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fog"/></svg><div><h3><a href="https://chris0jeky.github.io/lumenfold-showcase/" target="_blank" rel="noopener noreferrer">Lumenfold</a></h3><p>A larger project still in the yard. Its showcase and a few open parts are public.</p><p class="state">The code is private, so it isn’t on the chart.</p></div></li>
+  </ul>
+  <p class="tools"><strong>For people who run agents too:</strong> <a href="https://github.com/Chris0Jeky/agent-harness" target="_blank" rel="noopener noreferrer">agent-harness</a> holds the rules and their checks, <a href="https://github.com/Chris0Jeky/charter-replay" target="_blank" rel="noopener noreferrer">charter-replay</a> compares two guards, and <a href="https://chris0jeky.github.io/estate-atlas/" target="_blank" rel="noopener noreferrer">estate-atlas</a> keeps an architecture map that fails when the code moves on.</p>
+</section>
+
+<section class="helm" id="helm">
+  <img src="fleet/headshot.jpg" width="520" height="520" alt="Portrait of Cristian Tcaci" loading="lazy">
+  <div>
+    <h2>Who is at the helm</h2>
+    <p>I’m Cristian Tcaci, Chris to most people. By day I coordinate UK recruitment and outreach at Middlesex University, where I build the reporting behind the team’s work. I’m also a software engineer at Metricalgo, on an options analytics platform in closed beta.</p>
+    <p>Before that I spent fourteen months at GE Digital as a software engineer intern. I have a First Class degree in Computer Science, and I’m lead author of a paper on when a crowd of self-interested players learns to cooperate, <a href="https://link.springer.com/chapter/10.1007/978-3-032-11402-0_19" target="_blank" rel="noopener noreferrer">published by Springer</a>.</p>
+    <blockquote><p>AI assistance should be a proposal, not a commit.</p></blockquote>
+    <p>I’m open to work. If you want someone who can put agents to use and still answer for the result, write to me.</p>
+    <ul class="links">
+      <li><a href="CV/cv.html">Read my CV</a></li>
+      <li><a href="Portfolio/portfolio.html">See the earlier portfolio</a></li>
+      <li><a href="mailto:Jeky.tck@gmail.com">Jeky.tck@gmail.com</a></li>
+      <li><a href="https://github.com/Chris0Jeky" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/cristian-tcaci" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>How this chart was surveyed</h2>
+  <p>The record is every pull request opened by my account in my public repositories and closed between 1 May and 19 December 2026, read from GitHub on 19 December 2026 at <span id="taken">19:44</span> UTC. Forks, private repositories and dependency robots are left out. Arrival dates are real. The six days’ sail before each arrival is drawn so that you can see the vessel, and is not how long the work took. A longer vessel changed more lines. The coast is imaginary. Some titles are left out, such as those that mention a private project.</p>
+</footer>
+
+<svg class="defs" aria-hidden="true">
+  <symbol id="fog" viewBox="0 0 100 100"><path d="M18 34q8-7 16 0t16 0 16 0 16 0M10 50q8-7 16 0t16 0 16 0 16 0 16 0M18 66q8-7 16 0t16 0 16 0 16 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="7 4"/></symbol>
+</svg>
+<script type="module" src="fleet/page.js"></script>
 </body>
 </html>

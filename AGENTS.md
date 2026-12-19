@@ -42,7 +42,12 @@ CV (professional resume):
   CV/style.css                      ← CV styling
 
 ENTRY:
-  index.html                        ← Redirect to portfolio
+  index.html                        ← Front page: one person, a fleet of agents (sea chart of pull requests)
+  fleet/chart.js                    ← Draws the chart
+  fleet/page.js                     ← Everything else on the front page
+  fleet/style.css                   ← Front page styles, day and night
+  fleet/fleet.json, titles.json     ← Snapshot of public pull requests, read from GitHub on 19 December 2026;
+                                      the figures in index.html come from the same reading, so change them together
 
 ARCHIVE (reference only — do not edit):
   Portfolio/archive/*               ← Previous versions
