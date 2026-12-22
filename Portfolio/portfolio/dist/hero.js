@@ -235,9 +235,9 @@ function ProposalCard(_ref2) {
     kind: "add"
   }, "+ building:"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+   - taskdeck     # work platform \xB7 v0.3.0"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "+   - taskdeck     # work platform \xB7 v0.3.1"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+   - navsentinel  # browser security"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "+   - heedline     # browser security"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
   }, "+   - local-asset-studio")), /*#__PURE__*/React.createElement("div", {
     style: {

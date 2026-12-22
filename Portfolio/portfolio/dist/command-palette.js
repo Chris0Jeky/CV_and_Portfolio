@@ -106,12 +106,12 @@ window.CommandPalette = function CommandPalette() {
       }
     }, {
       kind: 'open',
-      label: 'open · taskdeck repo',
-      hint: 'github',
+      label: 'open · taskdeck download',
+      hint: 'windows',
       action: function action() {
         var _window$PortfolioPuls3;
-        (_window$PortfolioPuls3 = window.PortfolioPulse) === null || _window$PortfolioPuls3 === void 0 || _window$PortfolioPuls3.project('taskdeck', 'repo');
-        window.open('https://github.com/Chris0Jeky/Taskdeck', '_blank');
+        (_window$PortfolioPuls3 = window.PortfolioPulse) === null || _window$PortfolioPuls3 === void 0 || _window$PortfolioPuls3.project('taskdeck', 'site');
+        window.open('https://github.com/Chris0Jeky/Taskdeck-Releases/releases/latest', '_blank');
       }
     }, {
       kind: 'open',
@@ -124,7 +124,7 @@ window.CommandPalette = function CommandPalette() {
       }
     }, {
       kind: 'open',
-      label: 'open · navsentinel repo',
+      label: 'open · heedline repo',
       hint: 'github',
       action: function action() {
         var _window$PortfolioPuls5;

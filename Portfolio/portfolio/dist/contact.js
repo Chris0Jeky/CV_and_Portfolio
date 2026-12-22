@@ -132,11 +132,12 @@ window.Contact = function Contact() {
       project: 'wealthlens'
     }
   }), /*#__PURE__*/React.createElement(ContactRow, {
-    label: "Repo \xB7 Taskdeck",
-    value: "github.com/Chris0Jeky/Taskdeck",
-    href: "https://github.com/Chris0Jeky/Taskdeck",
+    label: "App \xB7 Taskdeck",
+    value: "github.com/Chris0Jeky/Taskdeck-Releases",
+    href: "https://github.com/Chris0Jeky/Taskdeck-Releases/releases/latest",
     pb: {
-      project: 'taskdeck'
+      project: 'taskdeck',
+      link: 'site'
     }
   }), /*#__PURE__*/React.createElement(ContactRow, {
     label: "Repo \xB7 NPDL",
@@ -146,7 +147,7 @@ window.Contact = function Contact() {
       project: 'npdl'
     }
   }), /*#__PURE__*/React.createElement(ContactRow, {
-    label: "Repo \xB7 NavSentinel",
+    label: "Repo \xB7 Heedline",
     value: "github.com/Chris0Jeky/NavSentinel",
     href: "https://github.com/Chris0Jeky/NavSentinel",
     pb: {
@@ -243,7 +244,7 @@ function ContactRow(_ref) {
     rel: "noopener",
     "data-pb-contact": pb.contact,
     "data-pb-project": pb.project,
-    "data-pb-link": pb.project ? 'repo' : undefined,
+    "data-pb-link": pb.project ? pb.link || 'repo' : undefined,
     style: {
       display: 'grid',
       gridTemplateColumns: '120px 1fr 30px',
@@ -289,7 +290,6 @@ window.Colophon = function Colophon() {
     push('boot', 'tcaci.io v5 mounted · paper: ok · ink: ok');
     push('ok', 'fonts loaded (newsreader, ibm plex, caveat)');
     push('ok', 'no ad trackers · first-party beta usage stats: see the Beta pill');
-    push('ok', 'wealthlens data pipeline: 10/10 datasets fresh');
     push('info', 'visitor: anonymous · respect: assumed');
 
     // Track section visibility

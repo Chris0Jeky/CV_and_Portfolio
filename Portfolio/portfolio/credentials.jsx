@@ -31,7 +31,7 @@ window.Credentials = function Credentials() {
 
           {/* Publication */}
           <div style={{ padding: 32, borderRight: '1px solid var(--rule)', position: 'relative' }}>
-            <div className="label" style={{ marginBottom: 14 }}>In press · indexed</div>
+            <div className="label" style={{ marginBottom: 14 }}>Springer · indexed</div>
             <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--rouge)', letterSpacing: '0.15em', marginBottom: 4 }}>PUBLICATION</div>
             <h3 style={{ fontFamily: 'var(--serif)', fontSize: 24, margin: '0 0 8px',
               fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.1 }}>
