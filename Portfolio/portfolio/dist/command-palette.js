@@ -65,6 +65,13 @@ window.CommandPalette = function CommandPalette() {
       }
     }, {
       kind: 'nav',
+      label: 'go to · one principle, seven tools',
+      hint: '§02.75',
+      action: function action() {
+        return location.hash = '#thread';
+      }
+    }, {
+      kind: 'nav',
       label: 'go to · projects',
       hint: '§03',
       action: function action() {

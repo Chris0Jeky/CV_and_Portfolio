@@ -31,14 +31,20 @@ window.Projects = function Projects() {
     kicker: "Catalogue raisonn\xE9",
     title: "Selected work."
   }), /*#__PURE__*/React.createElement(MetricalgoFeature, null), /*#__PURE__*/React.createElement("div", {
+    id: "feature-taskdeck",
+    className: "feature-anchor",
     style: {
       marginTop: 64
     }
   }, /*#__PURE__*/React.createElement(TaskdeckFeature, null)), /*#__PURE__*/React.createElement("div", {
+    id: "feature-workshop",
+    className: "feature-anchor",
     style: {
       marginTop: 64
     }
   }, /*#__PURE__*/React.createElement(WorkshopFeature, null)), /*#__PURE__*/React.createElement("div", {
+    id: "feature-heedline",
+    className: "feature-anchor",
     style: {
       marginTop: 64
     }
@@ -107,12 +113,6 @@ var TASKDECK_GPS = [{
   body: 'Every external destination disclosed. Local telemetry rejects user content by default.'
 }];
 var CATALOG = [{
-  num: '049',
-  name: 'local-asset-studio',
-  cat: 'creative · local GPU pipeline',
-  stack: 'Python · ComfyUI · Windows on ROCm · 16 GB GPU',
-  desc: 'Image, video and 3D generation on one GPU shared with a local LLM. Each graph is checked against the installed node schema and admitted only when measured Windows commit headroom allows it; a GPU lease lets the LLM loader take the card. A measured VRAM reserve took one route from 17.7 s to about 1 s per step, and SDXL decode spill fell from 3.7 GB to under 0.2 GB. Results export to Krita, Godot and Blender.'
-}, {
   num: '045',
   name: 'Alibi',
   cat: 'game · offline-first PWA · live',

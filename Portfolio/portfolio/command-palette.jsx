@@ -21,6 +21,7 @@ window.CommandPalette = function CommandPalette() {
     { kind: 'nav', label: 'go to · about',       hint: '§01',   action: () => location.hash = '#about' },
     { kind: 'nav', label: 'go to · experience',  hint: '§02',   action: () => location.hash = '#experience' },
     { kind: 'nav', label: 'go to · credentials', hint: '§02.5', action: () => location.hash = '#credentials' },
+    { kind: 'nav', label: 'go to · one principle, seven tools', hint: '§02.75', action: () => location.hash = '#thread' },
     { kind: 'nav', label: 'go to · projects',    hint: '§03',   action: () => location.hash = '#projects' },
     { kind: 'nav', label: 'go to · skills',      hint: '§04',   action: () => location.hash = '#skills' },
     { kind: 'nav', label: 'go to · contact',     hint: '§05',   action: () => location.hash = '#contact' },

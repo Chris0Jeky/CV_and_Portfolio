@@ -7,7 +7,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* global React, ReactDOM, Masthead, Hero, About, Experience, ByTheNumbers, Credentials, Projects, Skills, Contact, Colophon, CommandPalette, DoomEasterEgg, YokaiSurvivors */
+/* global React, ReactDOM, Masthead, Hero, About, Experience, ByTheNumbers, Credentials, CommonThread, Projects, Skills, Contact, Colophon, CommandPalette, DoomEasterEgg, YokaiSurvivors */
 var _React = React,
   useState = _React.useState,
   useEffect = _React.useEffect,
@@ -101,6 +101,18 @@ function App() {
       return setPrintMode(false);
     }, 2400);
   });
+
+  // The sections do not exist until React draws them, so a link such as #projects needs a second look.
+  // Focus moves too, so that Tab carries on from there.
+  useEffect(function () {
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    target.scrollIntoView();
+    target.tabIndex = -1;
+    target.focus({
+      preventScroll: true
+    });
+  }, []);
   return /*#__PURE__*/React.createElement("div", {
     id: "top",
     style: {
@@ -127,6 +139,6 @@ function App() {
       letterSpacing: '-0.04em',
       animation: 'shake 0.15s linear infinite'
     }
-  }, "\u2605 PRESS RUN \u2605")), /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(CommandPalette, null), /*#__PURE__*/React.createElement(DoomEasterEgg, null), /*#__PURE__*/React.createElement(YokaiSurvivors, null), /*#__PURE__*/React.createElement(Masthead, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(About, null), /*#__PURE__*/React.createElement(Experience, null), /*#__PURE__*/React.createElement(ByTheNumbers, null), /*#__PURE__*/React.createElement(Credentials, null), /*#__PURE__*/React.createElement(Projects, null), /*#__PURE__*/React.createElement(Skills, null), /*#__PURE__*/React.createElement(Contact, null), /*#__PURE__*/React.createElement(Colophon, null));
+  }, "\u2605 PRESS RUN \u2605")), /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(CommandPalette, null), /*#__PURE__*/React.createElement(DoomEasterEgg, null), /*#__PURE__*/React.createElement(YokaiSurvivors, null), /*#__PURE__*/React.createElement(Masthead, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(About, null), /*#__PURE__*/React.createElement(Experience, null), /*#__PURE__*/React.createElement(ByTheNumbers, null), /*#__PURE__*/React.createElement(Credentials, null), /*#__PURE__*/React.createElement(CommonThread, null), /*#__PURE__*/React.createElement(Projects, null), /*#__PURE__*/React.createElement(Skills, null), /*#__PURE__*/React.createElement(Contact, null), /*#__PURE__*/React.createElement(Colophon, null));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));

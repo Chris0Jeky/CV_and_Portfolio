@@ -1,4 +1,4 @@
-/* global React, ReactDOM, Masthead, Hero, About, Experience, ByTheNumbers, Credentials, Projects, Skills, Contact, Colophon, CommandPalette, DoomEasterEgg, YokaiSurvivors */
+/* global React, ReactDOM, Masthead, Hero, About, Experience, ByTheNumbers, Credentials, CommonThread, Projects, Skills, Contact, Colophon, CommandPalette, DoomEasterEgg, YokaiSurvivors */
 const { useState, useEffect, useRef } = React;
 
 function Nav() {
@@ -54,6 +54,16 @@ function App() {
     setTimeout(() => setPrintMode(false), 2400);
   });
 
+  // The sections do not exist until React draws them, so a link such as #projects needs a second look.
+  // Focus moves too, so that Tab carries on from there.
+  useEffect(() => {
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    target.scrollIntoView();
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }, []);
+
   return (
     <div id="top" style={{
       filter: printMode ? 'invert(1) hue-rotate(180deg)' : 'none',
@@ -84,6 +94,7 @@ function App() {
       <Experience/>
       <ByTheNumbers/>
       <Credentials/>
+      <CommonThread/>
       <Projects/>
       <Skills/>
       <Contact/>

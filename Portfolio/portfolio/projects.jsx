@@ -11,17 +11,17 @@ window.Projects = function Projects() {
         <MetricalgoFeature />
 
         {/* Featured: Taskdeck */}
-        <div style={{ marginTop: 64 }}>
+        <div id="feature-taskdeck" className="feature-anchor" style={{ marginTop: 64 }}>
           <TaskdeckFeature />
         </div>
 
         {/* Featured: the workshop (public agent-operations tools) */}
-        <div style={{ marginTop: 64 }}>
+        <div id="feature-workshop" className="feature-anchor" style={{ marginTop: 64 }}>
           <WorkshopFeature />
         </div>
 
         {/* Featured: NavSentinel with CDS demo */}
-        <div style={{ marginTop: 64 }}>
+        <div id="feature-heedline" className="feature-anchor" style={{ marginTop: 64 }}>
           <NavSentinelFeature />
         </div>
 
@@ -61,8 +61,6 @@ const TASKDECK_GPS = [
 
 
 const CATALOG = [
-{ num: '049', name: 'local-asset-studio', cat: 'creative · local GPU pipeline', stack: 'Python · ComfyUI · Windows on ROCm · 16 GB GPU',
-  desc: 'Image, video and 3D generation on one GPU shared with a local LLM. Each graph is checked against the installed node schema and admitted only when measured Windows commit headroom allows it; a GPU lease lets the LLM loader take the card. A measured VRAM reserve took one route from 17.7 s to about 1 s per step, and SDXL decode spill fell from 3.7 GB to under 0.2 GB. Results export to Krita, Godot and Blender.' },
 { num: '045', name: 'Alibi', cat: 'game · offline-first PWA · live', stack: 'JavaScript · PWA · Cloudflare',
   desc: 'An illustrated puzzle cabinet: hundreds of logic puzzles across thirteen families, mystery casebooks and a small house to wander, with device-local saves. No account, no subscription, no lives and no always-on connection.',
   links: [{ label: 'play', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/Alibi' }] },
