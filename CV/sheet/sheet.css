@@ -1,0 +1,76 @@
+/* The CV as one sheet of the portfolio: same paper, ink, red and typefaces. Phone first, then desk, then A4. */
+:root {
+  --paper: #f4f1ea; --ink: #161514; --ink-2: #2a2723; --ink-dim: #5a554d; --rule: #1a1817; --rouge: #b8301f; --soft: #d9b3a8;
+  --serif: Newsreader, "Times New Roman", serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--serif); }
+main { max-width: 900px; margin: 0 auto; padding: 28px 18px 56px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+header { border-bottom: 2px solid var(--rule); padding-bottom: 14px; }
+h1 { font: 400 46px/.95 var(--serif); letter-spacing: -.028em; }
+h1 em { font-weight: 300; color: var(--rouge); margin-right: .1em; }
+.contact { display: flex; flex-direction: column; margin-top: 14px; font: 400 15px/1.75 var(--sans); color: var(--ink-2); }
+.intro { margin-top: 18px; font-size: 21px; line-height: 1.4; }
+.intro em { color: var(--rouge); }
+
+/* The strip: four jobs overlap, so show them to scale. */
+.strip { margin: 26px 0 4px; }
+.strip ol { list-style: none; }
+.strip li { position: relative; height: 21px; }
+.strip b { position: absolute; top: 6px; height: 9px; background: var(--rouge); }
+.strip b.past { background: var(--ink-dim); }
+.strip b.part { background: var(--soft); }
+.strip u { position: absolute; inset: 0 0 0 auto; background: var(--rouge); }
+.strip span { position: absolute; top: 0; font: 400 12px/21px var(--sans); white-space: nowrap; color: var(--ink-2); padding: 0 6px; }
+.years { position: relative; height: 18px; border-top: 1px solid var(--rule); }
+.years i { position: absolute; font: 400 11px/18px var(--mono); color: var(--ink-dim); padding-left: 4px; border-left: 1px solid var(--rule); }
+
+section { margin-top: 30px; }
+h2 { font: 400 27px/1.1 var(--serif); letter-spacing: -.015em; border-top: 1px solid var(--rule); padding-top: 9px; }
+article { margin-top: 16px; }
+.when { font: 500 13px/1.5 var(--mono); letter-spacing: -.02em; white-space: nowrap; color: var(--rouge); }
+.when small { font: 400 13px/1.5 var(--sans); color: var(--ink-dim); margin-left: 10px; }
+h3 { font: 600 19px/1.25 var(--serif); }
+h3 span { font-weight: 400; font-style: italic; color: var(--ink-2); }
+h3 span::before { content: "· "; font-style: normal; }
+.lead { margin-top: 5px; font-weight: 500; }
+ul { margin: 5px 0 0 17px; }
+li { margin-top: 3px; }
+article li::marker { color: var(--rouge); }
+.stack { margin-top: 5px; font: 400 14px/1.45 var(--sans); color: var(--ink-dim); }
+dt { margin-top: 11px; font: 500 14px/1.5 var(--sans); }
+
+@media (min-width: 720px) {
+  main { padding: 56px 40px 80px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; }
+  h1 { font-size: 68px; }
+  .contact { text-align: right; margin: 0; }
+  .intro { font-size: 24px; max-width: 34em; }
+  article, dl { display: grid; grid-template-columns: 184px 1fr; }
+  .when { padding-top: 3px; }
+  .when small { display: block; margin: 0; }
+  dt { margin-top: 5px; } dd { margin-top: 3px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 15mm 13mm; }
+  body { background: #fff; font-size: 9.7pt; line-height: 1.36; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { max-width: none; padding: 0; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 7pt; }
+  h1 { font-size: 33pt; }
+  .contact { text-align: right; margin: 0; font-size: 8.4pt; line-height: 1.45; }
+  .intro { margin-top: 9pt; font-size: 12.4pt; line-height: 1.32; max-width: none; }
+  .strip { margin: 11pt 0 0; }
+  .strip li { height: 11.5pt; } .strip b { top: 3.4pt; height: 5pt; } .strip span { font-size: 7.6pt; line-height: 11.5pt; }
+  .years { height: 10pt; } .years i { font-size: 7pt; line-height: 11pt; }
+  section { margin-top: 12pt; }
+  h2 { font-size: 15pt; padding-top: 5pt; break-after: avoid; }
+  article, dl { display: grid; grid-template-columns: 37mm 1fr; margin-top: 7pt; }
+  article { break-inside: avoid; }
+  .when { font-size: 7.8pt; padding-top: 2pt; } .when small { display: block; margin: 0; font-size: 7.8pt; }
+  h3 { font-size: 11pt; } .lead { margin-top: 2pt; } ul { margin: 2pt 0 0 10pt; } li { margin-top: 1.2pt; }
+  .stack { font-size: 7.9pt; margin-top: 2pt; }
+  dt { font-size: 8.4pt; margin-top: 2pt; } dd { margin-top: 1pt; }
+  a { text-decoration: none; }
+}
