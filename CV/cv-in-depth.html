@@ -17,7 +17,7 @@
 </div><address><span>London, UK</span><a href="mailto:Jeky.tck@gmail.com">Jeky.tck@gmail.com</a><a href="https://www.linkedin.com/in/cristian-tcaci/">linkedin.com/in/cristian-tcaci</a><a href="https://github.com/Chris0Jeky">github.com/Chris0Jeky</a><a href="https://chris0jeky.github.io/CV_and_Portfolio/">chris0jeky.github.io/CV_and_Portfolio</a></address></header>
 <h2 style="--dot:var(--magenta)"><i>01</i> <b>//</b> Profile</h2><p class="profile">Software engineer in London. At Metricalgo, an options analytics platform, I built the AI research assistant for the closed beta and work on the backtest engine and its data path. At Middlesex University I built the outreach team’s reporting and data pipelines, and at DeliveraSoft I work directly with small-business clients. Outside work I build my own systems most evenings and weekends. First Class Honours in Computer Science, lead author of a Springer conference paper, software engineering placement at GE Digital.</p>
 <ul class="nums">
-<li style="--dot:var(--magenta)"><strong>1 in 138</strong>popular sites raised a false alarm in a May 2026 test of Heedline, my browser guard</li>
+<li style="--dot:var(--magenta)"><strong>44 → 86</strong>schema migrations applied in the Taskdeck v0.3.0 upgrade with existing data intact</li>
 <li style="--dot:var(--cyan)"><strong>641,327 states</strong>checked in an executable model of my merge process; 23 seeded defects all caught</li>
 <li style="--dot:var(--yellow)"><strong>3.7 → 0.2 GB</strong>GPU memory spill when decoding SDXL images, before and after a fix, September 2026</li>
 <li style="--dot:var(--green)"><strong>72 products</strong>given automatic Nmap port checks on AWS deployments at GE Digital</li>
@@ -60,9 +60,9 @@
 <li>Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines, using Nmap, Bash and Groovy, over months of research, trials, implementation and adjustment. Each fresh deployment’s open ports are checked against a per-product allow-list, and an unexpected port fails the build. Telling ephemeral-port noise from real exposure was most of the work, done with DevOps engineers and security architects.</li>
 </ul></article>
 <h2 style="--dot:var(--green)"><i>03</i> <b>//</b> Selected systems</h2>
-<article class="sys"><p class="tag" style="--dot:var(--cyan)">Product / local-first work platform</p><h3>Taskdeck</h3><p class="mono">.NET 8 · Vue 3 · SQLite · MCP · v0.3.1 beta</p><p>Turns a pasted email or a loose note into a drafted change to your board, shown as a diff. Changes wait for your approval, unless you give an agent a direct key; those are recorded and can be undone. The backend has four layers, and architecture tests fail the build when one imports what it should not.</p></article><div class="two">
-<article class="sys"><p class="tag" style="--dot:var(--magenta)">Security / browser extension</p><h3>Heedline</h3><p class="mono">TypeScript · Chrome MV3 · pre-alpha</p><p>First called NavSentinel. Scores clicks and password forms for signs of deception, on your own machine; it looks nothing up online. It can stop a risky click, usually asks about a risky password form, and shows its reasons.</p></article>
-<article class="sys"><p class="tag" style="--dot:var(--yellow)">Creative / local GPU pipeline</p><h3>Local Asset Studio</h3><p class="mono">Python · ComfyUI · one 16 GB GPU</p><p>Makes pictures and 3D on my own PC and keeps the recipe beside each one. Made and accepted are separate marks, and an agent cannot give the second. Two launcher flags took one route from 17.7 s to about 1 s per step.</p></article>
+<article class="sys"><p class="tag" style="--dot:var(--cyan)">Product / local-first work platform</p><h3>Taskdeck</h3><p class="mono">.NET 8 · Vue 3 · SQLite · MCP · v0.3.1 beta · the hub my other tools plug into</p><p>Notes from the app, the editor extension and MCP clients all enter through one intake service; an architecture test fails if any other code builds a capture. A client can send an operation id with a capture, stored with a digest of the request, so a retried call from my phone lands once and the same id with a different body is rejected. In-app chat runs on my own tool-calling loop, and anything it wants to change becomes a proposal. Approving one pins its revision and applying it runs under an idempotency key. An agent changes a board directly only if you give it a key for that; those changes are recorded and can be undone.</p></article><div class="two">
+<article class="sys"><p class="tag" style="--dot:var(--magenta)">Security / browser extension</p><h3>Heedline</h3><p class="mono">TypeScript · Chrome MV3 · pre-alpha</p><p>First called NavSentinel. Scores clicks for signs of deception before they navigate. A main-world script patches window.open and form submission; an isolated-world controller weighs about a dozen signals, such as viewport coverage, invisible-but-clickable layers and retargeting between pointerdown and click. A script in the page cannot replace location.assign, so the service worker rolls back cross-site script redirects after commit, under eight explicit conditions. A May 2026 test raised one false alarm across the 138 Tranco top-200 sites that loaded.</p></article>
+<article class="sys"><p class="tag" style="--dot:var(--yellow)">Creative / local GPU pipeline</p><h3>Local Asset Studio</h3><p class="mono">Python · ComfyUI · Windows on ROCm · 16 GB GPU</p><p>Image, video and 3D generation on one GPU shared with a local LLM. Large jobs were failing, and GPU memory was not the cause: Windows refuses allocations once committed memory reaches RAM plus page file. With the memory check switched on, a large job is refused unless 32 GiB of that is free. Two launcher flags took one route from 17.7 s to about 1 s per step. In September 2026 a fix cut the memory spill when decoding SDXL images from 3.7 GB to under 0.2 GB. Results go to Krita and Godot, and Blender scripts build some of the props.</p></article>
 </div>
 <article class="sys"><p class="tag" style="--dot:var(--green)">Research / simulated trading</p><h3>Open Trading Lab</h3><p class="mono">Python · runs offline · private code</p><p>My own independent research into one question: which decisions improve when a trader gets a better tool, a different model or more practice? Rules and language models trade on invented prices. Cheap rules are tested first, and every choice can be replayed. Simulation only: no broker, no real orders, and no claim about future performance. I plan to use it for my work at Metricalgo; so far it stands alone.</p></article><p class="line"><b>Also shipped</b> developer-lens (GitHub history review under a written data charter) · Alibi (offline puzzle app; a solver checks for one answer where the puzzle family allows it) · WealthLens (sourced charts on UK wealth inequality) · estate-atlas (architecture kept as data and checked against git) · charter-replay (compares two versions of a safety rule).</p><p class="line"><b>Main tools</b> C# and .NET, Python, TypeScript, JavaScript, Vue, React, SQL, SQLite, MySQL, Git, GitHub Actions; Windows and Linux.</p><div class="two last"><div>
 <h2 style="--dot:var(--magenta)"><i>04</i> <b>//</b> Education &amp; research</h2><p><strong>Middlesex University</strong>: BSc (Hons) Computer Science with Industrial Placement, <strong>First Class Honours</strong>, 2025.</p><p><strong class="u">“Navigating the N-Person Prisoners’ Dilemma: From the Tragic Valley to the Collaborative Hill”</strong>, Tcaci and Huyck, <em>Artificial Intelligence XLII</em> (SGAI-AI 2025), Springer. Lead author; I presented it at the conference.</p>
@@ -105,6 +105,26 @@
 <li class="edge" aria-hidden="true"><span>rendered</span></li>
 <li class="box "><strong>Bundle + manifest</strong><span>deck, dashboard, Word; hashes</span></li>
 </ol><p class="cap">Other exports join at the findings step. A doctor command names any file changed since the build.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--cyan)">Taskdeck · capture to applied change</h3>
+<ol class="">
+<li class="box "><strong>Sources</strong><span>web, VS Code, MCP clients</span></li>
+<li class="edge" aria-hidden="true"><span>op id</span></li>
+<li class="box rule"><strong>Intake service</strong><span>refuses a reused key with a different body</span></li>
+<li class="edge" aria-hidden="true"><span>queued</span></li>
+<li class="box store"><strong>Capture</strong><span>three separate state axes</span></li>
+<li class="edge" aria-hidden="true"><span>text</span></li>
+<li class="box "><strong>Triage + chat</strong><span>tool loop; quota and kill switch</span></li>
+</ol>
+<ol class="cont">
+<li class="edge" aria-hidden="true"><span>tool calls</span></li>
+<li class="box "><strong>Proposal</strong><span>keyed operations, source quotes</span></li>
+<li class="edge" aria-hidden="true"><span>pinned</span></li>
+<li class="box rule"><strong>Approve, apply</strong><span>409 if the proposal changed after review</span></li>
+<li class="edge" aria-hidden="true"><span>same txn</span></li>
+<li class="box store"><strong>Audit + feed</strong><span>actor via key; rowid order</span></li>
+<li class="edge" aria-hidden="true"><span>events</span></li>
+<li class="box "><strong>Consumers</strong><span>signed webhooks; my console checks the signature</span></li>
+</ol><p class="cap">A capture keeps three states apart: what I decided about it, how processing went, and what was done with it.</p></section>
 <section class="flow"><h3 class="tag" style="--dot:var(--magenta)">Development pipeline · issue to merge</h3>
 <ol class="">
 <li class="box "><strong>Intake</strong><span>issues, review findings, phone requests</span></li>
@@ -117,6 +137,30 @@
 <li class="edge" aria-hidden="true"><span>merged</span></li>
 <li class="box "><strong>Main</strong><span>only what passed</span></li>
 </ol><p class="cap">A separate executable model of the merge process: all 641,327 reachable states checked, 23 of 23 seeded defects caught.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--magenta)">Heedline · one click</h3>
+<ol class="">
+<li class="box "><strong>Page</strong><span>trusted click or page script</span></li>
+<li class="edge" aria-hidden="true"><span>capture</span></li>
+<li class="box "><strong>Main-world guard</strong><span>window.open, submit, clipboard</span></li>
+<li class="edge" aria-hidden="true"><span>port</span></li>
+<li class="box "><strong>Controller</strong><span>isolated world, click context</span></li>
+<li class="edge" aria-hidden="true"><span>signals</span></li>
+<li class="box rule"><strong>Scoring</strong><span>blocks a covered or retargeted click</span></li>
+<li class="edge" aria-hidden="true"><span>verdict</span></li>
+<li class="box "><strong>Service worker</strong><span>rollback, state in session storage</span></li>
+</ol><p class="cap">Signals are scored on gradients and escalate when several combine. On one test page, an overlay tuned to sit just under a threshold still scored.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--cyan)">Local Asset Studio · one generation job</h3>
+<ol class="">
+<li class="box "><strong>UI or MCP</strong><span>prepare, approve ticket, run</span></li>
+<li class="edge" aria-hidden="true"><span>graph</span></li>
+<li class="box rule"><strong>Admission</strong><span>refuses a large job when Windows memory is short</span></li>
+<li class="edge" aria-hidden="true"><span>intent</span></li>
+<li class="box store"><strong>Job record</strong><span>uncertain if reply is lost</span></li>
+<li class="edge" aria-hidden="true"><span>/prompt</span></li>
+<li class="box "><strong>ComfyUI backend</strong><span>separate checkout for Qwen-Image 2.1 and MOSS-Image</span></li>
+<li class="edge" aria-hidden="true"><span>history</span></li>
+<li class="box "><strong>Outputs</strong><span>receipts; files for Krita and Godot</span></li>
+</ol><p class="cap">The local LLM loader takes the GPU through a lease; the studio stops its own idle backend and waits until the lease ends.</p></section>
 <section class="flow"><h3 class="tag" style="--dot:var(--green)">Open Trading Lab · one simulated decision</h3>
 <ol class="">
 <li class="box "><strong>Market</strong><span>invented prices</span></li>
