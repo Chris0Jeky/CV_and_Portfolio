@@ -36,10 +36,10 @@ PORTFOLIO (main interactive site):
   Portfolio/projects/project-detail.css ← Shared case study styles
 
 CV (professional resume):
-  CV/cv.html                        ← Standard web CV
-  CV/cv-tabloid.html                ← Print-optimized tabloid
+  CV/cv.html                        ← Standard CV; jobs on both CVs keep the same words
+  CV/cv-tabloid.html                ← Retired: sends the reader to cv.html
   CV/cv-academic.html               ← Academic variant
-  CV/style.css                      ← CV styling
+  CV/style.css                      ← Both CVs: phone, desk and two A4 pages
 
 ENTRY:
   index.html                        ← Front page: one person, a fleet of agents (sea chart of pull requests)

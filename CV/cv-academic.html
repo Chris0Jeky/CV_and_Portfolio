@@ -1,337 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cristian Tcaci - Academic CV</title>
-    <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman:wght@400;700&family=Georgia:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* Academic CV Style - Clean, Professional, Minimal */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 11pt;
-            line-height: 1.5;
-            color: #000;
-            background: white;
-            max-width: 8.5in;
-            margin: 0 auto;
-            padding: 0.75in;
-        }
-        
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #000;
-            padding-bottom: 15px;
-        }
-        
-        .header h1 {
-            font-size: 24pt;
-            font-weight: 700;
-            margin-bottom: 5px;
-            letter-spacing: 1px;
-        }
-        
-        .contact-line {
-            font-size: 10pt;
-            color: #333;
-            margin-top: 5px;
-        }
-        
-        .contact-line a {
-            color: #333;
-            text-decoration: none;
-        }
-        
-        .contact-line a:hover {
-            text-decoration: underline;
-        }
-        
-        /* Section Headers */
-        h2 {
-            font-size: 14pt;
-            font-weight: 700;
-            margin-top: 20px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 1px solid #000;
-            padding-bottom: 3px;
-        }
-        
-        /* Profile Section */
-        .profile {
-            margin-bottom: 20px;
-            text-align: justify;
-            font-style: italic;
-        }
-        
-        /* Education Section */
-        .education-entry {
-            margin-bottom: 15px;
-        }
-        
-        .education-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 5px;
-        }
-        
-        .degree-title {
-            font-weight: 700;
-        }
-        
-        .date-range {
-            font-style: italic;
-            font-size: 10pt;
-        }
-        
-        .thesis-info {
-            margin-left: 20px;
-            margin-top: 5px;
-        }
-        
-        .thesis-title {
-            font-style: italic;
-        }
-        
-        /* Experience Entries */
-        .experience-entry {
-            margin-bottom: 15px;
-        }
-        
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 5px;
-        }
-        
-        .position-title {
-            font-weight: 700;
-        }
-        
-        .company-location {
-            font-style: italic;
-        }
-        
-        ul {
-            margin-left: 20px;
-            margin-top: 5px;
-        }
-        
-        li {
-            margin-bottom: 4px;
-        }
-        
-        /* Projects Section */
-        .project-entry {
-            margin-bottom: 10px;
-        }
-        
-        .project-title {
-            font-weight: 700;
-            display: inline;
-        }
-        
-        .project-tech {
-            font-style: italic;
-            display: inline;
-        }
-        
-        /* Skills Section */
-        .skills-grid {
-            margin-top: 10px;
-        }
-        
-        .skill-category {
-            margin-bottom: 5px;
-        }
-        
-        .skill-category strong {
-            font-weight: 700;
-        }
-        
-        /* Publications Section */
-        .publication-entry {
-            margin-bottom: 10px;
-            padding-left: 20px;
-            text-indent: -20px;
-        }
-        
-        /* Awards Section */
-        .award-entry {
-            margin-bottom: 8px;
-        }
-        
-        .award-title {
-            font-weight: 700;
-        }
-        
-        /* Print Styles */
-        @media print {
-            body {
-                margin: 0;
-                padding: 0.5in;
-                font-size: 10.5pt;
-            }
-            
-            h2 {
-                page-break-after: avoid;
-            }
-            
-            .experience-entry, .education-entry {
-                page-break-inside: avoid;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristian Tcaci, academic CV</title>
+<meta name="description" content="Academic CV of Cristian Tcaci: multi-agent reinforcement learning, and software engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="header">
-        <h1>CRISTIAN TCACI</h1>
-        <div class="contact-line">
-            London • <a href="mailto:Jeky.tck@gmail.com">Jeky.tck@gmail.com</a>
-        </div>
-        <div class="contact-line">
-            <a href="https://www.linkedin.com/in/cristian-tcaci/">linkedin.com/in/cristian-tcaci</a> • 
-            <a href="https://github.com/Chris0Jeky">github.com/Chris0Jeky</a> •
-            <a href="https://chris0jeky.github.io/CV_and_Portfolio/">chris0jeky.github.io/CV_and_Portfolio</a>
-        </div>
-    </div>
+<nav aria-label="Site"><a href="../Portfolio/portfolio.html">Portfolio</a> <a href="cv.html">Standard CV</a></nav>
+<main>
+<header>
+  <h1>Cristian <em>“Chris”</em> Tcaci</h1>
+  <address>
+    <span>London</span>
+    <a href="mailto:Jeky.tck@gmail.com">Jeky.tck@gmail.com</a>
+    <a href="https://www.linkedin.com/in/cristian-tcaci/">linkedin.com/in/cristian-tcaci</a>
+    <a href="https://github.com/Chris0Jeky">github.com/Chris0Jeky</a>
+    <a class="paper-only" href="https://chris0jeky.github.io/CV_and_Portfolio/">chris0jeky.github.io/CV_and_Portfolio</a>
+  </address>
+</header>
+<p class="intro">First Class Honours Computer Science graduate with a research background in <em>multi-agent reinforcement learning</em>, and experience of developing software for enterprise DevOps and cloud security.</p>
 
-    <div class="profile">
-        First Class Honours Computer Science graduate with a research background in multi-agent reinforcement learning and proven experience in developing robust software for enterprise-level DevOps and cloud security environments. Eager to apply a unique background in AI and practical software engineering to the challenges of high-speed embedded optimisation for safety-critical autonomous systems.
+<section>
+  <h2>Publication</h2>
+  <article>
+    <p class="when">2025</p>
+    <div>
+      <h3><a href="https://doi.org/10.1007/978-3-032-11402-0_19">Navigating the N-Person Prisoners’ Dilemma: From the Tragic Valley to the Collaborative Hill</a></h3>
+      <p>Tcaci and Huyck. <cite>Artificial Intelligence XLII</cite> (SGAI-AI 2025), Lecture Notes in Computer Science 16301, pp. 259–269. Springer. Lead author; presented at the conference.</p>
     </div>
+  </article>
+</section>
 
-    <h2>Education</h2>
-    <div class="education-entry">
-        <div class="education-header">
-            <div>
-                <span class="degree-title">BSc (Hons) Computer Science (with Industrial Placement)</span> — First Class Honours
-            </div>
-        </div>
-        <div>Middlesex University, London, UK <span class="date-range">(Oct 2018 – June 2020 & Oct 2022 – May 2025)</span></div>
-        <div class="thesis-info">
-            <strong>Thesis:</strong> <span class="thesis-title">"Emergence of Cooperation in N-Person Iterated Prisoner's Dilemma Simulations using Multi-Agent Reinforcement Learning"</span> (Supervisor: Prof. Chris Huyck)
-        </div>
-        <div class="thesis-info">
-            <strong>Key Modules:</strong> Artificial Intelligence & Machine Learning, Data Structures & Algorithms, Full-Stack Development, Operating Systems & Computer Networks
-        </div>
+<section>
+  <h2>Research</h2>
+  <article>
+    <p class="when">Apr 2025 – now</p>
+    <div>
+      <h3>Lead Student Researcher <span>Middlesex University</span></h3>
+      <ul>
+        <li>Designed and implemented a Python multi-agent reinforcement learning simulation to investigate the emergence of cooperative policies in complex N-player scenarios.</li>
+        <li>Analysed the impact of voting mechanisms and reward structures on agent convergence, demonstrating a link between information structure and optimal policy generation.</li>
+        <li>Lead author of a paper extending my undergraduate thesis.</li>
+      </ul>
     </div>
+  </article>
+</section>
 
-    <h2>Research Experience</h2>
-    <div class="experience-entry">
-        <div class="experience-header">
-            <div>
-                <span class="position-title">Lead Student Researcher</span> | <span class="company-location">Middlesex University</span>
-            </div>
-            <span class="date-range">Apr 2025 - Present</span>
-        </div>
-        <ul>
-            <li>Lead author on a scientific paper extending my undergraduate thesis on N-Person Iterated Prisoner's Dilemma</li>
-            <li>Designed and implemented a Python-based Multi-Agent Reinforcement Learning (MARL) simulation to investigate the emergence of cooperative policies in complex N-player scenarios</li>
-            <li>Analyzed the impact of voting mechanisms and reward structures on agent convergence, demonstrating a link between information structure and optimal policy generation</li>
-        </ul>
+<section>
+  <h2>Education</h2>
+  <article>
+    <p class="when">Oct 2018 – Jun 2020<br>Oct 2022 – May 2025</p>
+    <div>
+      <h3>BSc (Hons) Computer Science, First Class <span>Middlesex University</span></h3>
+      <p>With Industrial Placement. Thesis: Emergence of Cooperation in N-Person Iterated Prisoner’s Dilemma Simulations using Multi-Agent Reinforcement Learning, supervised by Prof. Chris Huyck. Modules in AI and machine learning, data structures and algorithms, full-stack development, operating systems and computer networks.</p>
     </div>
+  </article>
+  <article>
+    <p class="when">2011 – 2016</p>
+    <div>
+      <h3>IT Diploma <span>ITC Vincenzo Arangio Ruiz, Rome</span></h3>
+      <p>Computer science, electronics, project management and network systems.</p>
+    </div>
+  </article>
+</section>
 
-    <h2>Professional Experience</h2>
+<section>
+  <h2>Experience</h2>
+  <article>
+    <p class="when">Jul 2025 – now</p>
+    <div>
+      <h3>Software Engineer <span>Metricalgo</span></h3>
+      <ul>
+        <li><strong>AI research assistant.</strong> Built it for the closed beta of an options analytics platform. The model sees only a summary of the backtests the user can see, tied to a content hash, so a changed result returns a conflict. Every tool call is schema-checked and recorded, and credit is reserved before any provider call.</li>
+        <li><strong>Backtest data path.</strong> Profiling showed row loading dominated, so I built an indexed in-memory options store, an optional Parquet and DuckDB reader that produces identical state, and a warm cache, over a legacy MySQL store kept read-only.</li>
+        <li><strong>Correctness.</strong> P&amp;L and fees follow a written calculation spec, checked by an independent Decimal reference calculator, golden cases, QuantLib cross-checks and mutation tests.</li>
+      </ul>
+    </div>
+  </article>
+  <article>
+    <p class="when">Jun 2025 – now <small>full-time since Apr 2026</small></p>
+    <div>
+      <h3>UK Recruitment &amp; Outreach Coordinator <span>Middlesex University, London</span></h3>
+      <p class="lead">I build the outreach team’s reporting chain, its data pipelines, and a SharePoint List with a Python sync engine over Microsoft Graph.</p>
+      <ul>
+        <li><strong>Reporting chain.</strong> One set of canonical tables feeds the deck, offline dashboard, staging workbook and quarterly Word draft, and every data problem gets a finding code that appears in the pack. Each bundle carries a manifest of input, output and code hashes.</li>
+        <li><strong>Sync.</strong> Replacing the hand-typed activity workbook with the SharePoint List. The sync skips and reports a colleague’s newer edit instead of overwriting it, and exports the old workbook format exactly, so the reports keep running.</li>
+        <li><strong>People.</strong> Plan and deliver talks, workshops and campus events. Joined as Outreach Contractor and Workshop Lead.</li>
+      </ul>
+    </div>
+  </article>
+  <article>
+    <p class="when">Mar 2025 – now <small>remote</small></p>
+    <div>
+      <h3>Software Engineer (Contract) <span>DeliveraSoft</span></h3>
+      <ul>
+        <li>Two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.</li>
+      </ul>
+    </div>
+  </article>
+  <article>
+    <p class="when">Jun 2023 – Sep 2024 <small>14 months</small></p>
+    <div>
+      <h3>Software Engineer Intern <span>GE Digital, Cambridge</span></h3>
+      <ul>
+        <li><strong>Port checks.</strong> Automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines, using Nmap, Bash and Groovy; an unexpected open port fails the build. It took months of research, trials, implementation and adjustment, with DevOps engineers and security architects.</li>
+        <li><strong>Smallworld.</strong> Fixed hard-to-reproduce bugs in a large legacy Magik codebase, improved database access and added MUnit tests. Received the GE Spotlight Award, “Deliver with Focus”, for my part in the team’s December 2023 release.</li>
+      </ul>
+    </div>
+  </article>
+</section>
 
-    <div class="experience-entry">
-        <div class="experience-header">
-            <div>
-                <span class="position-title">Software Engineer</span> | <span class="company-location">Metricalgo</span>
-            </div>
-            <span class="date-range">Jul 2025 - Present</span>
-        </div>
-        <ul>
-            <li>Built the AI research assistant of an options analytics platform in closed beta: the model sees only a summary of the backtests the user can see, every tool call is schema-checked and recorded, and credit is reserved before any provider call</li>
-            <li>P&amp;L and fees follow a written calculation spec, checked by an independent Decimal reference calculator, golden cases, QuantLib cross-checks and mutation tests</li>
-        </ul>
-    </div>
-    <div class="experience-entry">
-        <div class="experience-header">
-            <div>
-                <span class="position-title">UK Recruitment &amp; Outreach Coordinator</span> | <span class="company-location">Middlesex University, London, UK</span>
-            </div>
-            <span class="date-range">Jun 2025 - Present</span>
-        </div>
-        <div class="job-lead">I build the outreach team’s reporting chain, its data pipelines, and a SharePoint List with a Python sync engine over Microsoft Graph.</div>
-        <ul>
-            <li>Full-time since April 2026; joined as Outreach Contractor and Workshop Lead</li>
-            <li>Reporting chain: one set of canonical tables feeds the deck, offline dashboard, staging workbook and quarterly Word draft, and every data problem gets a finding code that appears in the pack</li>
-            <li>Replacing the hand-typed activity workbook with the SharePoint List; the sync skips and reports a colleague’s newer edit instead of overwriting it</li>
-        </ul>
-    </div>
-    <div class="experience-entry">
-        <div class="experience-header">
-            <div>
-                <span class="position-title">Freelance Developer</span> | <span class="company-location">DeliveraSoft, London, UK</span>
-            </div>
-            <span class="date-range">Mar 2025 - Present</span>
-        </div>
-        <ul>
-            <li>Developed bespoke automation scripts and full-stack solutions for SMEs, demonstrating strong project management and client communication skills</li>
-        </ul>
-    </div>
-    <div class="experience-entry">
-        <div class="experience-header">
-            <div>
-                <span class="position-title">Software Engineer Intern</span> | <span class="company-location">GE Digital, Cambridge, UK</span>
-            </div>
-            <span class="date-range">June 2023 - Sep 2024</span>
-        </div>
-        <ul>
-            <li>Automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines, using Nmap, Bash and Groovy; an unexpected open port fails the build. It took months of research, trials, implementation and adjustment</li>
-            <li>Enhanced and maintained a large, complex legacy codebase in Magik, demonstrating adaptability to unfamiliar languages and mission-critical systems</li>
-            <li>Collaborated in an agile team of DevOps engineers and security architects, contributing to improved pipeline reliability and early vulnerability detection</li>
-            <li>Received the GE Spotlight Award, “Deliver with Focus”, for my part in the team’s December 2023 Smallworld release</li>
-        </ul>
-    </div>
-
-    <h2>Selected Projects</h2>
-    <div class="project-entry">
-        <span class="project-title">Network Security Audit Automation</span> <span class="project-tech">(Bash, Jenkins, AWS):</span> Developed security audit scripts used in a production environment at GE Digital, automating port scanning and vulnerability assessment to ensure system integrity.
-    </div>
-    <div class="project-entry">
-        <span class="project-title">Machine Learning Digit Recognition</span> <span class="project-tech">(Java):</span> Implemented several ML algorithms (k-NN, MLP, SVM) from first principles to achieve ~98.4% accuracy on handwritten digit classification, focusing on algorithmic understanding and performance analysis.
-    </div>
-
-    <h2>Technical Skills</h2>
-    <div class="skills-grid">
-        <div class="skill-category">
-            <strong>Languages:</strong> Python,Java, C++
-        </div>
-        <div class="skill-category">
-            <strong>Libraries & Frameworks:</strong> Pandas, Scikit-learn, PyTorch (Intro)
-        </div>
-        <div class="skill-category">
-            <strong>DevOps & Tools:</strong> Git, Docker, Jenkins, AWS
-        </div>
-    </div>
-
-    <h2>Publications</h2>
-    <div class="publication-entry">
-        Tcaci, C., &amp; Huyck, C. “Navigating the N-Person Prisoners’ Dilemma: From the Tragic Valley to the Collaborative Hill.”
-        <em>Artificial Intelligence XLII (SGAI-AI 2025)</em>, Lecture Notes in Computer Science, vol. 16301, pp. 259–269.
-        Springer; first published online in 2025.
-        <a href="https://doi.org/10.1007/978-3-032-11402-0_19" target="_blank" rel="noopener noreferrer">DOI: 10.1007/978-3-032-11402-0_19</a>.
-    </div>
-
-    <h2>Awards & Recognition</h2>
-    <div class="award-entry">
-        <span class="award-title">#Spotlight Award "Deliver with Focus"</span>, GE Digital (Dec 2023), for my part in the team’s Smallworld release
-    </div>
-    <div class="award-entry">
-        <span class="award-title">Public Speaking Diploma (Level 1)</span>, The SPEAKup Challenge (2023)
-    </div>
+<section>
+  <h2>Skills and more</h2>
+  <dl>
+    <dt>Main tools</dt>
+    <dd>C# and .NET, Python, TypeScript, JavaScript, Vue, React, SQL, SQLite, MySQL, Git, GitHub Actions</dd>
+    <dt>Also used</dt>
+    <dd>Java, C++, Bash, Groovy, Magik, Node.js, MongoDB, PostgreSQL, Pandas, scikit-learn, AWS, Jenkins, Nmap</dd>
+    <dt>Some experience</dt>
+    <dd>Docker, Kubernetes, Terraform, PyTorch, TensorFlow, PHP</dd>
+    <dt>Earlier projects</dt>
+    <dd>Handwritten digit recognition in Java, with k-NN, MLP and SVM written from scratch, about 98.4% accurate. A lesson shop in Vue.js, Node.js and MongoDB.</dd>
+    <dt>Awards</dt>
+    <dd>GE Spotlight Award, “Deliver with Focus”, December 2023, for my part in the team’s Smallworld release. District’s Best Branch, Starbucks, 2021.</dd>
+    <dt>Training</dt>
+    <dd>Public Speaking Diploma, Level 1, The SPEAKup Challenge, 2023.</dd>
+    <dt>Languages</dt>
+    <dd>English and Italian, fluent. Romanian, native.</dd>
+  </dl>
+</section>
+</main>
 </body>
 </html>
