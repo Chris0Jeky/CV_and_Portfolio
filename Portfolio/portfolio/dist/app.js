@@ -103,9 +103,15 @@ function App() {
   });
 
   // The sections do not exist until React draws them, so a link such as #projects needs a second look.
+  // Focus moves too, so that Tab carries on from there.
   useEffect(function () {
     var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
+    if (!target) return;
+    target.scrollIntoView();
+    target.tabIndex = -1;
+    target.focus({
+      preventScroll: true
+    });
   }, []);
   return /*#__PURE__*/React.createElement("div", {
     id: "top",

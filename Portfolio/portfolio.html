@@ -181,6 +181,8 @@
   .thread-lead p { margin: 0; }
   .thread-lead .pull-quote { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; text-wrap: balance; }
   .thread a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+  .thread a:hover { color: var(--ink); text-decoration-thickness: 3px; }
+  section[tabindex="-1"]:focus, [tabindex="-1"].plate:focus, .feature-anchor:focus { outline: none; }
   .ledger { border-bottom: 2px solid var(--rule); }
   .ledger-head, .ledger-row { display: grid; grid-template-columns: 1fr 2.4fr; }
   .ledger-head { grid-template-columns: 1fr 1.4fr 1fr; border-bottom: 2px solid var(--rule); }
@@ -208,7 +210,6 @@
   .plate p { font-size: 16.5px; line-height: 1.6; margin: 0 0 16px; }
   .plate-links { display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--mono); font-size: 13px; }
   .plate-links a { padding: 6px 0; }
-  .plate-links a:hover { color: var(--ink); text-decoration-thickness: 3px; }
   .plate-wide { grid-template: "fig head" 1fr "fig body" auto / 1.9fr 1fr; column-gap: 40px; }
   .plate-wide header { align-self: end; }
   .plate-pair { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; margin-top: 72px; align-items: start; }
@@ -256,8 +257,10 @@
     #paper-shader, #tcaci-boot { display: none !important; }
     body { background: var(--paper) !important; background-image: none !important; }
     .ink-underline::after { display: none !important; }
-    .thread h2, .ledger-head, .plate header { break-after: avoid; }
-    .thread-lead, .ledger-row, .plate figure { break-inside: avoid; }
+    .thread h2, .thread-sub { break-after: avoid; }
+    .plate, .plate-pair { display: block; }
+    .thread-lead, .ledger-row, .plate { break-inside: avoid; }
+    .plate figure { margin: 14px 0; }
     .plate img { width: auto; max-width: 100%; max-height: 90mm; }
   }
 </style>
