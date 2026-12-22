@@ -230,7 +230,7 @@ function SkillBreakdown() {
     className: "dim"
   }, "// daily driver")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "ok"
-  }, "\u25B8"), " vue 3, typescript, pinia, echarts, d3 ", /*#__PURE__*/React.createElement("span", {
+  }, "\u25B8"), " vue 3, typescript, pinia, echarts ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
   }, "// wealthlens + taskdeck + pulseboard")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "ok"
@@ -244,7 +244,7 @@ function SkillBreakdown() {
     className: "ok"
   }, "\u25B8"), " data pipelines \xB7 pandas, validation, freshness tracking ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
-  }, "// reproducible, cited, scheduled")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "// reproducible, cited, dated")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "cyan"
   }, "\u25B8"), " c# \xB7 .net 8, ef core, signalr ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
@@ -264,11 +264,11 @@ function SkillBreakdown() {
     className: "cyan"
   }, "\u25B8"), " testing \xB7 pytest, vitest, playwright, stryker, hypothesis ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
-  }, "// 874 reasons to sleep at night")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "// 2,500 reasons to sleep at night, in wealthlens alone")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "cyan"
-  }, "\u25B8"), " security \xB7 nmap, threat-modelling, bloom filters ", /*#__PURE__*/React.createElement("span", {
+  }, "\u25B8"), " security \xB7 nmap, threat-modelling, browser extensions ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
-  }, "// 112 fixtures at last count")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "// ge port checks, heedline")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "warn"
   }, "\u25B8"), " pytorch \xB7 lstm, random forest ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
@@ -318,7 +318,7 @@ function SkillBreakdown() {
       letterSpacing: '-0.01em',
       marginBottom: 6
     }
-  }, "\"UK household wealth is \xA317 trillion. Most people have no idea what that distribution looks like.\""), /*#__PURE__*/React.createElement("div", {
+  }, "\"Household wealth in Great Britain is \xA313.6 trillion. Most people have no idea what that distribution looks like.\""), /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
       color: 'var(--teal)'
