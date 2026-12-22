@@ -119,7 +119,7 @@
                 font-size: 10pt !important;
                 margin-bottom: 8px !important;
             }
-            .job ul li, .education-entry p, .project p {
+            .job ul li, .job-lead, .education-entry p, .project p {
                 font-size: 11pt !important;
                 line-height: 1.6 !important;
             }
@@ -134,8 +134,8 @@
                 margin-bottom: 30px !important; /* More space between sections */
             }
             .job, .education-entry, .project {
-                margin-bottom: 25px !important;
-                padding-bottom: 18px !important;
+                margin-bottom: 18px !important;
+                padding-bottom: 12px !important;
             }
             .skill-category-group {
                 margin-bottom: 18px !important;
@@ -144,7 +144,7 @@
                 margin-bottom: 25px !important;
             }
             .job ul li {
-                margin-bottom: 10px !important;
+                margin-bottom: 7px !important;
             }
             .award-entry {
                 margin-bottom: 20px !important;
@@ -185,8 +185,7 @@
 
             <section class="contact-info">
                 <h2><i class="fas fa-user-circle"></i> Contact</h2>
-                <p><i class="fas fa-map-marker-alt"></i> London, W9</p>
-                <p><i class="fa s fa-phone"></i> <a href="tel:+447588221922">+44 7588221922</a></p>
+                <p><i class="fas fa-map-marker-alt"></i> London</p>
                 <p><i class="fas fa-envelope"></i> <a href="mailto:Jeky.tck@gmail.com">Jeky.tck@gmail.com</a></p>
                 <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/cristian-tcaci/" target="_blank">linkedin.com/in/cristian-tcaci</a></p>
                 <p><i class="fab fa-github"></i> <a href="https://github.com/Chris0Jeky" target="_blank">github.com/Chris0Jeky</a></p>
@@ -319,8 +318,27 @@
         <section id="experience" class="main-section">
             <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
             <div class="job">
+                <h3>Metricalgo / Software Engineer</h3>
+                <p class="company-location-date">Jul 2025 - Present</p>
+                <ul>
+                    <li>Built the AI research assistant of an options analytics platform in closed beta: the model sees only a summary of the backtests the user can see, every tool call is schema-checked and recorded, and credit is reserved before any provider call.</li>
+                    <li>Built an indexed in-memory options store, an optional Parquet and DuckDB reader that produces identical state, and a warm cache for the backtest data path, over a legacy MySQL store kept read-only.</li>
+                    <li>P&amp;L and fees follow a written calculation spec, checked by an independent Decimal reference calculator, golden cases, QuantLib cross-checks and mutation tests.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <h3>Middlesex University / UK Recruitment &amp; Outreach Coordinator</h3>
+                <p class="company-location-date">London, UK | Jun 2025 - Present (full-time since Apr 2026; joined as Outreach Contractor and Workshop Lead)</p>
+                <p class="job-lead">I build the outreach team’s reporting chain, its data pipelines, and a SharePoint List with a Python sync engine over Microsoft Graph.</p>
+                <ul>
+                    <li>Reporting chain: one set of canonical tables feeds the deck, offline dashboard, staging workbook and quarterly Word draft, and every data problem gets a finding code that appears in the pack.</li>
+                    <li>Replacing the hand-typed activity workbook with the SharePoint List; the sync skips and reports a colleague’s newer edit instead of overwriting it.</li>
+                    <li>Plan and deliver talks, workshops and campus events.</li>
+                </ul>
+            </div>
+            <div class="job">
                 <h3>DeliveraSoft / DevOps Engineer & Full-Stack Developer (Freelance)</h3>
-                <p class="company-location-date">London, UK (Remote) | Mar 2024 - Present</p>
+                <p class="company-location-date">London, UK (Remote) | Mar 2025 - Present</p>
                 <ul>
                     <li>Developing automation scripts and software solutions for small to medium-sized Italian businesses.</li>
                     <li>Designing and implementing landing pages, enhancing online presence and user engagement.</li>
@@ -330,7 +348,7 @@
             </div>
             <div class="job">
                 <h3>Middlesex University / Researcher</h3>
-                <p class="company-location-date">London, UK (Hybrid) | Apr 2024 - Present</p>
+                <p class="company-location-date">London, UK (Hybrid) | Apr 2025 - Present</p>
                 <ul>
                     <li>Lead author for a scientific paper on N-Person Iterated Prisoner's Dilemma (N-IPD) simulations, investigating the emergence of cooperation.</li>
                     <li>Conducting scholarly research, academic writing, and refining multi-agent reinforcement learning models.</li>
@@ -338,18 +356,18 @@
             </div>
             <div class="job">
                 <h3>GE Digital / Software Engineer Intern</h3>
-                <p class="company-location-date">Cambridge, UK | Jun 2023 - Sep 2024 (1 yr 4 mos)</p>
+                <p class="company-location-date">Cambridge, UK | Jun 2023 - Sep 2024 (14 months)</p>
                 <ul>
-                    <li>Spearheaded integration of automated Nmap scanning into ~72 AWS CI/CD pipelines using Jenkins, Bash, and Groovy, significantly reducing manual checks and enhancing pre-release security posture.</li>
+                    <li>Automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines, using Nmap, Bash and Groovy; an unexpected open port fails the build. It took months of research, trials, implementation and adjustment.</li>
                     <li>Maintained and enhanced legacy Magik (Smallworld GIS) codebase: fixed bugs, improved database interactions, and developed MUnit tests.</li>
                     <li>Collaborated with DevOps engineers and security architects, contributing to improved pipeline reliability and early vulnerability detection.</li>
                     <li>Active participation in daily stand-ups, code reviews, and agile ceremonies; documented solutions and best practices.</li>
-                    <li>Earned #Spotlight Award for "Deliver with Focus" for proactive ownership of critical security initiatives.</li>
+                    <li>Received the GE Spotlight Award, “Deliver with Focus”, for my part in the team’s December 2023 Smallworld release.</li>
                 </ul>
             </div>
             <div class="job">
                 <h3>Middlesex University / Student Ambassador & Student Voice Leader</h3>
-                <p class="company-location-date">London, UK | Nov 2023 - Present</p>
+                <p class="company-location-date">London, UK | Nov 2023 - June 2025</p>
                 <ul>
                     <li>Represented the university at events, guiding prospective students and sharing insights into academic life.</li>
                     <li>Gathered and presented student feedback to faculty and departmental boards, contributing to curriculum and experience improvements.</li>
@@ -371,7 +389,7 @@
             <div class="education-entry">
                 <h3>Middlesex University, London, UK</h3>
                 <p class="degree-title">BSc (Hons) Computer Science (with Industrial Placement)</p>
-                <p class="company-location-date">Oct 2018 – May 2025 (First Class Honours)</p>
+                <p class="company-location-date">Graduated 2025 (First Class Honours)</p>
                 <p><strong>Key Modules:</strong> AI & Data Science, Full-Stack Development, Software Engineering, Machine Learning, Operating Systems, Computer Networks.</p>
                 <p><strong>Thesis & Research:</strong> Undergraduate research on cooperation informed a paper published by Springer in the <a href="https://doi.org/10.1007/978-3-032-11402-0_19" target="_blank" rel="noopener noreferrer">SGAI-AI 2025 proceedings</a>.</p>
             </div>
@@ -402,8 +420,8 @@
                 <p>Developed an interactive web-based solver for mechanical engineering gear train problems. Implements algorithms for calculating gear ratios, speeds, and torque transmission in complex multi-stage gear systems. Features visual representation and step-by-step solution explanations.</p>
             </div>
             <div class="project">
-                <h3>Network Security Audit Automation (Python/Bash)</h3>
-                <p>Created automated security audit scripts integrating multiple tools for comprehensive network vulnerability assessment. Includes port scanning, service enumeration, and vulnerability detection with formatted reporting. Used in production environment at GE Digital.</p>
+                <h3>Port Check Automation (Nmap/Bash/Groovy)</h3>
+                <p>Automated the port checks on AWS deployments at GE Digital. Each deployment's open ports are compared with a list allowed for that product, and an unexpected one fails the build.</p>
             </div>
             <p><em>Further project details and code repositories available on <a href="https://github.com/Chris0Jeky" target="_blank">GitHub</a>.</em></p>
         </section>
@@ -424,7 +442,7 @@
             <h2><i class="fas fa-award"></i> Awards & Recognition</h2>
             <div class="award-entry">
                 <p><strong>#Spotlight Award "Deliver with Focus"</strong> - GE Digital (Dec 2023)</p>
-                <span class="award-detail">Recognized for leading a critical DevOps security initiative (Nmap automation in AWS CI/CD pipelines).</span>
+                <span class="award-detail">For my part in the team’s December 2023 Smallworld release.</span>
             </div>
             <div class="award-entry">
                 <p><strong>District's Best Branch</strong> - Starbucks (2021)</p>

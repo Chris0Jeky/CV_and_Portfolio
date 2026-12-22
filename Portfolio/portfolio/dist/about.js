@@ -71,7 +71,7 @@ window.About = function About() {
       lineHeight: 1.7,
       color: 'var(--ink-2)'
     }
-  }, "Before that, I spent fourteen months at ", /*#__PURE__*/React.createElement("strong", null, "GE Digital"), " as a software engineer intern. On the Smallworld product I fixed hard-to-reproduce bugs in a large legacy Magik codebase, and received a GE Spotlight Award, \"Deliver with Focus\", for my part in the team's December 2023 release. I then took over a security automation project: Nmap port checks on the Jenkins pipelines that deploy to AWS, across ", /*#__PURE__*/React.createElement("strong", null, "72 products"), " and about 140 pipelines."), /*#__PURE__*/React.createElement("p", {
+  }, "Before that, I spent fourteen months at ", /*#__PURE__*/React.createElement("strong", null, "GE Digital"), " as a software engineer intern. On the Smallworld product I fixed hard-to-reproduce bugs in a large legacy Magik codebase, and received a GE Spotlight Award, \"Deliver with Focus\", for my part in the team's December 2023 release. I then automated the port checks on AWS deployments, which people had run by hand, across ", /*#__PURE__*/React.createElement("strong", null, "72 products"), " and about 140 Jenkins pipelines."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 17,
       lineHeight: 1.7,

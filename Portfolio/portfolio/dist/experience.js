@@ -219,22 +219,22 @@ function GEDigitalReport() {
       lineHeight: 1.65,
       marginTop: 0
     }
-  }, "A fourteen-month software engineering placement in Cambridge. I started on the", ' ', /*#__PURE__*/React.createElement("strong", null, "Smallworld"), " product: fixed hard-to-reproduce bugs in a large legacy Magik codebase, improved database access to make upgrades smoother, added MUnit tests and wrote up known pitfalls for new developers."), /*#__PURE__*/React.createElement("p", {
+  }, "A fourteen-month software engineering placement in Cambridge. I started on the", ' ', /*#__PURE__*/React.createElement("strong", null, "Smallworld"), " product: fixed hard-to-reproduce bugs in a large legacy Magik codebase, improved database access to make upgrades smoother, added MUnit tests and wrote up known pitfalls for new developers."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 16,
-      lineHeight: 1.7,
-      color: 'var(--ink-2)'
-    }
-  }, "Then I took over a security automation project. I extended ", /*#__PURE__*/React.createElement("strong", null, "Nmap"), ' ', "port scanning from internal builds to the Jenkins pipelines that deploy to AWS, across 72 products and about 140 pipelines, using Bash and Groovy. Each fresh deployment's open ports are checked against a per-product allow-list, and an unexpected port fails the build. Telling ephemeral-port noise from real exposure was most of the work, done with DevOps engineers and security architects."), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 20
+      margin: '4px 0 20px'
     }
   }, /*#__PURE__*/React.createElement("span", {
     className: "stamp",
     style: {
       color: 'var(--gold)'
     }
-  }, "GE Spotlight Award \xB7 Deliver with Focus"))), /*#__PURE__*/React.createElement("aside", {
+  }, "GE Spotlight Award \xB7 Smallworld release, Dec 2023")), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 16,
+      lineHeight: 1.7,
+      color: 'var(--ink-2)'
+    }
+  }, "Then came security automation. The port checks on AWS deployments existed, but people ran them by hand. I automated them with ", /*#__PURE__*/React.createElement("strong", null, "Nmap"), ", Bash and Groovy, across 72 products and about 140 Jenkins pipelines, over months of research, trials, implementation and adjustment. Each fresh deployment's open ports are checked against a per-product allow-list, and an unexpected port fails the build. Telling ephemeral-port noise from real exposure was most of the work, done with DevOps engineers and security architects.")), /*#__PURE__*/React.createElement("aside", {
     style: {
       borderLeft: '1px solid var(--rule)',
       paddingLeft: 32
@@ -469,7 +469,7 @@ function MiddlesexReport() {
       lineHeight: 1.65,
       color: 'var(--ink-2)'
     }
-  }, /*#__PURE__*/React.createElement("strong", null, "UK Recruitment & Outreach Coordinator"), ", full-time since April 2026. I joined in June 2025 as Outreach Contractor and Workshop Lead. I build the team's reporting and data pipelines and its custom tools, and I plan and deliver talks, workshops and campus events."), /*#__PURE__*/React.createElement("div", {
+  }, "I build the outreach team's reporting chain, its data pipelines, and a SharePoint List with a Python sync engine over Microsoft Graph. My title is", ' ', /*#__PURE__*/React.createElement("strong", null, "UK Recruitment & Outreach Coordinator"), ", full-time since April 2026; I joined in June 2025 as Outreach Contractor and Workshop Lead. I also plan and deliver talks, workshops and campus events."), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20,
       display: 'flex',
@@ -557,10 +557,10 @@ function Timeline() {
   }, {
     year: 'Jun 2025 —',
     title: 'Middlesex University · UK Recruitment & Outreach Coordinator',
-    body: 'Full-time since April 2026; joined as Outreach Contractor and Workshop Lead. Reporting and data pipelines, SharePoint List + Microsoft Graph sync.'
+    body: 'Reporting chain, data pipelines, SharePoint List + Microsoft Graph sync. Full-time since April 2026; joined as Outreach Contractor and Workshop Lead.'
   }, {
     year: 'Mar 2025 —',
-    title: 'DeliveraSoft · Software Engineer (Contract)',
+    title: 'DeliveraSoft · DevOps Engineer & Full-Stack Developer (Freelance)',
     body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.'
   }, {
     year: '2025',
@@ -573,7 +573,7 @@ function Timeline() {
   }, {
     year: '2023 — 24',
     title: 'GE Digital · Software Engineer Intern (14 months)',
-    body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, then Nmap port checks on the Jenkins pipelines that deploy to AWS, across 72 products and about 140 pipelines. GE Spotlight Award, "Deliver with Focus".'
+    body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines.'
   }];
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "label",

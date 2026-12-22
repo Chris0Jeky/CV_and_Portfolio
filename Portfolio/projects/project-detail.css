@@ -105,6 +105,11 @@ body::before {
     gap: 15px;
 }
 
+/* The links are always shown, so the menu button has nothing to open. */
+.nav-toggle {
+    display: none;
+}
+
 /* Remove bullet points from nav */
 .nav-container ul {
     list-style: none !important;
@@ -962,5 +967,17 @@ strong {
     .recognition-cards,
     .growth-timeline {
         grid-template-columns: 1fr;
+    }
+}
+
+/* On a phone the links wrap under the name instead of running off the side. */
+@media (max-width: 768px) {
+    .nav-container:has(.nav-menu), .nav-container .nav-menu {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+    .nav-container .nav-menu {
+        order: 3;
+        width: 100%;
     }
 }
