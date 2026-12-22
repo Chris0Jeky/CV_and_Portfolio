@@ -47,7 +47,7 @@ window.About = function About() {
             </ul>
 
             <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--ink-2)' }}>
-              Before that, I spent fourteen months at <strong>GE Digital</strong> as a
+              Before that, I worked at <strong>GE Digital</strong> from June 2023 to September 2024 as a
               software engineer intern. On the Smallworld product I fixed hard-to-reproduce
               bugs in a large legacy Magik codebase, and received a GE Spotlight Award,
               "Deliver with Focus", for my part in the team's December 2023 release. I then
