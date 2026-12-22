@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const loader = document.getElementById('page-loader');
     window.addEventListener('load', () => {
         setTimeout(() => {
-            loader.classList.add('fade-out');
+            if (loader) loader.classList.add('fade-out');
         }, 500);
     });
     
