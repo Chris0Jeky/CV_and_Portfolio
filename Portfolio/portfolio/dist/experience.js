@@ -469,7 +469,7 @@ function MiddlesexReport() {
       lineHeight: 1.65,
       color: 'var(--ink-2)'
     }
-  }, /*#__PURE__*/React.createElement("strong", null, "UK Recruitment & Outreach Coordinator"), ", full-time since April 2026. I joined in June 2025 as Outreach Contractor and Workshop Lead. I build the team's reporting and data pipelines and its custom tools, and I plan and deliver talks, workshops and campus events."), /*#__PURE__*/React.createElement("div", {
+  }, "I build the outreach team's reporting chain, its data pipelines, and a SharePoint List with a Python sync engine over Microsoft Graph. My title is", ' ', /*#__PURE__*/React.createElement("strong", null, "UK Recruitment & Outreach Coordinator"), ", full-time since April 2026; I joined in June 2025 as Outreach Contractor and Workshop Lead. I also plan and deliver talks, workshops and campus events."), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20,
       display: 'flex',
@@ -557,7 +557,7 @@ function Timeline() {
   }, {
     year: 'Jun 2025 —',
     title: 'Middlesex University · UK Recruitment & Outreach Coordinator',
-    body: 'Full-time since April 2026; joined as Outreach Contractor and Workshop Lead. Reporting and data pipelines, SharePoint List + Microsoft Graph sync.'
+    body: 'Reporting chain, data pipelines, SharePoint List + Microsoft Graph sync. Full-time since April 2026; joined as Outreach Contractor and Workshop Lead.'
   }, {
     year: 'Mar 2025 —',
     title: 'DeliveraSoft · Software Engineer (Contract)',

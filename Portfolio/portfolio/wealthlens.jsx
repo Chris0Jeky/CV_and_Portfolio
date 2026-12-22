@@ -57,8 +57,7 @@ window.WealthLensFeature = function WealthLensFeature() {
           </div>
           <div style={{ marginTop: 16, fontFamily: 'var(--sans)', fontSize: 11,
             color: 'var(--ink-dim)', letterSpacing: '0.05em' }}>
-            Conversations in progress with <em>Tax Justice UK</em>, <em>Equality Trust</em>,
-            and <em>Patriotic Millionaires UK</em>. Code GPL-3.0, docs CC-BY 4.0; the data keeps each source's own terms.
+            Made for groups working on tax and inequality. Code GPL-3.0, docs CC-BY 4.0; the data keeps each source's own terms.
           </div>
         </div>
 

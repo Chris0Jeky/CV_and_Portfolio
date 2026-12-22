@@ -277,10 +277,11 @@ function MiddlesexReport() {
           Middlesex University <em style={{color:'var(--rouge)'}}>— recruitment &amp; outreach.</em>
         </h3>
         <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
-          <strong>UK Recruitment &amp; Outreach Coordinator</strong>, full-time since April 2026.
-          I joined in June 2025 as Outreach Contractor and Workshop Lead. I build the team's
-          reporting and data pipelines and its custom tools, and I plan and deliver talks,
-          workshops and campus events.
+          I build the outreach team's reporting chain, its data pipelines, and a SharePoint
+          List with a Python sync engine over Microsoft Graph. My title is{' '}
+          <strong>UK Recruitment &amp; Outreach Coordinator</strong>, full-time since April
+          2026; I joined in June 2025 as Outreach Contractor and Workshop Lead. I also plan
+          and deliver talks, workshops and campus events.
         </p>
         <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <span className="stamp">Reporting</span>
@@ -318,7 +319,7 @@ function Timeline() {
   const items = [
     { year: 'Nov 2025 —', title: 'Independent R&D · development pipeline', body: 'Evenings and weekends. A pipeline that takes a task from an issue, a review finding or my phone to a merged pull request: a git worktree per task, test results tied to the commit SHA, and a plain-Python merge gate. An exhaustive checker walks all 641,327 reachable states of the merge model (counted 22 December 2026). Also Taskdeck v0.3.1, Heedline (first called NavSentinel) and local-asset-studio; also shipped developer-lens, Alibi, WealthLens, estate-atlas and charter-replay.' },
     { year: 'Jul 2025 —', title: 'Metricalgo · Software Engineer', body: 'Options analytics platform (closed beta). Built the AI research assistant; backtest data path and correctness.' },
-    { year: 'Jun 2025 —', title: 'Middlesex University · UK Recruitment & Outreach Coordinator', body: 'Full-time since April 2026; joined as Outreach Contractor and Workshop Lead. Reporting and data pipelines, SharePoint List + Microsoft Graph sync.' },
+    { year: 'Jun 2025 —', title: 'Middlesex University · UK Recruitment & Outreach Coordinator', body: 'Reporting chain, data pipelines, SharePoint List + Microsoft Graph sync. Full-time since April 2026; joined as Outreach Contractor and Workshop Lead.' },
     { year: 'Mar 2025 —', title: 'DeliveraSoft · Software Engineer (Contract)', body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.' },
     { year: '2025', title: 'BSc (Hons) Computer Science · First Class · Middlesex', body: 'With Industrial Placement.' },
     { year: '2025', title: 'SGAI-AI 2025 · Springer publication', body: 'Lead author on the N-Person Prisoners\' Dilemma paper; presented it at the conference.' },

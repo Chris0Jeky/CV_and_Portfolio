@@ -274,6 +274,9 @@ li {
     font-weight: 400;
 }
 
+.job-lead {
+    margin-bottom: 8px;
+}
 .job ul {
     padding-left: 20px; /* Standard indent */
 }
@@ -429,7 +432,7 @@ li {
     .main-section > h2 .fas, .main-section > h2 .fab { display: none; }
     .job h3, .education-entry h3, .project h3 { font-size: 12pt; }
     .company-location-date { font-size: 10pt; color: #333 !important; }
-    .job ul li, .education-entry p, .project p { font-size: 10.5pt; line-height: 1.5; }
+    .job ul li, .job-lead, .education-entry p, .project p { font-size: 10.5pt; line-height: 1.5; }
     .job, .education-entry, .project { page-break-inside: avoid; border-bottom: none; margin-bottom: 15px; padding-bottom: 5px; }
 
     /* Links */

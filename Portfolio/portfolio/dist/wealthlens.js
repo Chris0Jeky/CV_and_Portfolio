@@ -115,7 +115,7 @@ window.WealthLensFeature = function WealthLensFeature() {
       color: 'var(--ink-dim)',
       letterSpacing: '0.05em'
     }
-  }, "Conversations in progress with ", /*#__PURE__*/React.createElement("em", null, "Tax Justice UK"), ", ", /*#__PURE__*/React.createElement("em", null, "Equality Trust"), ", and ", /*#__PURE__*/React.createElement("em", null, "Patriotic Millionaires UK"), ". Code GPL-3.0, docs CC-BY 4.0; the data keeps each source's own terms.")), /*#__PURE__*/React.createElement(ChartArticleMock, null)), /*#__PURE__*/React.createElement("div", {
+  }, "Made for groups working on tax and inequality. Code GPL-3.0, docs CC-BY 4.0; the data keeps each source's own terms.")), /*#__PURE__*/React.createElement(ChartArticleMock, null)), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32
     }
