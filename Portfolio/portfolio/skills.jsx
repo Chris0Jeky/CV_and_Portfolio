@@ -115,16 +115,16 @@ function SkillBreakdown() {
       <div className="term">
         <span className="term-label">$ skills --by-confidence</span>
         <div><span className="ok">▸</span> python, fastapi, sqlalchemy, pydantic <span className="dim">// daily driver</span></div>
-        <div><span className="ok">▸</span> vue 3, typescript, pinia, echarts, d3 <span className="dim">// wealthlens + taskdeck + pulseboard</span></div>
+        <div><span className="ok">▸</span> vue 3, typescript, pinia, echarts <span className="dim">// wealthlens + taskdeck + pulseboard</span></div>
         <div><span className="ok">▸</span> ci/cd · jenkins, github actions, groovy <span className="dim">// 72 products, ~140 pipelines at ge</span></div>
         <div><span className="ok">▸</span> backend architecture <span className="dim">// dual-db, audit-friendly, legacy-tolerant</span></div>
-        <div><span className="ok">▸</span> data pipelines · pandas, validation, freshness tracking <span className="dim">// reproducible, cited, scheduled</span></div>
+        <div><span className="ok">▸</span> data pipelines · pandas, validation, freshness tracking <span className="dim">// reproducible, cited, dated</span></div>
         <div><span className="cyan">▸</span> c# · .net 8, ef core, signalr <span className="dim">// taskdeck, reposcope, devfoundry</span></div>
         <div><span className="cyan">▸</span> react 18 <span className="dim">// the assistant front end at metricalgo</span></div>
         <div><span className="cyan">▸</span> websockets, signalr, redis <span className="dim">// 4 projects, 3 languages, 0 polling</span></div>
         <div><span className="cyan">▸</span> ai/llm integration · mcp, multi-provider <span className="dim">// tools, not co-workers</span></div>
-        <div><span className="cyan">▸</span> testing · pytest, vitest, playwright, stryker, hypothesis <span className="dim">// 874 reasons to sleep at night</span></div>
-        <div><span className="cyan">▸</span> security · nmap, threat-modelling, bloom filters <span className="dim">// 112 fixtures at last count</span></div>
+        <div><span className="cyan">▸</span> testing · pytest, vitest, playwright, stryker, hypothesis <span className="dim">// 2,500 reasons to sleep at night, in wealthlens alone</span></div>
+        <div><span className="cyan">▸</span> security · nmap, threat-modelling, browser extensions <span className="dim">// ge port checks, heedline</span></div>
         <div><span className="warn">▸</span> pytorch · lstm, random forest <span className="dim">// project-by-project, not architecture-level</span></div>
         <div><span className="warn">▸</span> public speaking <span className="dim">// improving · more reps needed · fewer 9am slots</span></div>
         <div><span className="dim">▸</span> css <span className="warn">// declared incompetent by myself. retracted upon learning about grid.</span></div>
@@ -151,7 +151,7 @@ function SkillBreakdown() {
           fontFamily: 'var(--serif)', fontStyle: 'italic', fontWeight: 300,
           fontSize: 20, lineHeight: 1.4, letterSpacing: '-0.01em', marginBottom: 6,
         }}>
-          "UK household wealth is £17 trillion. Most people have no idea what that distribution looks like."
+          "Household wealth in Great Britain is £13.6 trillion. Most people have no idea what that distribution looks like."
         </div>
         <div className="label" style={{ color: 'var(--teal)' }}>— self, building WealthLens at 2am</div>
       </div>

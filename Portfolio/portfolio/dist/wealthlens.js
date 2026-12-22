@@ -20,9 +20,9 @@ window.WealthLensFeature = function WealthLensFeature() {
   return /*#__PURE__*/React.createElement("article", null, /*#__PURE__*/React.createElement(FeatureHeader, {
     num: "043",
     name: "WealthLens",
-    cat: "Civic Data \xB7 Open Source \xB7 MIT + CC-BY",
+    cat: "Civic Data \xB7 Open Source \xB7 GPL-3.0 + CC-BY",
     years: "2025 \u2014 building",
-    team: "sole architect \xB7 260+ PRs \xB7 830+ commits \xB7 874 tests",
+    team: "sole architect \xB7 600+ PRs \xB7 1,900+ commits \xB7 2,500+ tests",
     tone: "teal"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -41,33 +41,33 @@ window.WealthLensFeature = function WealthLensFeature() {
     style: {
       color: 'var(--teal)'
     }
-  }, "WealthLens UK"), " is the one I can't stop working on. An open-source platform that pulls UK wealth and inequality data from official sources \u2014 ONS, HMRC, the World Inequality Database, the Bank of England, DWP, Resolution Foundation \u2014 and turns it into cited, embeddable, mobile-responsive chart pages that anyone can share. Built because UK household wealth is roughly ", /*#__PURE__*/React.createElement("strong", null, "\xA317 trillion"), " \u2014 about seven times GDP \u2014 and most people have no idea what that distribution looks like."), /*#__PURE__*/React.createElement("p", {
+  }, "WealthLens UK"), " is the one I can't stop working on. An open-source platform that pulls UK wealth and inequality data from official sources \u2014 ONS, HMRC, the World Inequality Database, the Bank of England, DWP, Resolution Foundation \u2014 and turns it into cited, embeddable, mobile-responsive chart pages that anyone can share. Built because household wealth in Great Britain is about ", /*#__PURE__*/React.createElement("strong", null, "\xA313.6 trillion"), " (ONS, April 2020 to March 2022) and most people have no idea what that distribution looks like."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.7,
       color: 'var(--ink-2)'
     }
-  }, "Ten datasets. Ten chart articles. Ten automated Python pipelines. Every number cites its source URL and access date. Every transformation is reproducible from a script you can read. Nothing is fabricated, nothing is paraphrased, nothing is paywalled. Mobile-responsive, WCAG AA, dark mode, PWA-ready, no tracking, no opinion-as-data \u2014 just the receipts."), /*#__PURE__*/React.createElement("p", {
+  }, "Twelve datasets. Twelve chart articles. Every number cites its source URL and access date. Eleven of the twelve are reproducible from a Python script you can read. Nothing is fabricated, nothing is paraphrased, nothing is paywalled. Three series are illustrative (productivity against pay, the tax mix and real wages), and each says so on its own page. Mobile-responsive, WCAG AA, dark mode, PWA-ready, no ad tracking (only the same beta usage stats as this page), no opinion-as-data \u2014 just the receipts."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.7,
       color: 'var(--ink-2)'
     }
-  }, "The architecture is the boring half of civic tech, done right.", ' ', /*#__PURE__*/React.createElement("strong", null, "FastAPI"), " serves paginated JSON and streaming CSV with HTTP caching, freshness tracking, and eight documented endpoints under", ' ', /*#__PURE__*/React.createElement("code", {
+  }, "The architecture is the boring half of civic tech, done right.", ' ', "The live site is prerendered static pages. Run it locally and", ' ', /*#__PURE__*/React.createElement("strong", null, "FastAPI"), " serves paginated JSON and streaming CSV with HTTP caching, freshness tracking, and eight documented endpoints under", ' ', /*#__PURE__*/React.createElement("code", {
     style: {
       fontFamily: 'var(--mono)',
       fontSize: 14,
       background: 'var(--paper-3)',
       padding: '0 4px'
     }
-  }, "/api/data/*"), ".", ' ', /*#__PURE__*/React.createElement("strong", null, "Vue 3 + TypeScript"), " with Pinia state, Tailwind, Vite, and", ' ', /*#__PURE__*/React.createElement("strong", null, "D3.js"), " for charts that don't feel like a vendor template. Data pipelines in Python 3.11 with Pandas, validated and run weekly by GitHub Actions. Deployed to Pages. Backstopped by", ' ', /*#__PURE__*/React.createElement("strong", null, "874 passing tests"), " (156 root \xB7 135 backend \xB7 583 frontend) and a CI matrix of ruff, mypy, bandit, vue-tsc and vitest. ", /*#__PURE__*/React.createElement("em", null, "The boring half of \"open civic data\" is exactly why most attempts at it stop after one chart.")), /*#__PURE__*/React.createElement("div", {
+  }, "/api/data/*"), ".", ' ', /*#__PURE__*/React.createElement("strong", null, "Vue 3 + TypeScript"), " with Pinia state, Tailwind, Vite, and", ' ', /*#__PURE__*/React.createElement("strong", null, "ECharts"), ", styled until the charts don't feel like a vendor template. Data pipelines in Python 3.11 with Pandas, checked by GitHub Actions; the data itself is refreshed by hand, not on a timer. Deployed to Pages. Backstopped by", ' ', /*#__PURE__*/React.createElement("strong", null, "2,500+ tests"), " (about half Python, half TypeScript) and a CI matrix of ruff, mypy, bandit, vue-tsc and vitest. ", /*#__PURE__*/React.createElement("em", null, "The boring half of \"open civic data\" is exactly why most attempts at it stop after one chart.")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20,
       display: 'flex',
       flexWrap: 'wrap',
       gap: 6
     }
-  }, ['Python 3.11', 'FastAPI', 'Pydantic', 'Pandas', 'Vue 3', 'TypeScript', 'Pinia', 'D3.js', 'Tailwind', 'Vite', 'GitHub Actions', 'SQLite → Postgres'].map(function (s) {
+  }, ['Python 3.11', 'FastAPI', 'Pydantic', 'Pandas', 'Vue 3', 'TypeScript', 'Pinia', 'ECharts', 'Tailwind', 'Vite', 'GitHub Actions'].map(function (s) {
     return /*#__PURE__*/React.createElement("span", {
       key: s,
       style: {
@@ -115,7 +115,7 @@ window.WealthLensFeature = function WealthLensFeature() {
       color: 'var(--ink-dim)',
       letterSpacing: '0.05em'
     }
-  }, "Conversations in progress with ", /*#__PURE__*/React.createElement("em", null, "Tax Justice UK"), ", ", /*#__PURE__*/React.createElement("em", null, "Equality Trust"), ", and ", /*#__PURE__*/React.createElement("em", null, "Patriotic Millionaires UK"), ". Code MIT, charts CC-BY 4.0.")), /*#__PURE__*/React.createElement(ChartArticleMock, null)), /*#__PURE__*/React.createElement("div", {
+  }, "Conversations in progress with ", /*#__PURE__*/React.createElement("em", null, "Tax Justice UK"), ", ", /*#__PURE__*/React.createElement("em", null, "Equality Trust"), ", and ", /*#__PURE__*/React.createElement("em", null, "Patriotic Millionaires UK"), ". Code GPL-3.0, docs CC-BY 4.0; the data keeps each source's own terms.")), /*#__PURE__*/React.createElement(ChartArticleMock, null)), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32
     }
@@ -124,7 +124,7 @@ window.WealthLensFeature = function WealthLensFeature() {
     style: {
       marginBottom: 10
     }
-  }, "Fig. 6 \u2014 current catalogue \xB7 10 cited datasets"), /*#__PURE__*/React.createElement(ChartCatalogue, null)), /*#__PURE__*/React.createElement("div", {
+  }, "Fig. 6 \u2014 current catalogue \xB7 12 cited datasets"), /*#__PURE__*/React.createElement(ChartCatalogue, null)), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32
     }
@@ -141,7 +141,7 @@ window.WealthLensFeature = function WealthLensFeature() {
     className: "cyan"
   }, "no exceptions."), " if a number can't link back to ons/hmrc/wid/boe/dwp, it doesn't ship."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
-  }, "\u25B8"), " pipelines re-fetch weekly. freshness tracked: ", /*#__PURE__*/React.createElement("span", {
+  }, "\u25B8"), " the data is a dated snapshot, refreshed by hand. the api tracks freshness: ", /*#__PURE__*/React.createElement("span", {
     className: "ok"
   }, "fresh \u22647d"), " ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
@@ -153,22 +153,23 @@ window.WealthLensFeature = function WealthLensFeature() {
     className: "err"
   }, "expired >30d")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
-  }, "\u25B8"), " the backend is an api, not a monolith. paginated JSON, streaming CSV, per-column metadata, descriptive stats, health checks."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "\u25B8"), " the backend is an api you run locally, not a monolith. paginated JSON, streaming CSV, per-column metadata, descriptive stats, health checks."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
   }, "\u25B8"), " values: ", /*#__PURE__*/React.createElement("span", {
     className: "cyan"
   }, "data first, opinion second"), " \xB7 open source always \xB7 accessible by default \xB7 non-partisan."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
-  }, "\u25B8"), " next: embed codes for journalists \xB7 social-share renderer \xB7 then internationalisation.")));
+  }, "\u25B8"), " embed codes for journalists and share buttons: ", /*#__PURE__*/React.createElement("span", {
+    className: "ok"
+  }, "shipped"), ".")));
 };
 
 /* ============ Wealth percentile calculator ============ */
 function WealthCalc() {
-  // Approximate UK net household wealth percentile lookup (ONS WAS Round 7 inspired)
-  // £ thousands → percentile (rough piecewise — illustrative, not authoritative)
-  var ANCHORS = [[0, 5], [20, 15], [50, 25], [100, 35], [200, 50], [350, 60], [550, 70], [850, 80], [1300, 90], [2500, 95], [5000, 98], [10000, 99], [25000, 99.7], [100000, 99.95]];
+  // £ thousands → percentile, from ONS "Household total wealth in Great Britain: April 2018 to
+  // March 2020", Figure 2 (P1 to P99). Straight lines between the points; the table stops at P99.
+  var ANCHORS = [[-1.7, 1], [2.5, 2], [6.7, 5], [15.4, 10], [27.2, 15], [44.7, 20], [71, 25], [107.2, 30], [146.4, 35], [193.8, 40], [246.6, 45], [302.5, 50], [366.3, 55], [436.1, 60], [519, 65], [617.9, 70], [733.8, 75], [895, 80], [1105.9, 85], [1413.7, 90], [1988.5, 95], [2197.5, 96], [2469.2, 97], [2862.8, 98], [3668.2, 99]];
   function pctFor(k) {
-    if (k <= 0) return 1;
     for (var i = 0; i < ANCHORS.length - 1; i++) {
       var _ANCHORS$i = _slicedToArray(ANCHORS[i], 2),
         k0 = _ANCHORS$i[0],
@@ -181,7 +182,22 @@ function WealthCalc() {
         return p0 + t * (p1 - p0);
       }
     }
-    return 99.99;
+    return 99;
+  }
+
+  // The same table read the other way: percentile → £ thousands
+  function wealthAt(p) {
+    if (p <= ANCHORS[0][1]) return ANCHORS[0][0];
+    for (var i = 0; i < ANCHORS.length - 1; i++) {
+      var _ANCHORS$i2 = _slicedToArray(ANCHORS[i], 2),
+        k0 = _ANCHORS$i2[0],
+        p0 = _ANCHORS$i2[1];
+      var _ANCHORS2 = _slicedToArray(ANCHORS[i + 1], 2),
+        k1 = _ANCHORS2[0],
+        p1 = _ANCHORS2[1];
+      if (p <= p1) return k0 + (p - p0) / (p1 - p0) * (k1 - k0);
+    }
+    return ANCHORS[ANCHORS.length - 1][0];
   }
   var _useState = useState(150),
     _useState2 = _slicedToArray(_useState, 2),
@@ -189,15 +205,13 @@ function WealthCalc() {
     setWealth = _useState2[1]; // £k
   var pct = pctFor(wealth);
 
-  // Generate a rough Lorenz-style curve for visual context
+  // Household wealth at each percentile, for visual context
   var curve = useMemo(function () {
-    var N = 50;
+    var N = 101; // one point per percentile
     return Array.from({
       length: N
     }, function (_, i) {
-      var p = i / (N - 1);
-      // Skewed lognormal-ish wealth curve
-      return Math.pow(p, 3.8) * 100;
+      return Math.max(0, wealthAt(i / (N - 1) * 100));
     });
   }, []);
   var yourX = pct / 100;
@@ -223,11 +237,11 @@ function WealthCalc() {
     style: {
       color: 'var(--teal)'
     }
-  }, "\u25CF"), " WEALTHLENS \xB7 personal percentile \xB7 UK"), /*#__PURE__*/React.createElement("span", {
+  }, "\u25CF"), " WEALTHLENS \xB7 household percentile \xB7 GB"), /*#__PURE__*/React.createElement("span", {
     style: {
       color: 'var(--ink-mute)'
     }
-  }, "FIG. 7 \u2014 illustrative \xB7 ONS WAS shape")), /*#__PURE__*/React.createElement("div", {
+  }, "FIG. 7 \u2014 ONS, April 2018 to March 2020")), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: 20,
       display: 'grid',
@@ -249,7 +263,7 @@ function WealthCalc() {
       margin: '0 0 16px',
       lineHeight: 1.1
     }
-  }, "UK net household wealth, ", /*#__PURE__*/React.createElement("em", {
+  }, "Net household wealth, ", /*#__PURE__*/React.createElement("em", {
     style: {
       color: 'var(--teal)'
     }
@@ -277,6 +291,8 @@ function WealthCalc() {
   }, "\xA3"), /*#__PURE__*/React.createElement("input", {
     type: "number",
     value: wealth,
+    min: 0,
+    "aria-label": "Household net wealth in thousands of pounds",
     onChange: function onChange(e) {
       return setWealth(Math.max(0, Math.min(1000000, +e.target.value || 0)));
     },
@@ -303,6 +319,7 @@ function WealthCalc() {
     max: 5000,
     step: 5,
     value: wealth,
+    "aria-label": "Household net wealth in thousands of pounds",
     onChange: function onChange(e) {
       return setWealth(+e.target.value);
     }
@@ -316,7 +333,7 @@ function WealthCalc() {
       letterSpacing: '0.05em',
       marginTop: 4
     }
-  }, /*#__PURE__*/React.createElement("span", null, "\xA30"), /*#__PURE__*/React.createElement("span", null, "\xA3500k"), /*#__PURE__*/React.createElement("span", null, "\xA31M"), /*#__PURE__*/React.createElement("span", null, "\xA32.5M"), /*#__PURE__*/React.createElement("span", null, "\xA35M+")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "\xA30"), /*#__PURE__*/React.createElement("span", null, "\xA31.25M"), /*#__PURE__*/React.createElement("span", null, "\xA32.5M"), /*#__PURE__*/React.createElement("span", null, "\xA33.75M"), /*#__PURE__*/React.createElement("span", null, "\xA35M+")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 18,
       padding: '14px 16px',
@@ -344,13 +361,13 @@ function WealthCalc() {
       letterSpacing: '-0.02em',
       lineHeight: 1
     }
-  }, pct.toFixed(1)), /*#__PURE__*/React.createElement("span", {
+  }, pct >= 99 ? '99' : pct.toFixed(1)), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: 'var(--serif)',
       fontSize: 18,
       color: 'var(--ink-dim)'
     }
-  }, "th")), /*#__PURE__*/React.createElement("div", {
+  }, pct >= 99 ? 'th and up' : 'th')), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: 'var(--serif)',
       fontSize: 14,
@@ -359,12 +376,12 @@ function WealthCalc() {
       marginTop: 6,
       lineHeight: 1.5
     }
-  }, pct < 50 ? "You sit below the UK median household. ".concat((100 - pct).toFixed(0), "% of households have more.") : pct < 90 ? "You sit above the UK median. ".concat((100 - pct).toFixed(0), "% of households have more wealth than you.") : pct < 99 ? "Top ".concat((100 - pct).toFixed(1), "% of UK households. Statistically: rare.") : "Top ".concat(Math.max(0.01, 100 - pct).toFixed(2), "%. The chart you're sitting on, at this scale, is mostly drawing you.")))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, Math.abs(pct - 50) < 0.05 ? 'You sit right at the median household in Great Britain.' : pct < 50 ? "You sit below the median household in Great Britain. ".concat((100 - pct).toFixed(0), "% of households have more.") : pct < 90 ? "You sit above the median household in Great Britain. ".concat((100 - pct).toFixed(0), "% of households have more wealth than you.") : pct < 99 ? "Top ".concat((100 - pct).toFixed(1), "% of households. Statistically: rare.") : "Top 1%. The ONS table stops at the 99th percentile, so the chart does too."))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
       marginBottom: 6
     }
-  }, "UK wealth distribution \xB7 your position"), /*#__PURE__*/React.createElement(PercentileChart, {
+  }, "Household wealth by percentile \xB7 your position"), /*#__PURE__*/React.createElement(PercentileChart, {
     curve: curve,
     yourX: yourX,
     pct: pct
@@ -376,7 +393,7 @@ function WealthCalc() {
       color: 'var(--ink-mute)',
       letterSpacing: '0.05em'
     }
-  }, "x = percentile \xB7 y = relative net wealth (illustrative shape, ONS WAS form)"))), /*#__PURE__*/React.createElement("div", {
+  }, "x = percentile \xB7 y = net household wealth, to \xA33.7M \xB7 source: ONS Wealth and Assets Survey"))), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '8px 16px',
       borderTop: '1px solid var(--rule)',
@@ -410,6 +427,8 @@ function PercentileChart(_ref) {
   var yVal = curve[i0] * (1 - t) + curve[i1] * t;
   var yourYPx = h - yVal / max * (h - 8) - 4;
   return /*#__PURE__*/React.createElement("svg", {
+    role: "img",
+    "aria-label": "Household wealth rises slowly to \xA3302,500 at the median, then steeply to about \xA33.7 million at the 99th percentile. Your position: ".concat(pct >= 99 ? "99 or above" : pct.toFixed(1), "."),
     width: "100%",
     height: h,
     viewBox: "0 0 ".concat(w, " ").concat(h),
@@ -466,33 +485,37 @@ function PercentileChart(_ref) {
     stroke: "var(--paper)",
     strokeWidth: "2"
   }), /*#__PURE__*/React.createElement("text", {
-    x: yourPx + 8,
+    x: yourX > 0.8 ? yourPx - 8 : yourPx + 8,
+    textAnchor: yourX > 0.8 ? 'end' : 'start',
     y: Math.max(14, yourYPx - 8),
     style: {
       fontFamily: 'var(--mono)',
       fontSize: 10,
       fill: 'var(--rouge)'
     }
-  }, "you \xB7 ", pct.toFixed(1), "%"));
+  }, "you \xB7 ", pct >= 99 ? '99+' : pct.toFixed(1)));
 }
 
 /* ============ Chart article mock — broadsheet data layout ============ */
 function ChartArticleMock() {
-  // Generate two-series area chart: bottom 50% share & top 1% share, 1820–2023
+  // Top 10% and top 1% wealth shares, 1820–2024: World Inequality Database, as published by
+  // WealthLens (accessed 2026-05-14). Points every 10 to 30 years, joined by straight lines.
+  var YEARS = [1820, 1850, 1880, 1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2024];
+  var TOP10 = [94.6, 95.0, 97.0, 96.4, 94.5, 94.1, 90.5, 90.5, 86.5, 78.3, 72.1, 58.3, 51.6, 55.8, 54.6, 56.8, 57.1];
+  var TOP1 = [68.0, 68.7, 72.0, 71.6, 68.5, 59.3, 57.6, 53.5, 45.1, 38.6, 30.7, 21.1, 18.7, 20.4, 20.0, 20.9, 21.3];
   var N = 60;
-  var top1 = Array.from({
-    length: N
-  }, function (_, i) {
-    // S-curve dip mid-20th century then rise
-    var t = i / (N - 1);
-    return 28 + 8 * Math.sin(t * Math.PI * 1.4 - 1.4) + (t > 0.6 ? (t - 0.6) * 20 : 0) - (t > 0.3 && t < 0.6 ? 6 : 0);
-  });
-  var bot50 = Array.from({
-    length: N
-  }, function (_, i) {
-    var t = i / (N - 1);
-    return 5 + 7 * Math.sin(t * Math.PI * 1.1) * (t < 0.6 ? 1 : 0.4) - (t > 0.6 ? (t - 0.6) * 8 : 0);
-  });
+  var evenly = function evenly(values) {
+    return Array.from({
+      length: N
+    }, function (_, i) {
+      var year = YEARS[0] + i / (N - 1) * (YEARS[YEARS.length - 1] - YEARS[0]);
+      var j = Math.max(1, YEARS.findIndex(function (y) {
+        return y >= year;
+      }));
+      var t = (year - YEARS[j - 1]) / (YEARS[j] - YEARS[j - 1]);
+      return values[j - 1] + t * (values[j] - values[j - 1]);
+    });
+  };
   return /*#__PURE__*/React.createElement("div", {
     "data-tilt": true,
     style: {
@@ -519,7 +542,7 @@ function ChartArticleMock() {
       color: 'var(--teal)'
     },
     className: "pulse"
-  }, "\u25CF"), " wealthlens.uk/charts/wealth-shares"), /*#__PURE__*/React.createElement("span", {
+  }, "\u25CF"), " chris0jeky.github.io/wealthlens-hq/charts/wealth-shares"), /*#__PURE__*/React.createElement("span", {
     style: {
       color: 'var(--ink-mute)'
     }
@@ -561,7 +584,7 @@ function ChartArticleMock() {
       fontSize: 14,
       color: 'var(--ink-dim)'
     }
-  }, "UK wealth shares by group, 1820\u20132023."), /*#__PURE__*/React.createElement("div", {
+  }, "UK wealth shares by group, 1820\u20132024."), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(3, 1fr)',
@@ -569,7 +592,7 @@ function ChartArticleMock() {
       margin: '0 18px',
       background: 'var(--rule)'
     }
-  }, [['TOP 1%', '21%', 'of total'], ['TOP 10%', '57%', 'of total'], ['BOTTOM 50%', '5%', 'of total']].map(function (_ref2, i) {
+  }, [['TOP 1%', '21%', 'of total'], ['TOP 10%', '57%', 'of total'], ['OTHER 90%', '43%', 'of total']].map(function (_ref2, i) {
     var _ref3 = _slicedToArray(_ref2, 3),
       lbl = _ref3[0],
       val = _ref3[1],
@@ -611,13 +634,13 @@ function ChartArticleMock() {
     }
   }, /*#__PURE__*/React.createElement(TwoSeriesChart, {
     series: [{
-      data: top1,
+      data: evenly(TOP10),
+      color: 'var(--teal)',
+      label: 'Top 10%'
+    }, {
+      data: evenly(TOP1),
       color: 'var(--rouge)',
       label: 'Top 1%'
-    }, {
-      data: bot50,
-      color: 'var(--teal)',
-      label: 'Bottom 50%'
     }]
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -628,7 +651,7 @@ function ChartArticleMock() {
       color: 'var(--ink-mute)',
       marginTop: 4
     }
-  }, /*#__PURE__*/React.createElement("span", null, "1820"), /*#__PURE__*/React.createElement("span", null, "1900"), /*#__PURE__*/React.createElement("span", null, "1950"), /*#__PURE__*/React.createElement("span", null, "2000"), /*#__PURE__*/React.createElement("span", null, "2023")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "1820"), /*#__PURE__*/React.createElement("span", null, "1871"), /*#__PURE__*/React.createElement("span", null, "1922"), /*#__PURE__*/React.createElement("span", null, "1973"), /*#__PURE__*/React.createElement("span", null, "2024")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 14,
@@ -645,7 +668,7 @@ function ChartArticleMock() {
     style: {
       color: 'var(--teal)'
     }
-  }, "\u25A0"), " Bottom 50% share"))), /*#__PURE__*/React.createElement("div", {
+  }, "\u25A0"), " Top 10% share"))), /*#__PURE__*/React.createElement("div", {
     style: {
       margin: '14px 18px 0',
       padding: '8px 10px',
@@ -660,7 +683,7 @@ function ChartArticleMock() {
       color: 'var(--ink-2)',
       letterSpacing: '0.1em'
     }
-  }, "SOURCE:"), ' ', "World Inequality Database \xB7 wid.world \xB7 Accessed 2026-05-12"), /*#__PURE__*/React.createElement("div", {
+  }, "SOURCE:"), ' ', "World Inequality Database \xB7 wid.world \xB7 Accessed 2026-05-14 \xB7 selected years"), /*#__PURE__*/React.createElement("div", {
     style: {
       margin: '8px 18px 14px',
       borderTop: '1px solid var(--rule)',
@@ -696,7 +719,7 @@ function ChartArticleMock() {
     style: {
       color: 'var(--teal)'
     }
-  }, "\u25CF FRESH \xB7 2d")));
+  }, "SNAPSHOT \xB7 MAY 2026")));
 }
 function TwoSeriesChart(_ref4) {
   var series = _ref4.series,
@@ -721,6 +744,8 @@ function TwoSeriesChart(_ref4) {
     return pathFor(data) + " L".concat(w, ",").concat(h, " L0,").concat(h, " Z");
   }
   return /*#__PURE__*/React.createElement("svg", {
+    role: "img",
+    "aria-label": "Share of UK wealth, 1820 to 2024. The top 10% fell from about 95% to 57%, and the top 1% from 68% to 21%, with the low points around 1990.",
     width: "100%",
     height: h,
     viewBox: "0 0 ".concat(w, " ").concat(h),
@@ -774,7 +799,7 @@ function TwoSeriesChart(_ref4) {
 
 /* ============ Chart catalogue ============ */
 function ChartCatalogue() {
-  var charts = [['01', 'UK Wealth Shares', 'WID.world', '1820–2024'], ['02', 'Wealth by Decile', 'ONS WAS', 'ongoing'], ['03', 'Housing Affordability by Region', 'ONS', '2010–'], ['04', 'Capital Gains Concentration', 'HMRC', 'annual'], ['05', 'Productivity vs. Pay', 'ONS', '1970–'], ['06', 'Regional Income (GDHI)', 'ONS', 'annual'], ['07', 'Tax Composition', 'HMRC', 'rolling'], ['08', 'Bank Rate vs. CPI', 'Bank of England', 'monthly'], ['09', 'Child Poverty by Region', 'DWP / HMRC', 'annual'], ['10', 'Generational Wealth Gap', 'Resolution Foundation', 'cohort']];
+  var charts = [['01', 'UK Wealth Shares', 'WID.world', '1820–2024'], ['02', 'Wealth by Decile', 'ONS WAS', '2020–22'], ['03', 'Housing Affordability by Region', 'ONS', '1997–2025'], ['04', 'Capital Gains Concentration', 'HMRC', 'annual'], ['05', 'Productivity vs. Pay', 'ONS · illustrative', '1970–2023'], ['06', 'Regional Income (GDHI)', 'ONS', '2023'], ['07', 'Tax Composition', 'HMRC · illustrative', '2018–24'], ['08', 'Bank Rate vs. CPI', 'Bank of England', '2000–2026'], ['09', 'Child Poverty by Region', 'DWP / HMRC', '2021–24'], ['10', 'Generational Wealth Gap', 'Resolution Foundation', 'cohort'], ['11', 'Real Wage Stagnation', 'ONS ASHE · illustrative', '2000–2024'], ['12', 'Who Pays Inheritance Tax?', 'HMRC', 'annual']];
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
@@ -792,7 +817,7 @@ function ChartCatalogue() {
         padding: '8px 14px',
         alignItems: 'baseline',
         borderRight: i % 2 === 0 ? '1px solid var(--rule)' : 'none',
-        borderBottom: i < 8 ? '1px solid var(--rule)' : 'none',
+        borderBottom: i < 10 ? '1px solid var(--rule)' : 'none',
         background: i % 2 === 0 ? 'var(--paper-2)' : 'var(--paper)'
       }
     }, /*#__PURE__*/React.createElement("span", {
