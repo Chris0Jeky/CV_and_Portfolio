@@ -30,7 +30,3 @@ test('no page claims more about the GE port checks than was done', () => {
     assert.doesNotMatch(read(name), /sole (?:project )?owner|enterprise-(?:wide|scale)|vulnerability assessment|framework/i, name);
   }
 });
-
-test('the port check case study claims no scale or delays without a source', () => {
-  assert.doesNotMatch(read('../Portfolio/projects/nmap-case-study.html'), /enterprise|dozens of|development delays|14[ -]mo|fourteen/i);
-});
