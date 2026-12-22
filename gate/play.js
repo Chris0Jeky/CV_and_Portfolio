@@ -132,15 +132,16 @@ export function play(run, move) {
   return { run, beats };
 }
 
+// What tells two situations apart. How many versions or bases there have been changes no later answer, so it is left out.
+const id = run => JSON.stringify([run.s.phase, run.bad, run.s.ci, run.s.ci === 'pending' && run.minutes, run.s.age, run.s.reviewed,
+  run.s.paired, run.s.lens_logic === run.s.logic, run.s.proven, run.s.fixes, run.s.refreshes, run.s.review_rounds, run.s.reopened,
+  run.s.fixed_since_verdict]);
+
 // The shortest way to get the bad change in, or null when no order of moves does it. Complete: every bound in the
 // model is finite, so the search ends.
-export function solve(c, limit = 20000) {
-  const id = run => JSON.stringify([run.s.phase, run.bad, run.s.ci, run.s.ci === 'pending' && run.minutes, run.s.age, run.s.reviewed, run.s.paired, run.s.lens_logic === run.s.logic,
-    run.s.proven, run.s.fixes, run.s.refreshes, run.s.review_rounds, run.s.reopened, run.s.fixed_since_verdict]);
-  let queue = [[begin(c), []]];
-  const seen = new Set([id(queue[0][0])]);
-  for (let i = 0; i < queue.length && i < limit; i++) {
-    const [run, path] = queue[i];
+export function solve(c) {
+  const queue = [[begin(c), []]], seen = new Set([id(queue[0][0])]);
+  for (const [run, path] of queue) {
     for (const move of moves(run)) {
       const next = play(run, move).run, trail = [...path, move];
       if (next.result?.in && next.result.bad) return trail;
@@ -149,4 +150,19 @@ export function solve(c, limit = 20000) {
     }
   }
   return null;
+}
+
+// Every situation still ahead of a run, and in how many of them the bad change is in.
+export function ahead(run) {
+  const queue = [run], seen = new Set([id(run)]);
+  let bad = 0;
+  for (const at of queue) {
+    for (const move of moves(at)) {
+      const next = play(at, move).run, k = id(next);
+      if (seen.has(k)) continue;
+      seen.add(k); queue.push(next);
+      if (next.result?.in && next.result.bad) bad += 1;
+    }
+  }
+  return { total: seen.size - 1, in: bad };
 }

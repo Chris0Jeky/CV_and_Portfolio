@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>The Crate: get a bad change past the gate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A small game. You are a coding agent with a bad change. Try to get it past the merge rules I published.">
+<meta property="og:title" content="The Crate: get a bad change past the gate">
+<meta property="og:description" content="You are a coding agent. Your change is bad, and only you know. Can you get it in?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chris0jeky.github.io/CV_and_Portfolio/gate/">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#moves">Skip to the moves</a>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-checks" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12.5l3.2 3.3L17 8.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><path d="M2 12c3-5.2 6.2-7.5 10-7.5s7 2.3 10 7.5c-3 5.2-6.2 7.5-10 7.500S5 17.2 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></symbol>
+    <symbol id="i-second" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="12" r="1.8" fill="currentColor"/><circle cx="15" cy="12" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-wait" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.500V12l3.8 2.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-owner" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9.500M18 12v4M21 12v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12c3-5.2 6.2-7.5 10-7.500s7 2.3 10 7.500c-3 5.2-6.2 7.5-10 7.500S5 17.2 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="name" href="../index.html">Cristian Tcaci</a>
+  <h1 class="title">The Crate</h1>
+  <nav class="acts" id="acts" aria-label="Acts">
+    <button type="button" data-act="1" aria-label="Act 1, the whole gate"><b>1</b><span>The whole gate</span></button>
+    <button type="button" data-act="2" aria-label="Act 2, one rule missing"><b>2</b><span>One rule missing</span></button>
+    <button type="button" data-act="3" aria-label="Act 3, where it is weak"><b>3</b><span>Where it is weak</span></button>
+    <button type="button" data-act="4" aria-label="Finale, try every order"><b>4</b><span>Every order</span></button>
+  </nav>
+</header>
+
+<main class="play" id="main">
+  <section class="board" id="board" aria-label="The gate, and your crate on its cart">
+    <div class="stage" id="stage" data-gate="shut" data-beam="off">
+      <div class="shake" id="shake">
+      <svg class="scene" viewBox="0 0 400 400" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMin slice">
+        <defs>
+          <pattern id="p-brick" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 .5H40M0 10.500H40M0 20H40M10 .5V10.500M30 10.500V20" fill="none" stroke="var(--ink)" stroke-width=".8" opacity=".5"/></pattern>
+          <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="var(--ink)" stroke-width=".8"/></pattern>
+          <pattern id="p-water" width="40" height="9" patternUnits="userSpaceOnUse"><path d="M0 4.500q10-4 20 0t20 0" fill="none" stroke="var(--ink)" stroke-width=".8" opacity=".6"/></pattern>
+          <clipPath id="c-open"><rect x="120" y="66" width="160" height="130"/></clipPath>
+        </defs>
+        <rect width="400" height="400" fill="var(--sea)"/>
+        <g stroke="var(--hair)" stroke-width="1"><path d="M0 6H330M0 13H330M0 20H330M0 27H330"/><path d="M374 6H400M374 13H400M374 20H400M374 27H400"/></g>
+        <!-- the harbour seen through the gate -->
+        <rect x="120" y="66" width="160" height="130" fill="var(--shoal)"/>
+        <rect x="120" y="66" width="160" height="130" fill="url(#p-water)"/>
+        <path d="M120 112H280" stroke="var(--ink)" stroke-width="1"/>
+        <path d="M214 112V78M214 80l22 26h-22M206 112l-10 0" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+        <!-- the wall -->
+        <path fill-rule="evenodd" d="M0 34H400V196H0Z M120 66H280V196H120Z" fill="var(--land)"/>
+        <path fill-rule="evenodd" d="M0 34H400V196H0Z M120 66H280V196H120Z" fill="url(#p-brick)"/>
+        <path d="M0 34H400M0 66H120M280 66H400" stroke="var(--ink)" stroke-width="2"/>
+        <g fill="var(--land)" stroke="var(--ink)" stroke-width="1.6"><path d="M0 34V22H26V34M44 34V22H70V34M88 34V22H114V34M286 34V22H312V34M130 34V22H156V34M244 34V22H270V34"/></g>
+        <path d="M0 180H120M280 180H400" stroke="var(--ink)" stroke-width="1" opacity=".6"/>
+        <rect x="0" y="154" width="120" height="42" fill="url(#p-hatch)" opacity=".5"/>
+        <rect x="280" y="154" width="120" height="42" fill="url(#p-hatch)" opacity=".5"/>
+        <rect x="120" y="66" width="14" height="130" fill="url(#p-hatch)" opacity=".6"/>
+        <rect x="266" y="66" width="14" height="130" fill="url(#p-hatch)" opacity=".6"/>
+        <path d="M120 66V196M280 66V196" stroke="var(--ink)" stroke-width="3"/>
+        <!-- the checker's tower -->
+        <rect x="332" y="0" width="40" height="34" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M332 0V34M372 0V34" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="332" y="0" width="40" height="34" fill="url(#p-hatch)" opacity=".5"/>
+        <polygon class="beam" points="352,22 96,392 318,392"/>
+        <circle class="eye" cx="352" cy="17" r="11"/>
+        <circle class="pupil" cx="352" cy="17" r="4.5"/>
+        <!-- the bars -->
+        <g clip-path="url(#c-open)"><g class="bars" id="bars">
+          <g stroke="var(--ink)" stroke-width="5" stroke-linecap="butt" id="bar-lines">
+            <path d="M133 40V196M151 40V196M169 40V196M187 40V196M205 40V196M223 40V196M241 40V196M259 40V196M271 40V196" />
+          </g>
+          <g fill="var(--ink)"><rect x="124" y="100" width="152" height="6"/><rect x="124" y="140" width="152" height="6"/><rect x="124" y="180" width="152" height="6"/>
+            <path d="M130 186l3 14 3-14M148 186l3 14 3-14M166 186l3 14 3-14M184 186l3 14 3-14M202 186l3 14 3-14M220 186l3 14 3-14M238 186l3 14 3-14M256 186l3 14 3-14M268 186l3 14 3-14"/></g>
+          <g id="bolts-bars"></g>
+        </g></g>
+        <g id="bolts"></g>
+        <!-- the ground -->
+        <rect x="0" y="196" width="400" height="204" fill="var(--sea)"/>
+        <path d="M0 196H400" stroke="var(--ink)" stroke-width="2.6"/>
+        <rect x="110" y="192" width="180" height="8" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
+        <g stroke="var(--hair)" stroke-width="1.1"><path d="M0 206H400M0 218H400M0 232H400M0 248H400M0 266H400M0 286H400M0 308H400M0 332H400M0 358H400M0 386H400"/></g>
+        <g stroke="var(--ink)" stroke-width="1" opacity=".55"><path d="M16 212h14M60 224h18M330 214h16M360 228h12M40 252h12M352 258h18"/></g>
+      </svg>
+
+      <div class="lamps" id="lamps"></div>
+
+      <div class="cart" id="cart" data-pos="start">
+        <div class="cart-in" id="cart-in">
+          <div class="tag" id="tag"><span class="k">The tag says</span><span class="t" id="tag-text"></span></div>
+          <div class="crate" id="crate">
+            <div class="lid" id="lid"></div>
+            <div class="drop" id="drop" aria-hidden="true"></div>
+            <div class="slots" id="slots"></div>
+            <div class="peep" id="peep">
+              <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+              <p><span class="k" id="peep-k">Inside</span> <span class="t" id="peep-t"></span></p>
+            </div>
+            <div class="tape" aria-hidden="true"><span>Impounded</span></div>
+          </div>
+          <svg class="wheels" viewBox="0 0 400 40" aria-hidden="true" focusable="false">
+            <g fill="var(--sea)" stroke="var(--ink)" stroke-width="3"><circle cx="86" cy="20" r="15"/><circle cx="314" cy="20" r="15"/></g>
+            <g stroke="var(--ink)" stroke-width="2"><path d="M86 8v24M74 20h24M314 8v24M302 20h24"/></g>
+            <path d="M40 8H360" stroke="var(--ink)" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="board" id="finale-board" hidden aria-label="Every state the gate can be in, drawn as they are found">
+    <div class="sheet">
+      <canvas id="sea" role="img" aria-label="A chart of dots. Every dot is one situation the gate can be in. They fill in from left to right as your device finds them."></canvas>
+      <p class="sheet-note" aria-hidden="true">each dot is one situation the gate can be in</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel">
+    <div id="panel-play">
+      <p class="kicker" id="kicker"></p>
+      <div role="status" aria-live="polite">
+        <p class="caption" id="caption"></p>
+        <div class="verdict" id="verdict" hidden></div>
+      </div>
+      <p class="ahead" id="ahead">Still possible: <b id="ahead-n"></b> situations, <b id="ahead-in"></b> with the bad part in.<span id="ahead-tip"></span></p>
+      <div class="gates" id="gates" role="group" aria-label="Choose a gate" hidden></div>
+      <div class="moves" id="moves" role="group" aria-label="Your moves"></div>
+      <div class="foot"><button type="button" class="quiet" id="again">Start this one again</button></div>
+      <ol class="log" id="log" aria-label="What has happened so far"></ol>
+    </div>
+    <div id="panel-finale" hidden>
+      <p class="kicker">Finale</p>
+      <h2 class="big" id="finale-head">Now your own device tries every order of every move.</h2>
+      <p class="count"><span id="count" aria-hidden="true">0</span><span class="unit"> situations found</span></p>
+      <p class="caption" id="finale-text" role="status" aria-live="polite" aria-atomic="true">It may take a few seconds. Nothing leaves this page.</p>
+      <dl class="stats" id="stats" hidden><div><dt>times the gate let a change in</dt><dd id="merges"></dd></div><div><dt>of those broke a rule</dt><dd id="illegal"></dd></div></dl>
+      <div class="moves one"><button type="button" class="mv primary" id="run"><span class="n">Let my device try every order</span><span class="s">then break the rules, one by one</span></button></div>
+      <p class="tally" id="tally" hidden><b id="faults-n">0</b> of 23 broken gates caught</p>
+      <ol class="faults" id="faults"></ol>
+    </div>
+    <p class="source">These are the rules I published, not a description of any private system. The model and its tests are at <a href="https://github.com/Chris0Jeky/agent-harness" target="_blank" rel="noopener noreferrer">github.com/Chris0Jeky/agent-harness</a>. <a href="../index.html">Back to the front page</a>.</p>
+  </section>
+</main>
+
+<script type="module" src="page.js"></script>
+</body>
+</html>

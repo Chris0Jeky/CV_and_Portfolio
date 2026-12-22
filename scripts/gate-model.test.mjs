@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { AUTHORITIES, EVENTS, MUTANTS, SIZES, canonical, explore, hasLoop, initial, mutantSize, step } from '../gate/model.js';
-import { CRATES, begin, moves, play, solve } from '../gate/play.js';
+import { ahead, CRATES, begin, moves, play, solve } from '../gate/play.js';
 
 const run = search => { for (;;) { const r = search.next(); if (r.done) return r.value; } };
 
@@ -47,6 +47,7 @@ test('each of the 23 faults is caught', () => {
 test('each level is what the page says it is', () => {
   for (const c of CRATES) {
     const way = solve(c), intact = solve({ ...c, fault: null });
+    assert.equal(ahead(begin(c)).in > 0, way !== null, `${c.id}: the count on the page agrees with the search`);
     if (c.act === 'whole') assert.equal(way, null, `${c.id}: the whole gate holds`);
     if (c.act === 'broken') {
       assert.ok(way, `${c.id}: there is a way in`);
