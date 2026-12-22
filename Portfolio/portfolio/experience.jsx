@@ -138,9 +138,10 @@ function GEDigitalReport() {
             <span className="stamp" style={{ color: 'var(--gold)' }}>GE Spotlight Award · Smallworld release, Dec 2023</span>
           </div>
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)' }}>
-            Then I took over a security automation project. I extended <strong>Nmap</strong>{' '}
-            port scanning from internal builds to the Jenkins pipelines that deploy to AWS,
-            across 72 products and about 140 pipelines, using Bash and Groovy. Each fresh
+            Then came security automation. The port checks on AWS deployments existed, but
+            people ran them by hand. I automated them with <strong>Nmap</strong>, Bash and
+            Groovy, across 72 products and about 140 Jenkins pipelines, over months of research,
+            trials, implementation and adjustment. Each fresh
             deployment's open ports are checked against a per-product allow-list, and an
             unexpected port fails the build. Telling ephemeral-port noise from real exposure
             was most of the work, done with DevOps engineers and security architects.
@@ -323,7 +324,7 @@ function Timeline() {
     { year: 'Mar 2025 —', title: 'DeliveraSoft · Software Engineer (Contract)', body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.' },
     { year: '2025', title: 'BSc (Hons) Computer Science · First Class · Middlesex', body: 'With Industrial Placement.' },
     { year: '2025', title: 'SGAI-AI 2025 · Springer publication', body: 'Lead author on the N-Person Prisoners\' Dilemma paper; presented it at the conference.' },
-    { year: '2023 — 24', title: 'GE Digital · Software Engineer Intern (14 months)', body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then Nmap port checks on the Jenkins pipelines that deploy to AWS, across 72 products and about 140 pipelines.' },
+    { year: '2023 — 24', title: 'GE Digital · Software Engineer Intern (14 months)', body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines.' },
   ];
   return (
     <div>
