@@ -52,7 +52,6 @@ window.ByTheNumbers = function ByTheNumbers() {
     { v: '23', l: 'seeded defects · all caught', accent: 'forest' },
     { v: '72', l: 'products · nmap port checks · ge' },
     { v: '~140', l: 'deploy pipelines · ge' },
-    { v: '14', l: 'months · ge digital placement' },
     { v: '138', l: 'tranco sites · heedline run · may 2026', accent: 'rouge' },
     { v: '0.2 GB', l: 'sdxl decode spill · was 3.7 GB · sep 2026', accent: 'teal' },
     { v: '1', l: 'paper · springer · SGAI-AI 25', accent: 'gold' },

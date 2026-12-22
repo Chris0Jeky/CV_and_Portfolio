@@ -96,9 +96,6 @@ window.ByTheNumbers = function ByTheNumbers() {
     v: '~140',
     l: 'deploy pipelines · ge'
   }, {
-    v: '14',
-    l: 'months · ge digital placement'
-  }, {
     v: '138',
     l: 'tranco sites · heedline run · may 2026',
     accent: 'rouge'
