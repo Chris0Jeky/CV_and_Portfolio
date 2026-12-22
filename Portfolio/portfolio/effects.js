@@ -660,7 +660,7 @@
         const p = target.dataset.proj;
         return ({
           wealthlens: { k: 'wealthlens', b: "The civic-data one. Sourced charts on UK wealth inequality." },
-          taskdeck:   { k: 'taskdeck',   b: "The local-first one. v0.3.0 beta; anything the chat wants to change becomes a proposal you approve." },
+          taskdeck:   { k: 'taskdeck',   b: "The local-first one. v0.3.1 beta; anything the chat wants to change becomes a proposal you approve." },
           metricalgo: { k: 'metricalgo', b: "An options analytics platform in closed beta, where I'm a software engineer; I built its AI research assistant." },
           navsentinel:{ k: 'navsentinel',b: "The security one. Scores clicks for signs of deception before they navigate." },
           npdl:       { k: 'npdl',       b: "The research one. Springer / SGAI-AI 2025. Cooperation emerges, defection spreads in clusters. Same instinct as the rest of my work." },
