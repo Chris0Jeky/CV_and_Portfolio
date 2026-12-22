@@ -1,0 +1,50 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const html = read('index.html'), page = read('fleet/page.js'), { ports } = JSON.parse(read('fleet/fleet.json'));
+const entries = new Map([...html.matchAll(/<li id="([^"]+)" data-port="([^"]+)">.*?<h3><a href="([^"]+)"/g)].map(([, id, port, href]) => [port, { id, href }]));
+
+/** The links the shipped card builds for one harbour, as [text, address] pairs. */
+function links(port) {
+  const places = page.match(/const PLACES = \{[\s\S]*?\n\};/)[0], ways = page.match(/ {2}function ways\(p\) \{[\s\S]*?\n {2}\}/)[0];
+  const make = (tag, text) => ({ tag, text, kids: [], append(...k) { this.kids.push(...k); } });
+  const document = {
+    querySelector(selector) {
+      const e = entries.get(selector.match(/data-port="([^"]+)"/)[1]);
+      return e ? { id: e.id, querySelector: () => ({ href: e.href }) } : null;
+    },
+  };
+  const list = runInNewContext(`${places}\n${ways}\nways(port)`, { document, make, URL, port });
+  return list.kids.map(li => { const a = li.kids[0]; if (a.href.startsWith('https:')) assert.equal(a.rel, 'noopener noreferrer'); return [a.text, a.href]; });
+}
+const port = id => ports.find(p => p.id === id);
+
+test('every harbour leads to its live page or its source within its first two links', () => {
+  for (const p of ports.filter(p => p.id !== 'other')) {
+    const found = links(p).map(l => l[1]);
+    assert.ok(found.slice(0, 2).includes(`https://github.com/Chris0Jeky/${p.id}`), `${p.id} has no source link`);
+    const entry = entries.get(p.id);
+    if (!entry) continue;
+    assert.ok(found.slice(0, 2).includes(entry.href), `${p.id} does not lead to the address in its entry`);
+    assert.equal(found.at(-1), `#${entry.id}`);
+  }
+});
+
+test('the live page comes first, and a project without one starts with its source', () => {
+  assert.deepEqual(links(port('MDviewer')), [
+    ['Open MDviewer', 'https://mdviewer-c9r.pages.dev/'],
+    ['Source on GitHub', 'https://github.com/Chris0Jeky/MDviewer'],
+    ['More about it below', '#port-MDviewer'],
+  ]);
+  assert.deepEqual(links(port('Loomward')).map(l => l[0]), ['Source on GitHub', 'More about it below']);
+  assert.deepEqual(links(port('agent-harness')).map(l => l[0]), ['Source on GitHub']);
+  assert.deepEqual(links(port('other')), [['See what the fleet built', '#harbours']]);
+});
+
+test('the addresses inside the page exist, once each', () => {
+  for (const id of [...[...entries.values()].map(e => e.id), 'harbours']) assert.equal(html.split(` id="${id}"`).length, 2, id);
+  assert.equal(entries.size, html.match(/data-port="/g).length);
+});

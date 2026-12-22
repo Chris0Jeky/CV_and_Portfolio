@@ -76,6 +76,9 @@ html:not(.js) :is(.acts button, .rail, .dial, .try, .track, .clockface) { displa
 .card b { display: block; padding-right: 22px; font: 500 19px/1.2 var(--serif); overflow-wrap: anywhere; }
 .card span { display: block; margin-top: 7px; color: var(--muted); font-size: 14px; }
 .card a { display: inline-block; margin-top: 9px; }
+.card ul { margin: 9px 0 0; padding: 0; list-style: none; }
+.card li a { margin: 0; padding: 3px 0; }
+.card li + li { margin-top: 4px; }
 .card button { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; border: 0; background: none; font-size: 20px; line-height: 1; }
 .card:not(.pinned) button { display: none; }
 .rail { display: grid; grid-template-columns: auto 1fr auto; gap: 0 20px; align-items: center; border-top: 1.5px solid var(--rule); background: var(--sea); }
@@ -191,6 +194,7 @@ output { font-variant-numeric: tabular-nums; }
 .ports li > svg { color: var(--soft); }
 .ports h3 { font-size: 28px; }
 .ports h3 a { color: var(--text); }
+.ports li:target h3 a { text-decoration-color: var(--note); text-decoration-thickness: 3px; }
 .ports h3 + p { margin-top: 5px; line-height: 1.5; }
 .ports .state { margin-top: 6px; font-size: 15px; color: var(--muted); }
 .ports .dots { margin-top: 2px; }
