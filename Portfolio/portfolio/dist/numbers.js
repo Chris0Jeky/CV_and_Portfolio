@@ -100,11 +100,11 @@ window.ByTheNumbers = function ByTheNumbers() {
     l: 'months · ge digital placement'
   }, {
     v: '138',
-    l: 'tranco sites · heedline run',
+    l: 'tranco sites · heedline run · may 2026',
     accent: 'rouge'
   }, {
     v: '0.2 GB',
-    l: 'gpu spill on decodes · was 3.7 GB',
+    l: 'sdxl decode spill · was 3.7 GB · sep 2026',
     accent: 'teal'
   }, {
     v: '1',
