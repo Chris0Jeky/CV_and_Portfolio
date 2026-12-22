@@ -39,6 +39,7 @@ CV (professional resume):
   CV/cv.html                        ← Standard CV; jobs on both CVs keep the same words
   CV/cv-tabloid.html                ← Retired: sends the reader to cv.html
   CV/cv-academic.html               ← Academic variant
+  CV/cv-in-depth.html, in-depth.css ← Longer CV with diagrams, three A4 pages, its own look
   CV/style.css                      ← Both CVs: phone, desk and two A4 pages
 
 ENTRY:

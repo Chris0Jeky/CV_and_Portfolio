@@ -5,7 +5,7 @@ with project case studies and two CV layouts.
 
 - [Front page](index.html): how one person runs a fleet of agents, drawn from public pull requests.
 - [Portfolio](Portfolio/portfolio.html) and [project case studies](Portfolio/projects/).
-- CV layouts: [standard](CV/cv.html), [academic](CV/cv-academic.html).
+- CV layouts: [standard](CV/cv.html), [academic](CV/cv-academic.html), [in depth, three pages](CV/cv-in-depth.html).
 
 ## Preview locally
 
