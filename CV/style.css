@@ -124,9 +124,9 @@ dt { margin-top: 11px; font: 500 14px/1.5 var(--sans); }
   dd { margin-top: 1pt; }
   /* One under the other: side by side, a program that reads across the page would mix them. */
   .systems { display: block; }
-  .systems article { display: block; margin-top: 4pt; }
-  .systems h3, .systems .kind { display: inline; }
-  .systems .kind { margin-left: 4pt; }
+  .systems article { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6pt; }
+  .systems .stack { margin: 0 0 0 auto; }
+  .systems p:not([class]) { order: 1; width: 100%; }
   .flow { margin-top: 6pt; }
   .flow figcaption { font-size: 7.6pt; }
   .flow ol { display: flex; gap: 14pt; margin-top: 2pt; }
