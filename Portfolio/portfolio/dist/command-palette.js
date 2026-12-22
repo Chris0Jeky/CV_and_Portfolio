@@ -16,18 +16,15 @@ var _React = React,
 
 // ⌘K / Ctrl+K command palette — fits the keyboard-first ethos.
 window.CommandPalette = function CommandPalette() {
-  var _useState = useState(false),
+  var _useState = useState(''),
     _useState2 = _slicedToArray(_useState, 2),
-    open = _useState2[0],
-    setOpen = _useState2[1];
-  var _useState3 = useState(''),
+    q = _useState2[0],
+    setQ = _useState2[1];
+  var _useState3 = useState(0),
     _useState4 = _slicedToArray(_useState3, 2),
-    q = _useState4[0],
-    setQ = _useState4[1];
-  var _useState5 = useState(0),
-    _useState6 = _slicedToArray(_useState5, 2),
-    idx = _useState6[0],
-    setIdx = _useState6[1];
+    idx = _useState4[0],
+    setIdx = _useState4[1];
+  var dialogRef = useRef(null);
   var inputRef = useRef(null);
   function fireCode(name) {
     name.split('').forEach(function (ch, i) {
@@ -579,32 +576,33 @@ window.CommandPalette = function CommandPalette() {
     }];
   }, []);
 
-  // Keyboard listener
+  // showModal() makes the page behind inert, and close() returns focus to whatever opened the palette.
+  function show() {
+    var _inputRef$current;
+    var dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    setQ('');
+    setIdx(0);
+    dialog.showModal();
+    (_inputRef$current = inputRef.current) === null || _inputRef$current === void 0 || _inputRef$current.focus();
+  }
+  function hide() {
+    var _dialogRef$current;
+    (_dialogRef$current = dialogRef.current) === null || _dialogRef$current === void 0 || _dialogRef$current.close();
+  }
   useEffect(function () {
     function onKey(e) {
-      var k = e.key.toLowerCase();
-      if ((e.metaKey || e.ctrlKey) && k === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        var _dialogRef$current2;
         e.preventDefault();
-        setOpen(function (o) {
-          return !o;
-        });
-        setQ('');
-        setIdx(0);
-      } else if (e.key === 'Escape' && open) {
-        e.preventDefault();
-        setOpen(false);
+        if ((_dialogRef$current2 = dialogRef.current) !== null && _dialogRef$current2 !== void 0 && _dialogRef$current2.open) hide();else show();
       }
     }
     window.addEventListener('keydown', onKey);
     return function () {
       return window.removeEventListener('keydown', onKey);
     };
-  }, [open]);
-
-  // Focus input when opened
-  useEffect(function () {
-    if (open && inputRef.current) inputRef.current.focus();
-  }, [open]);
+  }, []);
   var filtered = useMemo(function () {
     if (!q.trim()) return COMMANDS;
     var lc = q.toLowerCase();
@@ -613,83 +611,55 @@ window.CommandPalette = function CommandPalette() {
     });
   }, [q, COMMANDS]);
   function runCommand(c) {
+    var _document$activeEleme;
+    hide();
+    // The games are played with Enter and Space, which would press the launcher again if it kept focus.
+    if (c.kind === 'egg') (_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 || _document$activeEleme.blur();
     c.action();
-    setOpen(false);
+  }
+  function moveTo(i) {
+    var _document$getElementB;
+    var next = Math.max(0, Math.min(i, filtered.length - 1));
+    setIdx(next);
+    (_document$getElementB = document.getElementById("cp-option-".concat(next))) === null || _document$getElementB === void 0 || _document$getElementB.scrollIntoView({
+      block: 'nearest'
+    });
   }
   function onInputKey(e) {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setIdx(function (i) {
-        return Math.min(i + 1, filtered.length - 1);
-      });
+      moveTo(idx + 1);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setIdx(function (i) {
-        return Math.max(i - 1, 0);
-      });
+      moveTo(idx - 1);
     } else if (e.key === 'Enter') {
       e.preventDefault();
       var c = filtered[idx];
       if (c) runCommand(c);
     }
   }
-  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: 'fixed',
-      bottom: 50,
-      right: 14,
-      zIndex: 40,
-      fontFamily: 'var(--mono)',
-      fontSize: 9,
-      color: 'rgba(244,241,234,0.6)',
-      background: 'var(--ink, #161514)',
-      padding: '5px 10px',
-      letterSpacing: '0.1em',
-      textTransform: 'uppercase',
-      cursor: 'pointer',
-      userSelect: 'none',
-      borderRadius: 3,
-      boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
-      transition: 'color 0.15s'
-    },
-    onClick: function onClick() {
-      return setOpen(true);
-    },
-    onMouseEnter: function onMouseEnter(e) {
-      return e.currentTarget.style.color = 'rgba(244,241,234,0.95)';
-    },
-    onMouseLeave: function onMouseLeave(e) {
-      return e.currentTarget.style.color = 'rgba(244,241,234,0.6)';
-    }
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "cp-launcher",
+    onClick: show,
+    "aria-haspopup": "dialog",
+    "aria-controls": "command-palette",
+    "aria-keyshortcuts": "Control+K Meta+K"
   }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
     style: {
       color: 'var(--rouge)'
     }
-  }, "\u2318K"), " command palette"), open && /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: 'fixed',
-      inset: 0,
-      zIndex: 100,
-      background: 'rgba(10,10,10,0.45)',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'flex-start',
-      paddingTop: '12vh',
-      animation: 'cp-in 0.18s ease-out'
-    },
-    onClick: function onClick() {
-      return setOpen(false);
-    }
-  }, /*#__PURE__*/React.createElement("style", null, "\n            @keyframes cp-in { from { opacity: 0; transform: translateY(-8px) } to { opacity: 1; transform: translateY(0) }}\n          "), /*#__PURE__*/React.createElement("div", {
+  }, "\u2318K"), " command palette"), /*#__PURE__*/React.createElement("dialog", {
+    ref: dialogRef,
+    id: "command-palette",
+    className: "cp-dialog",
+    "aria-labelledby": "cp-title",
     onClick: function onClick(e) {
-      return e.stopPropagation();
-    },
-    style: {
-      width: 'min(620px, 92vw)',
-      background: 'var(--paper)',
-      border: '2px solid var(--rule)',
-      boxShadow: '8px 8px 0 var(--rouge)'
+      if (e.target === e.currentTarget) hide();
     }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cp-panel"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -705,10 +675,19 @@ window.CommandPalette = function CommandPalette() {
       textTransform: 'uppercase'
     }
   }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
     style: {
       color: 'var(--rouge)'
     }
-  }, "\u25CF"), " command palette \xB7 \u2318K"), /*#__PURE__*/React.createElement("span", null, "esc to close")), /*#__PURE__*/React.createElement("div", {
+  }, "\u25CF"), " ", /*#__PURE__*/React.createElement("span", {
+    id: "cp-title"
+  }, "command palette"), " \xB7 \u2318K"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "cp-close",
+    "aria-label": "Close command palette",
+    onClick: hide
+  }, "esc to close")), /*#__PURE__*/React.createElement("div", {
+    className: "cp-search",
     style: {
       padding: '14px 16px',
       borderBottom: '1px solid var(--rule)',
@@ -717,6 +696,7 @@ window.CommandPalette = function CommandPalette() {
       gap: 12
     }
   }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
     style: {
       fontFamily: 'var(--mono)',
       fontSize: 14,
@@ -724,6 +704,14 @@ window.CommandPalette = function CommandPalette() {
     }
   }, "$"), /*#__PURE__*/React.createElement("input", {
     ref: inputRef,
+    type: "text",
+    role: "combobox",
+    "aria-label": "Search commands",
+    "aria-expanded": "true",
+    "aria-autocomplete": "list",
+    "aria-controls": "cp-list",
+    "aria-activedescendant": filtered[idx] ? "cp-option-".concat(idx) : undefined,
+    autoComplete: "off",
     value: q,
     onChange: function onChange(e) {
       setQ(e.target.value);
@@ -740,12 +728,7 @@ window.CommandPalette = function CommandPalette() {
       fontSize: 14,
       color: 'var(--ink)'
     }
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      maxHeight: '52vh',
-      overflow: 'auto'
-    }
-  }, filtered.length === 0 && /*#__PURE__*/React.createElement("div", {
+  })), filtered.length === 0 && /*#__PURE__*/React.createElement("div", {
     style: {
       padding: 24,
       fontFamily: 'var(--mono)',
@@ -756,7 +739,16 @@ window.CommandPalette = function CommandPalette() {
     style: {
       color: 'var(--ink-dim)'
     }
-  }, "// the editor regrets the inconvenience.")), function () {
+  }, "// the editor regrets the inconvenience.")), /*#__PURE__*/React.createElement("div", {
+    id: "cp-list",
+    role: "listbox",
+    "aria-label": "Commands",
+    tabIndex: -1,
+    style: {
+      maxHeight: '52vh',
+      overflow: 'auto'
+    }
+  }, function () {
     var lastKind = null;
     var GROUP_LABELS = {
       nav: '— Navigation —',
@@ -777,6 +769,7 @@ window.CommandPalette = function CommandPalette() {
       return React.createElement(React.Fragment, {
         key: i
       }, showHeader && React.createElement('div', {
+        role: 'presentation',
         style: {
           padding: '6px 16px 4px',
           fontFamily: 'var(--mono)',
@@ -788,6 +781,9 @@ window.CommandPalette = function CommandPalette() {
           marginTop: i > 0 ? 2 : 0
         }
       }, GROUP_LABELS[c.kind] || ''), React.createElement('div', {
+        id: "cp-option-".concat(i),
+        role: 'option',
+        'aria-selected': active,
         onMouseEnter: function onMouseEnter() {
           return setIdx(i);
         },
@@ -806,6 +802,7 @@ window.CommandPalette = function CommandPalette() {
           fontSize: 12
         }
       }, React.createElement('span', null, React.createElement('span', {
+        'aria-hidden': true,
         style: {
           color: kindColor,
           fontSize: 9,
@@ -837,5 +834,7 @@ window.CommandPalette = function CommandPalette() {
       color: 'var(--ink-mute)',
       letterSpacing: '0.08em'
     }
-  }, /*#__PURE__*/React.createElement("span", null, "\u2191\u2193 navigate \xB7 \u21A9 select \xB7 esc close"), /*#__PURE__*/React.createElement("span", null, filtered.length, " command", filtered.length === 1 ? '' : 's')))));
+  }, /*#__PURE__*/React.createElement("span", null, "\u2191\u2193 navigate \xB7 \u21A9 select \xB7 esc close"), /*#__PURE__*/React.createElement("span", {
+    role: "status"
+  }, filtered.length, " command", filtered.length === 1 ? '' : 's')))));
 };
