@@ -24,3 +24,9 @@ test('the CVs give no phone number', () => {
 test('the old tabloid address leads to the CV', () => {
   assert.match(read('cv-tabloid.html'), /http-equiv="refresh" content="0; url=cv\.html"/);
 });
+
+test('no page claims more about the GE port checks than was done', () => {
+  for (const name of ['cv.html', 'cv-academic.html', '../Portfolio/projects/nmap-case-study.html', '../Portfolio/portfolio/experience.jsx', '../Portfolio/portfolio/about.jsx']) {
+    assert.doesNotMatch(read(name), /sole (?:project )?owner|enterprise-(?:wide|scale)|vulnerability assessment|framework/i, name);
+  }
+});

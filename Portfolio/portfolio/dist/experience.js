@@ -560,7 +560,7 @@ function Timeline() {
     body: 'Reporting chain, data pipelines, SharePoint List + Microsoft Graph sync. Full-time since April 2026; joined as Outreach Contractor and Workshop Lead.'
   }, {
     year: 'Mar 2025 —',
-    title: 'DeliveraSoft · Software Engineer (Contract)',
+    title: 'DeliveraSoft · DevOps Engineer & Full-Stack Developer (Freelance)',
     body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.'
   }, {
     year: '2025',

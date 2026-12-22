@@ -46,7 +46,6 @@ article { margin-top: 16px; }
 .when small { font: 400 13px/1.5 var(--sans); letter-spacing: 0; color: var(--ink-dim); margin-left: 10px; }
 h3 { font: 600 19px/1.25 var(--serif); }
 h3 span { font-weight: 400; font-style: italic; color: var(--ink-2); }
-h3 span::before { content: "· "; font-style: normal; }
 .lead { margin-top: 5px; font-weight: 500; }
 ul { margin: 5px 0 0 17px; }
 li { margin-top: 3px; }
@@ -97,6 +96,8 @@ dt { margin-top: 11px; font: 500 14px/1.5 var(--sans); }
   address { align-items: flex-end; margin: 0; font-size: 8pt; line-height: 1.4; }
   .paper-only { display: inline; }
   a { text-decoration: none; }
+  /* Each block is painted whole and in order, so the text a program reads from the PDF is in order too. */
+  main > *, section > * { position: relative; z-index: 0; }
   .intro { margin-top: 7pt; font-size: 11.6pt; line-height: 1.3; }
   .figures { grid-template-columns: repeat(4, 1fr); gap: 0 12pt; margin-top: 7pt; padding: 5pt 0; }
   .figures li { font-size: 7.5pt; line-height: 1.3; }
