@@ -134,17 +134,18 @@ function GEDigitalReport() {
             Magik codebase, improved database access to make upgrades smoother, added MUnit
             tests and wrote up known pitfalls for new developers.
           </p>
+          <div style={{ margin: '4px 0 20px' }}>
+            <span className="stamp" style={{ color: 'var(--gold)' }}>GE Spotlight Award · Smallworld release, Dec 2023</span>
+          </div>
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)' }}>
-            Then I took over a security automation project. I extended <strong>Nmap</strong>{' '}
-            port scanning from internal builds to the Jenkins pipelines that deploy to AWS,
-            across 72 products and about 140 pipelines, using Bash and Groovy. Each fresh
+            Then came security automation. The port checks on AWS deployments existed, but
+            people ran them by hand. I automated them with <strong>Nmap</strong>, Bash and
+            Groovy, across 72 products and about 140 Jenkins pipelines, over months of research,
+            trials, implementation and adjustment. Each fresh
             deployment's open ports are checked against a per-product allow-list, and an
             unexpected port fails the build. Telling ephemeral-port noise from real exposure
             was most of the work, done with DevOps engineers and security architects.
           </p>
-          <div style={{ marginTop: 20 }}>
-            <span className="stamp" style={{ color: 'var(--gold)' }}>GE Spotlight Award · Deliver with Focus</span>
-          </div>
         </div>
 
         <aside style={{ borderLeft: '1px solid var(--rule)', paddingLeft: 32 }}>
@@ -277,10 +278,11 @@ function MiddlesexReport() {
           Middlesex University <em style={{color:'var(--rouge)'}}>— recruitment &amp; outreach.</em>
         </h3>
         <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
-          <strong>UK Recruitment &amp; Outreach Coordinator</strong>, full-time since April 2026.
-          I joined in June 2025 as Outreach Contractor and Workshop Lead. I build the team's
-          reporting and data pipelines and its custom tools, and I plan and deliver talks,
-          workshops and campus events.
+          I build the outreach team's reporting chain, its data pipelines, and a SharePoint
+          List with a Python sync engine over Microsoft Graph. My title is{' '}
+          <strong>UK Recruitment &amp; Outreach Coordinator</strong>, full-time since April
+          2026; I joined in June 2025 as Outreach Contractor and Workshop Lead. I also plan
+          and deliver talks, workshops and campus events.
         </p>
         <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <span className="stamp">Reporting</span>
@@ -318,11 +320,11 @@ function Timeline() {
   const items = [
     { year: 'Nov 2025 —', title: 'Independent R&D · development pipeline', body: 'Evenings and weekends. A pipeline that takes a task from an issue, a review finding or my phone to a merged pull request: a git worktree per task, test results tied to the commit SHA, and a plain-Python merge gate. An exhaustive checker walks all 641,327 reachable states of the merge model (counted 22 December 2026). Also Taskdeck v0.3.1, Heedline (first called NavSentinel) and local-asset-studio; also shipped developer-lens, Alibi, WealthLens, estate-atlas and charter-replay.' },
     { year: 'Jul 2025 —', title: 'Metricalgo · Software Engineer', body: 'Options analytics platform (closed beta). Built the AI research assistant; backtest data path and correctness.' },
-    { year: 'Jun 2025 —', title: 'Middlesex University · UK Recruitment & Outreach Coordinator', body: 'Full-time since April 2026; joined as Outreach Contractor and Workshop Lead. Reporting and data pipelines, SharePoint List + Microsoft Graph sync.' },
-    { year: 'Mar 2025 —', title: 'DeliveraSoft · Software Engineer (Contract)', body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.' },
+    { year: 'Jun 2025 —', title: 'Middlesex University · UK Recruitment & Outreach Coordinator', body: 'Reporting chain, data pipelines, SharePoint List + Microsoft Graph sync. Full-time since April 2026; joined as Outreach Contractor and Workshop Lead.' },
+    { year: 'Mar 2025 —', title: 'DeliveraSoft · DevOps Engineer & Full-Stack Developer (Freelance)', body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.' },
     { year: '2025', title: 'BSc (Hons) Computer Science · First Class · Middlesex', body: 'With Industrial Placement.' },
     { year: '2025', title: 'SGAI-AI 2025 · Springer publication', body: 'Lead author on the N-Person Prisoners\' Dilemma paper; presented it at the conference.' },
-    { year: '2023 — 24', title: 'GE Digital · Software Engineer Intern (14 months)', body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, then Nmap port checks on the Jenkins pipelines that deploy to AWS, across 72 products and about 140 pipelines. GE Spotlight Award, "Deliver with Focus".' },
+    { year: '2023 — 24', title: 'GE Digital · Software Engineer Intern (14 months)', body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines.' },
   ];
   return (
     <div>
