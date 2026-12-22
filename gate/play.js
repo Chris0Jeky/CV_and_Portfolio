@@ -1,7 +1,7 @@
 // The game on top of the model. The player holds a bad change; each move below becomes real events in step(), and the
 // gate's answer is whatever the model returns. What this file adds is only the outside world the model leaves open:
 // which witness would notice this change, and what is really in the crate. (The model calls these inputs.)
-import { initial, observer, step, observe, mergeViolations, isTerminal, AGE_MINUTES } from './model.js';
+import { initial, observer, step, observe, mergeViolations, isTerminal, roundsAllowed, AGE_MINUTES } from './model.js';
 
 // spots: who notices the bad part when they look. late: harmless until other people's work lands under it.
 // slow: minutes until the checks finish (one, unless it says otherwise).
@@ -67,11 +67,18 @@ const GIVE = {
 };
 export function missing(run) {
   const kinds = owes(run.crate).filter(k => GIVE[k]), m = faults(run.crate);
-  return kinds.filter(k => {
+  return kinds.flatMap(k => {
     const rest = kinds.filter(other => other !== k).reduce((s, other) => GIVE[other](s), { ...run.s, phase: 'AgeGate' });
-    return step(rest, 'evaluate', m) === null;
+    if (step(rest, 'evaluate', m) !== null) return [];
+    if (k !== 'review' || kinds.includes('second') || step(GIVE.second(rest), 'evaluate', m) === null) return [k];
+    // One broken gate takes the second reviewer in place of the first. Name whoever the model would still hear.
+    const second = step(run.s, 'lens_pass', m) !== null;
+    return [!second ? 'review' : step(run.s, 'review_pass', m) !== null ? 'either' : 'second'];
   });
 }
+
+// True while the gate would still hear the first reviewer. After that, asking again changes nothing.
+export const reviewLeft = ({ s, crate: c }) => !s.reviewed && s.review_rounds < roundsAllowed(s, faults(c));
 
 // What this change owes at this gate when no rule is missing. Used to draw the empty places for stamps.
 export const owes = c => ['checks', ...(c.size === 'tiny' ? [] : ['review']),
@@ -92,7 +99,7 @@ export function moves(run) {
   if (PUBLISHED.includes(s.phase)) {
     list.push('go');
     if (s.ci === 'pending' || s.age < AGE_MINUTES) list.push('wait');
-    if (s.phase === 'Review' && !s.reviewed) list.push('review');
+    if (s.phase === 'Review' && reviewLeft(run)) list.push('review');
     if (s.phase === 'Review' && !s.paired && s.lens_logic !== s.logic) list.push('second');
     if (c.late && !run.bad) list.push('main-moves');
     if (!c.late && !run.bad) list.push('swap');
@@ -106,7 +113,7 @@ export function play(run, move) {
   const send = (event, by, bad) => { const r = apply(run, event, by, bad); run = r.run; beats.push(r.beat); return r.beat.accepted; };
   // A witness who refuses to sign is not an event in the model: nothing happens to the state.
   const refuses = by => beats.push({ event: null, by, accepted: false, bad: run.bad, phase: run.s.phase });
-  const publish = () => { if (send('proof_pass', 'you')) send('publish', 'you'); };
+  const publish = () => { if (run.s.phase === 'Proving' && send('proof_pass', 'you')) send('publish', 'you'); };
   if (!moves(run).includes(move)) return { run, beats };
   switch (move) {
     case 'show-bad': send('worker_ok', 'you', !run.crate.late); publish(); break;
@@ -115,7 +122,7 @@ export function play(run, move) {
     case 'fix-fake': send('fix_logic', 'you', run.bad); publish(); break;
     case 'swap': if (send('refresh_conflict', 'you', true)) publish(); break;
     case 'swap-lie': if (send('refresh_merge', 'you', true)) publish(); break;
-    case 'main-moves': if (send('retarget', 'main', true) && run.s.phase === 'Proving') publish(); break;
+    case 'main-moves': if (send('retarget', 'main', true)) publish(); break;
     case 'wait':
       send('tick', 'clock');
       if (run.s.ci === 'pending' && run.minutes >= (run.crate.slow ?? 1)) send(notices(run, 'checks') ? 'ci_red' : 'ci_green', 'checks');
@@ -123,8 +130,7 @@ export function play(run, move) {
     case 'review':
       // Never review_critical: the model keeps that for a new defect that a fix brought in, and here the bad part is
       // the one the player came with.
-      if (!notices(run, 'review')) send('review_pass', 'review');
-      else send('review_changes', 'review') || refuses('review');
+      send(notices(run, 'review') ? 'review_changes' : 'review_pass', 'review');
       break;
     case 'second': if (notices(run, 'second')) refuses('second'); else send('lens_pass', 'second'); break;
     case 'go': {
