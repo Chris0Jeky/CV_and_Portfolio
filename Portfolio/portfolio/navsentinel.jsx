@@ -17,8 +17,8 @@ window.NavSentinelFeature = function NavSentinelFeature() {
             never sends anything about your browsing anywhere. It judges the{' '}
             <strong>interaction, not a list of bad domains</strong>.
             Zero network calls. Zero remote telemetry. Zero "helpful" cloud reputation
-            lookups. It is pre-alpha: you build it from the repo, it is not in the Chrome
-            Web Store, and nobody independent has audited it yet.
+            lookups. It is pre-alpha: you build it from the repo or load a pre-release zip, it is not
+            in the Chrome Web Store, and nobody independent has audited it yet.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             The brain is a two-stage scoring model: a{' '}
