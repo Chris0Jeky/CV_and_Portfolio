@@ -79,6 +79,10 @@ html:not(.js) :is(.acts button, .rail, .dial, .try, .track, .clockface) { displa
 .card ul { margin: 9px 0 0; padding: 0; list-style: none; }
 .card li a { margin: 0; padding: 3px 0; }
 .card li + li { margin-top: 4px; }
+@media (max-width: 620px), (pointer: coarse) {
+  .card a, .card li a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+  .card li + li { margin-top: 0; }
+}
 .card button { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; border: 0; background: none; font-size: 20px; line-height: 1; }
 .card:not(.pinned) button { display: none; }
 .rail { display: grid; grid-template-columns: auto 1fr auto; gap: 0 20px; align-items: center; border-top: 1.5px solid var(--rule); background: var(--sea); }

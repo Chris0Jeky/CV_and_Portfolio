@@ -44,6 +44,25 @@ test('the live page comes first, and a project without one starts with its sourc
   assert.deepEqual(links(port('other')), [['See what the fleet built', '#harbours']]);
 });
 
+test('pressing a harbour puts its links on the card, before the close button', () => {
+  const port = page.match(/ {2}function port\(id, button, keyed\) \{[\s\S]*?\n {2}\}/)[0];
+  const made = [], nothing = () => {};
+  const card = {
+    replaceChildren: (...kids) => { made.length = 0; made.push(...kids); }, append: (...kids) => made.push(...kids),
+    classList: { add: nothing }, hidden: true, querySelector: () => ({ focus: nothing }),
+  };
+  const scope = {
+    card, id: 0, button: { getAttribute: () => 'false', setAttribute: nothing }, fleet: { ports }, counts: ports.map(() => 1), at: 0, PLACES: {},
+    art: { pick: nothing, ports: ports.map(() => ({})), last: 0 }, shut: nothing, redraw: nothing, speak: nothing, place: nothing, number: String, date: String,
+    make: (tag, text) => ({ tag, text }), ways: p => ({ linksOf: p.id }), closer: () => 'close', pinned: null, opener: null,
+  };
+  ports.forEach((p, id) => {
+    runInNewContext(`${port}\nport(id, button, true)`, { ...scope, id });
+    assert.deepEqual(made.slice(-2), [{ linksOf: p.id }, 'close'], p.id);
+  });
+  assert.equal(card.hidden, false);
+});
+
 test('the addresses inside the page exist, once each', () => {
   for (const id of [...[...entries.values()].map(e => e.id), 'harbours']) assert.equal(html.split(` id="${id}"`).length, 2, id);
   assert.equal(entries.size, html.match(/data-port="/g).length);
