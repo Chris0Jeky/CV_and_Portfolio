@@ -549,7 +549,7 @@ function Timeline() {
   var items = [{
     year: 'Nov 2025 —',
     title: 'Independent R&D · development pipeline',
-    body: 'Evenings and weekends. A pipeline that takes a task from an issue, a review finding or my phone to a merged pull request: a git worktree per task, test results tied to the commit SHA, and a plain-Python merge gate. An exhaustive checker walks all 641,327 reachable states (22 December 2026) of the merge model. Also Taskdeck v0.3.1, Heedline (first called NavSentinel) and local-asset-studio; also shipped developer-lens, Alibi, WealthLens, estate-atlas and charter-replay.'
+    body: 'Evenings and weekends. A pipeline that takes a task from an issue, a review finding or my phone to a merged pull request: a git worktree per task, test results tied to the commit SHA, and a plain-Python merge gate. An exhaustive checker walks all 641,327 reachable states of the merge model (counted 22 December 2026). Also Taskdeck v0.3.1, Heedline (first called NavSentinel) and local-asset-studio; also shipped developer-lens, Alibi, WealthLens, estate-atlas and charter-replay.'
   }, {
     year: 'Jul 2025 —',
     title: 'Metricalgo · Software Engineer',
