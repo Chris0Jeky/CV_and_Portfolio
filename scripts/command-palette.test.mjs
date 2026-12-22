@@ -11,6 +11,7 @@ function palette() {
   let cursor = 0, mounted = false, tree;
   const launcher = { name: 'launcher', blur() { document.activeElement = document.body; } };
   const body = { name: 'body', blur() {}, dispatchEvent: e => events.push(`key ${e.key}`) };
+  const list = { name: 'list', scrollTop: 0 };
   const input = { name: 'input', focus() { document.activeElement = input; } };
   const document = { activeElement: launcher, body, getElementById: () => null };
   const dialog = {
@@ -35,19 +36,22 @@ function palette() {
     addEventListener: (type, fn) => { listeners[type] = fn; }, removeEventListener() {},
     open: url => events.push(`open ${url}`),
     __launchDoom: () => events.push(`doom, focus on ${document.activeElement.name}`),
+    __launchSurvivors: () => events.push(`survivors, focus on ${document.activeElement.name}`),
   };
-  runInNewContext(code, { React, window, document, location, setTimeout: fn => fn(), KeyboardEvent: function (type, init) { Object.assign(this, init); } });
+  const alert = () => events.push('alert');
+  runInNewContext(code, { React, alert, window, document, location, setTimeout: fn => fn(), KeyboardEvent: function (type, init) { Object.assign(this, init); } });
   const all = (node = tree) => !node || typeof node !== 'object' ? [] : [node, ...node.children.flatMap(c => all(c))];
   const find = test => all().filter(n => test(n.props, n.type));
   function render() {
     cursor = 0; tree = window.CommandPalette();
     find((p, type) => type === 'dialog')[0].props.ref.current = dialog;
     find((p, type) => type === 'input')[0].props.ref.current = input;
+    find(p => p.role === 'listbox')[0].props.ref.current = list;
     if (!mounted) { mounted = true; effects.forEach(fn => fn()); }
   }
   render();
   return {
-    dialog, document, events, launcher, find,
+    dialog, document, events, launcher, list, find,
     act(fn) { fn(); render(); },
     search: () => find((p, type) => type === 'input')[0].props,
     options: () => find(p => p.role === 'option').map(n => n.props),
@@ -133,10 +137,33 @@ test('a command closes the dialog first and then acts, with focus back on the la
 });
 
 test('a game gets the keyboard: Enter and Space must not press the launcher again', () => {
+  for (const [label, event] of [['play doom', 'doom, focus on body'], ['play yokai', 'survivors, focus on body']]) {
+    const p = palette();
+    p.shortcut(); p.type(label); p.press('Enter');
+    assert.deepEqual(p.events, ['open', 'close', event]);
+  }
+});
+
+test('every command that starts no game gives focus back to the launcher', () => {
+  const labels = palette().find(x => x.role === 'option').map(o => text(o.children[0].children[1]));
+  const others = labels.filter(l => !l.startsWith('play '));
+  assert.equal(others.length, labels.length - 2);
+  for (const label of others) {
+    const p = palette();
+    p.shortcut();
+    p.act(() => p.options()[labels.indexOf(label)].onClick());
+    assert.equal(p.dialog.open, false, label);
+    assert.equal(p.document.activeElement, p.launcher, label);
+  }
   const p = palette();
-  p.shortcut(); p.type('doom'); p.press('Enter');
-  assert.deepEqual(p.events, ['open', 'close', 'doom, focus on body']);
-  p.events.length = 0;
   p.shortcut(); p.type('type: d20'); p.press('Enter');
   assert.deepEqual(p.events, ['open', 'close', 'key d', 'key 2', 'key 0']);
+});
+
+test('reopening or searching scrolls the list back to the chosen first command', () => {
+  const p = palette();
+  p.shortcut(); p.list.scrollTop = 900; p.shortcut(); p.shortcut();
+  assert.equal(p.list.scrollTop, 0);
+  p.list.scrollTop = 900; p.type('type');
+  assert.equal(p.list.scrollTop, 0);
 });

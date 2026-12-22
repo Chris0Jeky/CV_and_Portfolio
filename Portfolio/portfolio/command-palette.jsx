@@ -7,6 +7,7 @@ window.CommandPalette = function CommandPalette() {
   const [idx, setIdx] = useState(0);
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
+  const listRef = useRef(null);
 
   function fireCode(name) {
     name.split('').forEach((ch, i) => {
@@ -43,8 +44,8 @@ window.CommandPalette = function CommandPalette() {
     { kind: 'cmd', label: 'reach-out --form',            hint: 'contact',         action: () => location.hash = '#contact' },
 
     // ── Mini-games ──
-    { kind: 'egg', label: 'play doom',              hint: 'iddqd',             action: () => { if (window.__launchDoom) window.__launchDoom(); } },
-    { kind: 'egg', label: 'play yokai survivors',   hint: '妖怪',              action: () => { if (window.__launchSurvivors) window.__launchSurvivors(); } },
+    { kind: 'egg', label: 'play doom',              hint: 'iddqd', game: true, action: () => { if (window.__launchDoom) window.__launchDoom(); } },
+    { kind: 'egg', label: 'play yokai survivors',   hint: '妖怪', game: true,  action: () => { if (window.__launchSurvivors) window.__launchSurvivors(); } },
 
     // ── Retro Arcade — type these anywhere ──
     { kind: 'egg', label: 'type: konami',     hint: '↑↑↓↓←→←→BA',    action: () => fireCode('konami') },
@@ -110,12 +111,18 @@ window.CommandPalette = function CommandPalette() {
     { kind: 'egg', label: 'sudo make me a sandwich', hint: 'xkcd #149', action: () => alert('xkcd #149 — but actually: you have to ask politely.') },
   ], []);
 
+  // The first command is chosen again, so the list has to show it.
+  function restart(query) {
+    setQ(query); setIdx(0);
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }
+
   // showModal() makes the page behind inert, and close() returns focus to whatever opened the palette.
   function show() {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
-    setQ(''); setIdx(0);
     dialog.showModal();
+    restart('');
     inputRef.current?.focus();
   }
   function hide() { dialogRef.current?.close(); }
@@ -139,8 +146,8 @@ window.CommandPalette = function CommandPalette() {
 
   function runCommand(c) {
     hide();
-    // The games are played with Enter and Space, which would press the launcher again if it kept focus.
-    if (c.kind === 'egg') document.activeElement?.blur();
+    // These two are played with Enter and Space, which would press the launcher again if it kept focus.
+    if (c.game) document.activeElement?.blur();
     c.action();
   }
 
@@ -198,7 +205,7 @@ window.CommandPalette = function CommandPalette() {
               aria-activedescendant={filtered[idx] ? `cp-option-${idx}` : undefined}
               autoComplete="off"
               value={q}
-              onChange={e => { setQ(e.target.value); setIdx(0); }}
+              onChange={e => restart(e.target.value)}
               onKeyDown={onInputKey}
               placeholder="type a section, command, or repo name…"
               style={{
@@ -215,7 +222,7 @@ window.CommandPalette = function CommandPalette() {
           )}
 
           {/* List */}
-          <div id="cp-list" role="listbox" aria-label="Commands" tabIndex={-1} style={{ maxHeight: '52vh', overflow: 'auto' }}>
+          <div ref={listRef} id="cp-list" role="listbox" aria-label="Commands" tabIndex={-1} style={{ maxHeight: '52vh', overflow: 'auto' }}>
             {(() => {
               let lastKind = null;
               const GROUP_LABELS = {

@@ -26,6 +26,7 @@ window.CommandPalette = function CommandPalette() {
     setIdx = _useState4[1];
   var dialogRef = useRef(null);
   var inputRef = useRef(null);
+  var listRef = useRef(null);
   function fireCode(name) {
     name.split('').forEach(function (ch, i) {
       setTimeout(function () {
@@ -194,6 +195,7 @@ window.CommandPalette = function CommandPalette() {
       kind: 'egg',
       label: 'play doom',
       hint: 'iddqd',
+      game: true,
       action: function action() {
         if (window.__launchDoom) window.__launchDoom();
       }
@@ -201,6 +203,7 @@ window.CommandPalette = function CommandPalette() {
       kind: 'egg',
       label: 'play yokai survivors',
       hint: '妖怪',
+      game: true,
       action: function action() {
         if (window.__launchSurvivors) window.__launchSurvivors();
       }
@@ -576,14 +579,20 @@ window.CommandPalette = function CommandPalette() {
     }];
   }, []);
 
+  // The first command is chosen again, so the list has to show it.
+  function restart(query) {
+    setQ(query);
+    setIdx(0);
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }
+
   // showModal() makes the page behind inert, and close() returns focus to whatever opened the palette.
   function show() {
     var _inputRef$current;
     var dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
-    setQ('');
-    setIdx(0);
     dialog.showModal();
+    restart('');
     (_inputRef$current = inputRef.current) === null || _inputRef$current === void 0 || _inputRef$current.focus();
   }
   function hide() {
@@ -613,8 +622,8 @@ window.CommandPalette = function CommandPalette() {
   function runCommand(c) {
     var _document$activeEleme;
     hide();
-    // The games are played with Enter and Space, which would press the launcher again if it kept focus.
-    if (c.kind === 'egg') (_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 || _document$activeEleme.blur();
+    // These two are played with Enter and Space, which would press the launcher again if it kept focus.
+    if (c.game) (_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 || _document$activeEleme.blur();
     c.action();
   }
   function moveTo(i) {
@@ -714,8 +723,7 @@ window.CommandPalette = function CommandPalette() {
     autoComplete: "off",
     value: q,
     onChange: function onChange(e) {
-      setQ(e.target.value);
-      setIdx(0);
+      return restart(e.target.value);
     },
     onKeyDown: onInputKey,
     placeholder: "type a section, command, or repo name\u2026",
@@ -740,6 +748,7 @@ window.CommandPalette = function CommandPalette() {
       color: 'var(--ink-dim)'
     }
   }, "// the editor regrets the inconvenience.")), /*#__PURE__*/React.createElement("div", {
+    ref: listRef,
     id: "cp-list",
     role: "listbox",
     "aria-label": "Commands",
