@@ -4,20 +4,21 @@ const { useState, useMemo } = React;
 window.NavSentinelFeature = function NavSentinelFeature() {
   return (
     <article style={{ borderTop: '1px solid var(--rule)', paddingTop: 32 }}>
-      <FeatureHeader num="037" name="NavSentinel" cat="Browser Security · MV3 · Local-only"
-        years="2025 — pre-alpha" team="solo · 112 Gym fixtures · 48 test suites" tone="rouge"/>
+      <FeatureHeader num="037" name="Heedline" cat="Browser Security · MV3 · Local-only"
+        years="2025 — pre-alpha" team="solo · first called NavSentinel" tone="rouge"/>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48 }}>
         <div>
           <p className="dropcap" style={{ fontSize: 18, lineHeight: 1.65, marginTop: 0 }}>
-            <em style={{color:'var(--rouge)'}}>NavSentinel</em> is a navigation-intent
-            firewall as a browser extension. It scores every click before it gets to
+            <em style={{color:'var(--rouge)'}}>Heedline</em> (NavSentinel until September 2026) is a
+            navigation-intent firewall as a browser extension. It scores every click before it gets to
             turn into a navigation — catching deceptive overlays, retargeted clicks,
             popunders, DoubleClickjacking, and ClickFix fake-CAPTCHA attacks — and it
-            never sends anything about your browsing anywhere. The known-bad domain
-            list is a <strong>build-time bloom filter</strong>, baked into the extension.
+            never sends anything about your browsing anywhere. It judges the{' '}
+            <strong>interaction, not a list of bad domains</strong>.
             Zero network calls. Zero remote telemetry. Zero "helpful" cloud reputation
-            lookups.
+            lookups. It is pre-alpha: you build it from the repo, it is not in the Chrome
+            Web Store, and nobody independent has audited it yet.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             The brain is a two-stage scoring model: a{' '}
@@ -30,20 +31,22 @@ window.NavSentinelFeature = function NavSentinelFeature() {
             and pretending otherwise is just noise.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
-            Backed by <strong>112 deterministic Gym fixtures</strong> across overlay,
-            retargeting, popunder, OAuth, DoubleClickjacking, ClickFix, redirect-chain,
-            phishing-kit, DOM-mutation, CSP, SRI, and 25 real-world adversarial scenarios.
-            38 Vitest unit specs, 10 Playwright E2E suites. Built in TypeScript on the
-            MV3 platform.
+            Backed by a <strong>deterministic Gym</strong> that replays each attack, and its
+            harmless lookalike, against the same build: overlay, retargeting, popunder,
+            OAuth, DoubleClickjacking, ClickFix, redirect-chain, phishing-kit,
+            DOM-mutation, CSP and SRI cases. Vitest for the units, Playwright for the rest.
+            Built in TypeScript on the MV3 platform.
           </p>
           <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {['TypeScript','Chrome MV3','Vitest','Playwright','Bloom filter','Reason codes','Local-only'].map(s => (
+            {['TypeScript','Chrome MV3','Vitest','Playwright','Reason codes','Local-only'].map(s => (
               <span key={s} style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px', border: '1px solid var(--rule)', color: 'var(--ink-2)' }}>{s}</span>
             ))}
           </div>
           <div style={{ marginTop: 20, display: 'flex', gap: 10 }}>
             <a className="btn" href="https://github.com/Chris0Jeky/NavSentinel" target="_blank" rel="noopener" data-pb-project="navsentinel" data-pb-link="repo"
               style={{ borderColor: 'var(--rouge)', color: 'var(--rouge)' }}>↗ Repo</a>
+            <a className="btn" href="https://chris0jeky.github.io/NavSentinel/" target="_blank" rel="noopener" data-pb-project="navsentinel" data-pb-link="site"
+              style={{ borderColor: 'var(--rouge)', color: 'var(--rouge)' }}>▷ Project page</a>
           </div>
         </div>
 
@@ -51,10 +54,10 @@ window.NavSentinelFeature = function NavSentinelFeature() {
       </div>
 
       <div className="term" style={{ marginTop: 24 }}>
-        <span className="term-label">$ navsentinel --explain blocked-click</span>
+        <span className="term-label">$ heedline --explain blocked-click</span>
         <div><span className="prompt">▸</span> every decision is <span className="cyan">explainable</span>. CDS, NRS, and reason codes surface in the debug overlay + blocked-event log.</div>
         <div><span className="prompt">▸</span> diminishing returns: NRS &gt; 100 gets 50% weight on the excess. <span className="dim">// no runaway scores.</span></div>
-        <div><span className="prompt">▸</span> bloom filter is compiled at build time from public threat feeds. <span className="cyan">no remote lookups, ever.</span></div>
+        <div><span className="prompt">▸</span> no reputation service, no domain blocklist in the build. <span className="cyan">no remote lookups at runtime.</span></div>
         <div><span className="prompt">▸</span> clipboard contents are <span className="ok">never stored</span>. only metadata (length, command-likeness) crosses the bridge.</div>
         <div><span className="prompt">▸</span> trusted-domain list is for credential submits only. it is <em>not</em> a generic "good site" allowlist.</div>
         <div><span className="prompt">▸</span> same-org exemption (unity · google · microsoft · &c.) is explicit and auditable. attackers can't \"unity-phishing.com\" their way in.</div>
@@ -151,7 +154,7 @@ function CDSDemo() {
         padding: '10px 16px', borderBottom: '1px solid var(--rule)',
         fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-dim)',
       }}>
-        <span><span style={{ color: 'var(--rouge)' }}>●</span> NAVSENTINEL · CDS+NRS LIVE SIMULATION</span>
+        <span><span style={{ color: 'var(--rouge)' }}>●</span> HEEDLINE · CDS+NRS SIMULATION</span>
         <span style={{ color: 'var(--ink-mute)' }}>FIG. 8 — click a scenario</span>
       </div>
 

@@ -19,10 +19,10 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     }
   }, /*#__PURE__*/React.createElement(FeatureHeader, {
     num: "037",
-    name: "NavSentinel",
+    name: "Heedline",
     cat: "Browser Security \xB7 MV3 \xB7 Local-only",
     years: "2025 \u2014 pre-alpha",
-    team: "solo \xB7 112 Gym fixtures \xB7 48 test suites",
+    team: "solo \xB7 first called NavSentinel",
     tone: "rouge"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -41,7 +41,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     style: {
       color: 'var(--rouge)'
     }
-  }, "NavSentinel"), " is a navigation-intent firewall as a browser extension. It scores every click before it gets to turn into a navigation \u2014 catching deceptive overlays, retargeted clicks, popunders, DoubleClickjacking, and ClickFix fake-CAPTCHA attacks \u2014 and it never sends anything about your browsing anywhere. The known-bad domain list is a ", /*#__PURE__*/React.createElement("strong", null, "build-time bloom filter"), ", baked into the extension. Zero network calls. Zero remote telemetry. Zero \"helpful\" cloud reputation lookups."), /*#__PURE__*/React.createElement("p", {
+  }, "Heedline"), " (NavSentinel until September 2026) is a navigation-intent firewall as a browser extension. It scores every click before it gets to turn into a navigation \u2014 catching deceptive overlays, retargeted clicks, popunders, DoubleClickjacking, and ClickFix fake-CAPTCHA attacks \u2014 and it never sends anything about your browsing anywhere. It judges the", ' ', /*#__PURE__*/React.createElement("strong", null, "interaction, not a list of bad domains"), ". Zero network calls. Zero remote telemetry. Zero \"helpful\" cloud reputation lookups. It is pre-alpha: you build it from the repo, it is not in the Chrome Web Store, and nobody independent has audited it yet."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -53,14 +53,14 @@ window.NavSentinelFeature = function NavSentinelFeature() {
       lineHeight: 1.65,
       color: 'var(--ink-2)'
     }
-  }, "Backed by ", /*#__PURE__*/React.createElement("strong", null, "112 deterministic Gym fixtures"), " across overlay, retargeting, popunder, OAuth, DoubleClickjacking, ClickFix, redirect-chain, phishing-kit, DOM-mutation, CSP, SRI, and 25 real-world adversarial scenarios. 38 Vitest unit specs, 10 Playwright E2E suites. Built in TypeScript on the MV3 platform."), /*#__PURE__*/React.createElement("div", {
+  }, "Backed by a ", /*#__PURE__*/React.createElement("strong", null, "deterministic Gym"), " that replays each attack, and its harmless lookalike, against the same build: overlay, retargeting, popunder, OAuth, DoubleClickjacking, ClickFix, redirect-chain, phishing-kit, DOM-mutation, CSP and SRI cases. Vitest for the units, Playwright for the rest. Built in TypeScript on the MV3 platform."), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20,
       display: 'flex',
       flexWrap: 'wrap',
       gap: 6
     }
-  }, ['TypeScript', 'Chrome MV3', 'Vitest', 'Playwright', 'Bloom filter', 'Reason codes', 'Local-only'].map(function (s) {
+  }, ['TypeScript', 'Chrome MV3', 'Vitest', 'Playwright', 'Reason codes', 'Local-only'].map(function (s) {
     return /*#__PURE__*/React.createElement("span", {
       key: s,
       style: {
@@ -88,14 +88,25 @@ window.NavSentinelFeature = function NavSentinelFeature() {
       borderColor: 'var(--rouge)',
       color: 'var(--rouge)'
     }
-  }, "\u2197 Repo"))), /*#__PURE__*/React.createElement(CDSDemo, null)), /*#__PURE__*/React.createElement("div", {
+  }, "\u2197 Repo"), /*#__PURE__*/React.createElement("a", {
+    className: "btn",
+    href: "https://chris0jeky.github.io/NavSentinel/",
+    target: "_blank",
+    rel: "noopener",
+    "data-pb-project": "navsentinel",
+    "data-pb-link": "site",
+    style: {
+      borderColor: 'var(--rouge)',
+      color: 'var(--rouge)'
+    }
+  }, "\u25B7 Project page"))), /*#__PURE__*/React.createElement(CDSDemo, null)), /*#__PURE__*/React.createElement("div", {
     className: "term",
     style: {
       marginTop: 24
     }
   }, /*#__PURE__*/React.createElement("span", {
     className: "term-label"
-  }, "$ navsentinel --explain blocked-click"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "$ heedline --explain blocked-click"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
   }, "\u25B8"), " every decision is ", /*#__PURE__*/React.createElement("span", {
     className: "cyan"
@@ -105,9 +116,9 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     className: "dim"
   }, "// no runaway scores.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
-  }, "\u25B8"), " bloom filter is compiled at build time from public threat feeds. ", /*#__PURE__*/React.createElement("span", {
+  }, "\u25B8"), " no reputation service, no domain blocklist in the build. ", /*#__PURE__*/React.createElement("span", {
     className: "cyan"
-  }, "no remote lookups, ever.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "no remote lookups at runtime.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
   }, "\u25B8"), " clipboard contents are ", /*#__PURE__*/React.createElement("span", {
     className: "ok"
@@ -202,7 +213,7 @@ function CDSDemo() {
     style: {
       color: 'var(--rouge)'
     }
-  }, "\u25CF"), " NAVSENTINEL \xB7 CDS+NRS LIVE SIMULATION"), /*#__PURE__*/React.createElement("span", {
+  }, "\u25CF"), " HEEDLINE \xB7 CDS+NRS SIMULATION"), /*#__PURE__*/React.createElement("span", {
     style: {
       color: 'var(--ink-mute)'
     }
