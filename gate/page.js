@@ -378,7 +378,7 @@ function setAct(n) {
 
 function doMove(move) {
   const { run, beats } = play(S.run, move);
-  if (run === S.run) return;
+  if (!beats.length) return;
   S.run = run;
   for (const node of [...playing.keys()]) settle(node);
   lightLamps([]);
@@ -533,6 +533,6 @@ function runFinale() {
   worker.postMessage('all');
 }
 
-addEventListener('resize', () => { const box = $('sea').getBoundingClientRect(); if (!$('finale-board').hidden && Math.round(box.width) !== W) drawFinale(); });
+addEventListener('resize', () => { const box = $('sea').getBoundingClientRect(); if (!$('finale-board').hidden && (Math.round(box.width) !== W || Math.min(devicePixelRatio || 1, 2) !== dpr)) drawFinale(); });
 
 setAct(1);
