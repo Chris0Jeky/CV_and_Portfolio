@@ -9,7 +9,7 @@ nav, main { max-width: 900px; margin: 0 auto; padding: 0 18px; }
 nav { display: flex; gap: 22px; padding-top: 12px; font: 400 15px/1.75 var(--sans); }
 nav a { padding: 8px 0; }
 main { padding-top: 14px; padding-bottom: 56px; display: flex; flex-direction: column; }
-/* On a phone the first job comes before the four figures. */
+/* On a phone the four figures move below Experience, so the first job is on the first screen. */
 .figures { order: 1; }
 section + section { order: 2; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -60,9 +60,10 @@ dt { margin-top: 11px; font: 500 14px/1.5 var(--sans); }
 .flow { margin-top: 18px; }
 .flow figcaption { font: 400 14px/1.45 var(--sans); color: var(--ink-dim); }
 .flow ol { list-style: none; margin-top: 6px; }
-.flow li { position: relative; margin: 0 0 18px; padding: 7px 10px; border: 1px solid var(--rule); font: 400 13px/1.35 var(--sans); }
+.flow li { position: relative; margin: 0 0 22px; padding: 7px 10px; border: 1px solid var(--rule); font: 400 13px/1.35 var(--sans); }
 .flow li strong { display: block; font: 600 16px/1.25 var(--serif); }
-.flow li + li::before { content: "↓"; position: absolute; top: -20px; left: 12px; font: 400 14px/20px var(--sans); }
+.flow li:last-child { margin-bottom: 0; }
+.flow li + li::before { content: "↓"; position: absolute; top: -22px; left: 12px; font: 400 14px/20px var(--sans); }
 .flow .rule { border: 2px solid var(--rouge); }
 .flow .rule strong { color: var(--rouge); }
 
