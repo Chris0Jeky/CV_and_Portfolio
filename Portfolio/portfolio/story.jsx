@@ -4,14 +4,14 @@
 // The layout lives in portfolio.html (.ledger and .plate), because it changes shape on a phone.
 const LEDGER = [
   { name: 'Loomward', kind: 'file memory · prototype', href: '#tool-loomward',
-    does: 'Maps the folders you grant it: what a file belongs to, where it lives, and what it could not read.',
-    yours: 'Anything that touches a file. It reads and simulates, and stops there.' },
+    does: 'Maps the folders you grant it: what a file seems to belong to, where it lives, and what it could not read.',
+    yours: 'Moving, renaming or deleting any of those files. It does none of that.' },
   { name: 'Taskdeck', kind: 'task board · beta', href: '#feature-taskdeck',
     does: 'Turns a pasted email or a loose note into a drafted change to your board.',
     yours: 'Pressing apply. Until then the draft changes nothing.' },
   { name: 'Heedline', kind: 'browser guard · pre-alpha', href: '#tool-heedline',
-    does: 'Scores clicks and password forms as they happen, and stops the clear tricks with its reasons shown.',
-    yours: 'The doubtful ones: cancel, go on once, or trust the site.' },
+    does: 'Scores clicks and password forms as they happen, and can stop a risky one with its reasons shown.',
+    yours: 'What happens next, when it asks: cancel, go on once, or trust the site.' },
   { name: 'Local Asset Studio', kind: 'pictures and 3D · personal', href: '#tool-studio',
     does: 'Makes pictures on my own GPU and keeps the recipe beside each one.',
     yours: 'Whether a picture is any good. An agent’s opinion does not count as a yes.' },
@@ -36,8 +36,8 @@ window.CommonThread = function CommonThread() {
           <p className="pull-quote">Show the evidence. Leave the decision to a person.</p>
           <p>
             I build tools for very different jobs: files, task boards, browsers, pictures, puzzles.
-            They share that one rule. Heedline bends it, because a hijacked click cannot wait for an
-            answer, so it stops the click first and then says why.
+            They share that one rule. Heedline bends it: a hijacked click cannot wait for an answer,
+            so it may stop one first and then say why.
           </p>
         </div>
 
@@ -50,7 +50,7 @@ window.CommonThread = function CommonThread() {
           {LEDGER.map((t) => <LedgerRow key={t.name} {...t} />)}
         </div>
 
-        <h3 className="label thread-sub">Three of them up close, and the agents that help build them</h3>
+        <p className="label thread-sub">Three of them up close, and the agents that help build them</p>
 
         <Plate id="tool-loomward" shape="wide" num="050" name="Loomward" tone="var(--teal)"
           meta="Rust · Svelte · Tauri · research prototype"
@@ -78,12 +78,12 @@ window.CommonThread = function CommonThread() {
             links={[{ label: 'Repo', href: 'https://github.com/Chris0Jeky/local-asset-studio' }]}>
             <p>
               A finished run says nothing about whether the hand is right or the licence allows the
-              use. So generated, accepted and licensed are three separate marks, and an agent cannot
-              give the second.
+              use. So made and accepted are separate marks, an agent cannot give the second, and
+              licensing stays a question of its own.
             </p>
             <p>
-              Measuring helped too. A VRAM reserve took one route from 17.7 s to about 1 s per
-              step, and SDXL decode spill fell from 3.7 GB to under 0.2 GB.
+              Measuring helped too. Two launcher settings took one route from 17.7 s to about 1 s
+              per step, and SDXL decode spill fell from 3.7 GB to under 0.2 GB.
             </p>
           </Plate>
 
@@ -113,11 +113,11 @@ window.CommonThread = function CommonThread() {
           <p>
             Agents do most of the typing in my own projects, and the rule covers them too. An
             agent’s word that something is finished counts for nothing: a change needs checks that
-            ran and, past a few lines, a reviewer that never saw the author’s reasoning.
+            ran and, unless it is small and safe, a reviewer that never saw the author’s reasoning.
           </p>
           <p>
             I choose what to build, set those rules, and settle what only a person should. The front
-            page draws the result, one ship for each public pull request.
+            page draws the result, one ship for each public pull request since May 2026.
           </p>
         </Plate>
       </div>
@@ -148,10 +148,19 @@ function LedgerRow({ name, kind, href, external, does, yours }) {
 function Plate({ id, shape, num, name, tone, meta, image, caption, links, children }) {
   return (
     <article id={id} className={`plate plate-${shape}`} style={{ '--tone': tone }}>
-      <div className="plate-text">
-        <div className="label plate-num">№ {num}</div>
+      <header>
+        <div className="label">№ {num}</div>
         <h3>{name}</h3>
         <div className="label">{meta}</div>
+      </header>
+      <figure>
+        <picture>
+          {image.phone && <source media="(max-width: 600px)" srcSet={image.phone} width={image.pw} height={image.ph} />}
+          <img src={image.src} width={image.w} height={image.h} alt={image.alt} loading="lazy" decoding="async" />
+        </picture>
+        <figcaption>{caption}</figcaption>
+      </figure>
+      <div className="plate-text">
         {children}
         <div className="plate-links">
           {links.map((l) => {
@@ -165,13 +174,6 @@ function Plate({ id, shape, num, name, tone, meta, image, caption, links, childr
           })}
         </div>
       </div>
-      <figure>
-        <picture>
-          {image.phone && <source media="(max-width: 600px)" srcSet={image.phone} width={image.pw} height={image.ph} />}
-          <img src={image.src} width={image.w} height={image.h} alt={image.alt} loading="lazy" decoding="async" />
-        </picture>
-        <figcaption>{caption}</figcaption>
-      </figure>
     </article>
   );
 }

@@ -10,8 +10,8 @@ var LEDGER = [{
   name: 'Loomward',
   kind: 'file memory · prototype',
   href: '#tool-loomward',
-  does: 'Maps the folders you grant it: what a file belongs to, where it lives, and what it could not read.',
-  yours: 'Anything that touches a file. It reads and simulates, and stops there.'
+  does: 'Maps the folders you grant it: what a file seems to belong to, where it lives, and what it could not read.',
+  yours: 'Moving, renaming or deleting any of those files. It does none of that.'
 }, {
   name: 'Taskdeck',
   kind: 'task board · beta',
@@ -22,8 +22,8 @@ var LEDGER = [{
   name: 'Heedline',
   kind: 'browser guard · pre-alpha',
   href: '#tool-heedline',
-  does: 'Scores clicks and password forms as they happen, and stops the clear tricks with its reasons shown.',
-  yours: 'The doubtful ones: cancel, go on once, or trust the site.'
+  does: 'Scores clicks and password forms as they happen, and can stop a risky one with its reasons shown.',
+  yours: 'What happens next, when it asks: cancel, go on once, or trust the site.'
 }, {
   name: 'Local Asset Studio',
   kind: 'pictures and 3D · personal',
@@ -65,7 +65,7 @@ window.CommonThread = function CommonThread() {
     className: "thread-lead"
   }, /*#__PURE__*/React.createElement("p", {
     className: "pull-quote"
-  }, "Show the evidence. Leave the decision to a person."), /*#__PURE__*/React.createElement("p", null, "I build tools for very different jobs: files, task boards, browsers, pictures, puzzles. They share that one rule. Heedline bends it, because a hijacked click cannot wait for an answer, so it stops the click first and then says why.")), /*#__PURE__*/React.createElement("div", {
+  }, "Show the evidence. Leave the decision to a person."), /*#__PURE__*/React.createElement("p", null, "I build tools for very different jobs: files, task boards, browsers, pictures, puzzles. They share that one rule. Heedline bends it: a hijacked click cannot wait for an answer, so it may stop one first and then say why.")), /*#__PURE__*/React.createElement("div", {
     className: "ledger"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ledger-head",
@@ -80,7 +80,7 @@ window.CommonThread = function CommonThread() {
     return /*#__PURE__*/React.createElement(LedgerRow, _extends({
       key: t.name
     }, t));
-  })), /*#__PURE__*/React.createElement("h3", {
+  })), /*#__PURE__*/React.createElement("p", {
     className: "label thread-sub"
   }, "Three of them up close, and the agents that help build them"), /*#__PURE__*/React.createElement(Plate, {
     id: "tool-loomward",
@@ -123,7 +123,7 @@ window.CommonThread = function CommonThread() {
       label: 'Repo',
       href: 'https://github.com/Chris0Jeky/local-asset-studio'
     }]
-  }, /*#__PURE__*/React.createElement("p", null, "A finished run says nothing about whether the hand is right or the licence allows the use. So generated, accepted and licensed are three separate marks, and an agent cannot give the second."), /*#__PURE__*/React.createElement("p", null, "Measuring helped too. A VRAM reserve took one route from 17.7 s to about 1 s per step, and SDXL decode spill fell from 3.7 GB to under 0.2 GB.")), /*#__PURE__*/React.createElement(Plate, {
+  }, /*#__PURE__*/React.createElement("p", null, "A finished run says nothing about whether the hand is right or the licence allows the use. So made and accepted are separate marks, an agent cannot give the second, and licensing stays a question of its own."), /*#__PURE__*/React.createElement("p", null, "Measuring helped too. Two launcher settings took one route from 17.7\xA0s to about 1\xA0s per step, and SDXL decode spill fell from 3.7\xA0GB to under 0.2\xA0GB.")), /*#__PURE__*/React.createElement(Plate, {
     id: "tool-heedline",
     shape: "low",
     num: "037",
@@ -169,7 +169,7 @@ window.CommonThread = function CommonThread() {
       label: 'The public tools behind it',
       href: '#feature-workshop'
     }]
-  }, /*#__PURE__*/React.createElement("p", null, "Agents do most of the typing in my own projects, and the rule covers them too. An agent\u2019s word that something is finished counts for nothing: a change needs checks that ran and, past a few lines, a reviewer that never saw the author\u2019s reasoning."), /*#__PURE__*/React.createElement("p", null, "I choose what to build, set those rules, and settle what only a person should. The front page draws the result, one ship for each public pull request."))));
+  }, /*#__PURE__*/React.createElement("p", null, "Agents do most of the typing in my own projects, and the rule covers them too. An agent\u2019s word that something is finished counts for nothing: a change needs checks that ran and, unless it is small and safe, a reviewer that never saw the author\u2019s reasoning."), /*#__PURE__*/React.createElement("p", null, "I choose what to build, set those rules, and settle what only a person should. The front page draws the result, one ship for each public pull request since May 2026."))));
 };
 function LedgerRow(_ref) {
   var name = _ref.name,
@@ -215,13 +215,25 @@ function Plate(_ref2) {
     style: {
       '--tone': tone
     }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "plate-text"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "label plate-num"
+  }, /*#__PURE__*/React.createElement("header", null, /*#__PURE__*/React.createElement("div", {
+    className: "label"
   }, "\u2116 ", num), /*#__PURE__*/React.createElement("h3", null, name), /*#__PURE__*/React.createElement("div", {
     className: "label"
-  }, meta), children, /*#__PURE__*/React.createElement("div", {
+  }, meta)), /*#__PURE__*/React.createElement("figure", null, /*#__PURE__*/React.createElement("picture", null, image.phone && /*#__PURE__*/React.createElement("source", {
+    media: "(max-width: 600px)",
+    srcSet: image.phone,
+    width: image.pw,
+    height: image.ph
+  }), /*#__PURE__*/React.createElement("img", {
+    src: image.src,
+    width: image.w,
+    height: image.h,
+    alt: image.alt,
+    loading: "lazy",
+    decoding: "async"
+  })), /*#__PURE__*/React.createElement("figcaption", null, caption)), /*#__PURE__*/React.createElement("div", {
+    className: "plate-text"
+  }, children, /*#__PURE__*/React.createElement("div", {
     className: "plate-links"
   }, links.map(function (l) {
     var away = l.href.startsWith('https:');
@@ -236,17 +248,5 @@ function Plate(_ref2) {
       'data-pb-project': l.pb,
       'data-pb-link': 'repo'
     } : {}), away ? '↗' : '→', " ", l.label);
-  }))), /*#__PURE__*/React.createElement("figure", null, /*#__PURE__*/React.createElement("picture", null, image.phone && /*#__PURE__*/React.createElement("source", {
-    media: "(max-width: 600px)",
-    srcSet: image.phone,
-    width: image.pw,
-    height: image.ph
-  }), /*#__PURE__*/React.createElement("img", {
-    src: image.src,
-    width: image.w,
-    height: image.h,
-    alt: image.alt,
-    loading: "lazy",
-    decoding: "async"
-  })), /*#__PURE__*/React.createElement("figcaption", null, caption)));
+  }))));
 }

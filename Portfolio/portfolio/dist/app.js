@@ -101,6 +101,12 @@ function App() {
       return setPrintMode(false);
     }, 2400);
   });
+
+  // The sections do not exist until React draws them, so a link such as #projects needs a second look.
+  useEffect(function () {
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }, []);
   return /*#__PURE__*/React.createElement("div", {
     id: "top",
     style: {

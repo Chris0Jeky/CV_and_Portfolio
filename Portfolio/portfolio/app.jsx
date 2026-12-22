@@ -54,6 +54,12 @@ function App() {
     setTimeout(() => setPrintMode(false), 2400);
   });
 
+  // The sections do not exist until React draws them, so a link such as #projects needs a second look.
+  useEffect(() => {
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }, []);
+
   return (
     <div id="top" style={{
       filter: printMode ? 'invert(1) hue-rotate(180deg)' : 'none',
