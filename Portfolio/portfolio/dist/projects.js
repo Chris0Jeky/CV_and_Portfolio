@@ -165,8 +165,8 @@ var CATALOG = [{
   num: '028',
   name: 'AI Data Analytics Suite',
   cat: 'ml · dual model',
-  stack: 'Python · LSTM · Random Forest',
-  desc: 'Dual-model: student performance prediction (Random Forest, 98% R²) and fake-news detection (LSTM, 99.9% accuracy). The percentages are real. My faith in the second number, in production, is calibrated accordingly.'
+  stack: 'Python · PyTorch · scikit-learn',
+  desc: 'Team coursework, two models. A random forest predicts exam scores from messy data (R² 0.68), and an LSTM tells fake news from real: 99.99% accurate in its best recorded run, 97.4% in another. Nearly every real article in that dataset names Reuters in its first line, so my faith in the second model is calibrated accordingly.'
 }, {
   num: '027',
   name: 'Java ML Classifiers (from scratch)',
@@ -640,7 +640,7 @@ function TaskdeckFeature() {
     style: {
       color: 'var(--forest)'
     }
-  }, "Taskdeck"), " exists because most \"AI productivity tools\" mutate your data first and apologise later. Taskdeck does the opposite. The loop is", ' ', /*#__PURE__*/React.createElement("strong", null, "Capture \u2192 Triage \u2192 Review \u2192 Apply"), ":", ' ', "you paste anything (an email, a voice-note transcript, a checklist dump), it generates a structured ", /*#__PURE__*/React.createElement("em", null, "proposal diff"), " of what would change on your board, and ", /*#__PURE__*/React.createElement("strong", null, "nothing actually changes"), " until you click \"apply.\" No silent mutations, no surprise cards, no\xA0autopilot."), /*#__PURE__*/React.createElement("p", {
+  }, "Taskdeck"), " exists because most \"AI productivity tools\" mutate your data first and apologise later. Taskdeck does the opposite. The loop is", ' ', /*#__PURE__*/React.createElement("strong", null, "Capture \u2192 Triage \u2192 Review \u2192 Apply"), ":", ' ', "you paste anything (an email, a voice-note transcript, a checklist dump), it generates a structured ", /*#__PURE__*/React.createElement("em", null, "proposal diff"), " of what would change on your board, and ", /*#__PURE__*/React.createElement("strong", null, "the change waits"), " until you click \"apply.\" The one exception is yours to make: give an agent a key that changes boards directly, and each of its changes is recorded and can be undone."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -1250,7 +1250,7 @@ function IPDFeature() {
     style: {
       color: 'var(--gold)'
     }
-  }, "Springer 2025"), ['Python', 'NumPy', 'NetworkX', 'Plotly Dash', 'Game Theory', 'MARL'].map(function (s) {
+  }, "Springer 2025"), ['Python', 'NumPy', 'Pandas', 'Matplotlib', 'Plotly Dash', 'NetworkX', 'Game Theory', 'MARL'].map(function (s) {
     return /*#__PURE__*/React.createElement("span", {
       key: s,
       style: {

@@ -17,12 +17,12 @@ var LEDGER = [{
   kind: 'task board · beta',
   href: '#feature-taskdeck',
   does: 'Turns a pasted email or a loose note into a drafted change to your board.',
-  yours: 'Pressing apply. Until then the draft changes nothing.'
+  yours: 'Approving it. Drafts wait for you, unless you give an agent a key to change boards directly.'
 }, {
   name: 'Heedline',
   kind: 'browser guard · pre-alpha',
   href: '#tool-heedline',
-  does: 'Scores clicks and password forms as they happen, and can stop a risky one with its reasons shown.',
+  does: 'Scores clicks and password forms as they happen. It can stop a risky click, usually asks about a risky password form, and shows its reasons.',
   yours: 'What happens next, when it asks: cancel, go on once, or trust the site.'
 }, {
   name: 'Local Asset Studio',
@@ -123,7 +123,7 @@ window.CommonThread = function CommonThread() {
       label: 'Repo',
       href: 'https://github.com/Chris0Jeky/local-asset-studio'
     }]
-  }, /*#__PURE__*/React.createElement("p", null, "A finished run says nothing about whether the hand is right or the licence allows the use. So made and accepted are separate marks, an agent cannot give the second, and licensing stays a question of its own."), /*#__PURE__*/React.createElement("p", null, "Measuring helped too. Two launcher settings took one route from 17.7\xA0s to about 1\xA0s per step, and SDXL decode spill fell from 3.7\xA0GB to under 0.2\xA0GB.")), /*#__PURE__*/React.createElement(Plate, {
+  }, /*#__PURE__*/React.createElement("p", null, "A finished run says nothing about whether the hand is right or the licence allows the use. So made and accepted are separate marks, an agent cannot give the second, and licensing stays a question of its own."), /*#__PURE__*/React.createElement("p", null, "Measuring helped too. Two launcher settings took one route from 17.7\xA0s to about 1\xA0s per step, and SDXL decode spill fell from 3.7\xA0GB to under 0.2\xA0GB in September 2026.")), /*#__PURE__*/React.createElement(Plate, {
     id: "tool-heedline",
     shape: "low",
     num: "037",
