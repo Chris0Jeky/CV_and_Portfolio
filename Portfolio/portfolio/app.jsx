@@ -1,4 +1,4 @@
-/* global React, ReactDOM, Masthead, Hero, About, Experience, ByTheNumbers, Credentials, Projects, Skills, Contact, Colophon, CommandPalette, DoomEasterEgg, YokaiSurvivors */
+/* global React, ReactDOM, Masthead, Hero, About, Experience, ByTheNumbers, Credentials, CommonThread, Projects, Skills, Contact, Colophon, CommandPalette, DoomEasterEgg, YokaiSurvivors */
 const { useState, useEffect, useRef } = React;
 
 function Nav() {
@@ -84,6 +84,7 @@ function App() {
       <Experience/>
       <ByTheNumbers/>
       <Credentials/>
+      <CommonThread/>
       <Projects/>
       <Skills/>
       <Contact/>
