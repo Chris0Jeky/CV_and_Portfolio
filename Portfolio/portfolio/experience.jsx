@@ -121,7 +121,7 @@ function GEDigitalReport() {
         <div className="label">Placement · case study</div>
         <h3 style={{ fontFamily: 'var(--serif)', fontSize: 44, fontWeight: 400,
           letterSpacing: '-0.02em', margin: 0, lineHeight: 1 }}>
-          GE Digital <em style={{color:'var(--rouge)'}}>— 14 mo.</em>
+          GE Digital
         </h3>
         <div className="label" style={{ textAlign: 'right' }}>Jun 2023 — Sep 2024 · Software Engineer Intern</div>
       </div>
@@ -129,7 +129,7 @@ function GEDigitalReport() {
       <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 48 }}>
         <div>
           <p className="dropcap" style={{ fontSize: 18, lineHeight: 1.65, marginTop: 0 }}>
-            A fourteen-month software engineering placement in Cambridge. I started on the{' '}
+            A software engineering placement in Cambridge. I started on the{' '}
             <strong>Smallworld</strong> product: fixed hard-to-reproduce bugs in a large legacy
             Magik codebase, improved database access to make upgrades smoother, added MUnit
             tests and wrote up known pitfalls for new developers.
@@ -324,7 +324,7 @@ function Timeline() {
     { year: 'Mar 2025 —', title: 'DeliveraSoft · DevOps Engineer & Full-Stack Developer (Freelance)', body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.' },
     { year: '2025', title: 'BSc (Hons) Computer Science · First Class · Middlesex', body: 'With Industrial Placement.' },
     { year: '2025', title: 'SGAI-AI 2025 · Springer publication', body: 'Lead author on the N-Person Prisoners\' Dilemma paper; presented it at the conference.' },
-    { year: '2023 — 24', title: 'GE Digital · Software Engineer Intern (14 months)', body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines.' },
+    { year: '2023 — 24', title: 'GE Digital · Software Engineer Intern', body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines.' },
   ];
   return (
     <div>

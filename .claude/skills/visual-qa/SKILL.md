@@ -43,7 +43,7 @@ user-invocable: true
 
 ### Print layout (CV pages)
 
-- [ ] `cv-tabloid.html` renders correctly at tabloid size (11"×17")
+- [ ] `cv.html` and `cv-academic.html` print on two A4 pages each
 - [ ] Two-column layout maintains alignment in print
 - [ ] Colors are appropriate for print (or print stylesheet exists)
 - [ ] Page breaks don't split entries mid-section

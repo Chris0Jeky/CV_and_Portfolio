@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nmap CI/CD Integration Case Study - Cristian Tcaci</title>
-    <meta name="description" content="Case study: Enterprise-scale CI/CD security automation at GE Digital using Nmap, Jenkins, AWS, and Ansible">
+    <meta name="description" content="Case study: automated port checks on AWS deployments at GE Digital, with Nmap, Jenkins and Ansible">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="project-detail.css">
@@ -72,9 +72,9 @@
                     <p>Inadvertently exposed ports could go undetected, creating potential attack vectors</p>
                 </div>
                 <div class="challenge-card">
-                    <i class="fas fa-eye-slash"></i>
-                    <h3>Lack of Visibility</h3>
-                    <p>No centralized way to track or enforce network security posture across all products</p>
+                    <i class="fas fa-hand-paper"></i>
+                    <h3>Checks Run by Hand</h3>
+                    <p>The port checks existed but were all manual. Over months, I automated them for 72 products across about 140 pipelines</p>
                 </div>
                 <div class="challenge-card">
                     <i class="fas fa-clock"></i>

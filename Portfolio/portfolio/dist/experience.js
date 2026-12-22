@@ -197,11 +197,7 @@ function GEDigitalReport() {
       margin: 0,
       lineHeight: 1
     }
-  }, "GE Digital ", /*#__PURE__*/React.createElement("em", {
-    style: {
-      color: 'var(--rouge)'
-    }
-  }, "\u2014 14 mo.")), /*#__PURE__*/React.createElement("div", {
+  }, "GE Digital"), /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
       textAlign: 'right'
@@ -219,7 +215,7 @@ function GEDigitalReport() {
       lineHeight: 1.65,
       marginTop: 0
     }
-  }, "A fourteen-month software engineering placement in Cambridge. I started on the", ' ', /*#__PURE__*/React.createElement("strong", null, "Smallworld"), " product: fixed hard-to-reproduce bugs in a large legacy Magik codebase, improved database access to make upgrades smoother, added MUnit tests and wrote up known pitfalls for new developers."), /*#__PURE__*/React.createElement("div", {
+  }, "A software engineering placement in Cambridge. I started on the", ' ', /*#__PURE__*/React.createElement("strong", null, "Smallworld"), " product: fixed hard-to-reproduce bugs in a large legacy Magik codebase, improved database access to make upgrades smoother, added MUnit tests and wrote up known pitfalls for new developers."), /*#__PURE__*/React.createElement("div", {
     style: {
       margin: '4px 0 20px'
     }
@@ -572,7 +568,7 @@ function Timeline() {
     body: 'Lead author on the N-Person Prisoners\' Dilemma paper; presented it at the conference.'
   }, {
     year: '2023 — 24',
-    title: 'GE Digital · Software Engineer Intern (14 months)',
+    title: 'GE Digital · Software Engineer Intern',
     body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines.'
   }];
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {

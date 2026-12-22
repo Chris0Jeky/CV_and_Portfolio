@@ -1,562 +1,136 @@
-/* style.css - Refined Version */
+/* The CVs as one sheet of the portfolio: same paper, ink, red and typefaces. Phone first, then desk, then A4. */
+:root {
+  --paper: #f4f1ea; --ink: #161514; --ink-2: #2a2723; --ink-dim: #5a554d; --rule: #1a1817; --hair: #cfc8ba; --rouge: #b8301f; --soft: #d9b3a8;
+  --serif: Newsreader, "Times New Roman", serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--serif); }
+nav, main { max-width: 900px; margin: 0 auto; padding: 0 18px; }
+nav { display: flex; gap: 22px; padding-top: 12px; font: 400 15px/1.75 var(--sans); }
+nav a { padding: 8px 0; }
+main { padding-top: 14px; padding-bottom: 56px; display: flex; flex-direction: column; }
+/* On a phone the four figures move below Experience, so the first job is on the first screen. */
+.figures { order: 1; }
+section + section { order: 2; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--rouge); }
+a:focus-visible { outline: 2px solid var(--rouge); outline-offset: 3px; }
+header { border-bottom: 2px solid var(--rule); padding-bottom: 14px; }
+h1 { font: 400 46px/.95 var(--serif); letter-spacing: -.028em; }
+h1 em { font-weight: 300; color: var(--rouge); margin-right: .1em; }
+address { display: flex; flex-direction: column; align-items: flex-start; margin-top: 14px; font: 400 15px/1.75 var(--sans); color: var(--ink-2); }
+.paper-only { display: none; }
+.intro { margin-top: 18px; font-size: 21px; line-height: 1.4; }
+.intro em { color: var(--rouge); }
 
-/* --- Global Reset & Base --- */
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+.figures { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 0; padding: 14px 0; border: solid var(--hair); border-width: 1px 0; }
+.figures li { margin: 0; font: 400 13px/1.4 var(--sans); color: var(--ink-2); }
+.figures strong { display: block; font: 500 24px/1.15 var(--serif); letter-spacing: -.02em; color: var(--ink); }
 
-body {
-    font-family: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    line-height: 1.75; /* Slightly more generous line height for readability */
-    background-color: #F8F9FA; /* Very light grey, almost white */
-    color: #212529; /* Darker, more standard text color */
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
+/* The strip: four jobs and the independent R&D overlap, so show them to scale. */
+.strip { margin: 26px 0 4px; }
+.strip ol { list-style: none; }
+.strip li { position: relative; height: 21px; margin: 0; }
+.strip b { position: absolute; top: 6px; height: 9px; background: var(--rouge); }
+.strip .past { background: var(--ink-dim); }
+.strip .part { background: var(--soft); }
+.strip u { position: absolute; inset: 0 0 0 auto; background: var(--rouge); }
+.strip span { position: absolute; font: 400 12px/21px var(--sans); white-space: nowrap; color: var(--ink-2); padding: 0 6px; }
+.years { position: relative; height: 18px; border-top: 1px solid var(--rule); }
+.years i { position: absolute; font: 400 11px/18px var(--mono); color: var(--ink-dim); padding-left: 4px; border-left: 1px solid var(--rule); }
 
-.cv-container {
-    display: flex;
-    max-width: 1200px;
-    min-height: 100vh;
-    margin: 40px auto; /* More margin for a "premium" feel */
-    background-color: #FFFFFF;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12); /* Softer, more diffused shadow */
-    border-radius: 10px; /* Slightly more pronounced radius */
-    overflow: hidden;
-}
+section { margin-top: 30px; }
+h2 { font: 400 27px/1.1 var(--serif); letter-spacing: -.015em; border-top: 1px solid var(--rule); padding-top: 9px; }
+article { margin-top: 16px; }
+.when { font: 500 13px/1.5 var(--mono); letter-spacing: -.02em; color: var(--rouge); }
+.when small { font: 400 13px/1.5 var(--sans); letter-spacing: 0; color: var(--ink-dim); margin-left: 10px; }
+h3 { font: 600 19px/1.25 var(--serif); }
+h3 span { font-weight: 400; font-style: italic; color: var(--ink-2); }
+.lead { margin-top: 5px; font-weight: 500; }
+ul { margin: 5px 0 0 17px; }
+li { margin-top: 3px; }
+article li::marker { color: var(--rouge); }
+strong { font-weight: 600; }
+.kind { font-style: italic; color: var(--ink-2); }
+.stack { margin-top: 5px; font: 400 14px/1.45 var(--sans); color: var(--ink-dim); }
+.shipped { margin-top: 16px; }
+dt { margin-top: 11px; font: 500 14px/1.5 var(--sans); }
 
-a {
-    text-decoration: none;
-    color: #007BFF; /* A standard, vibrant blue for primary actions/links */
-    transition: color 0.2s ease-in-out;
-}
-.company-location a:hover {
-    color: #0056b3; /* Darker shade on hover */
-    text-decoration: underline;
-}
+.flow { margin-top: 18px; }
+.flow figcaption { font: 400 14px/1.45 var(--sans); color: var(--ink-dim); }
+.flow ol { list-style: none; margin-top: 6px; }
+.flow li { position: relative; margin: 0 0 22px; padding: 7px 10px; border: 1px solid var(--rule); font: 400 13px/1.35 var(--sans); }
+.flow li strong { display: block; font: 600 16px/1.25 var(--serif); }
+.flow li:last-child { margin-bottom: 0; }
+.flow li + li::before { content: "↓"; position: absolute; top: -22px; left: 12px; font: 400 14px/20px var(--sans); }
+.flow .rule { border: 2px solid var(--rouge); }
+.flow .rule strong { color: var(--rouge); }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-weight: 700; /* Bolder headings */
-    letter-spacing: -0.5px; /* Slightly tighter letter spacing for modern feel */
-}
-
-ul {
-    list-style-position: outside;
-    padding-left: 22px;
-}
-li {
-    margin-bottom: 10px; /* Slightly more space between list items */
-}
-
-/* --- Sidebar (Left Column) --- */
-.sidebar {
-    width: 36%;
-    min-width: 320px;
-    background-color: #1A2F4B; /* Rich, deep navy */
-    color: #EAEAEA; /* Off-white for better contrast than pure white */
-    padding: 35px 30px;
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
-    display: flex;
-    flex-direction: column;
-}
-
-.sidebar-content {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.profile-header {
-    text-align: center;
-    margin-bottom: 15px;
-}
-/*
-.profile-photo {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    margin: 0 auto 15px auto;
-    border: 3px solid #00A3BF; / Accent border for photo /
-    object-fit: cover;
-}
-*/
-.sidebar .profile-header h1 {
-    font-size: 2.2em; /* SLIGHTLY LARGER NAME
-    color: #FFFFFF;
-    margin-bottom: 8px;
+@media (min-width: 720px) {
+  nav, main { padding-left: 40px; padding-right: 40px; }
+  main { display: block; padding-top: 24px; padding-bottom: 80px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; }
+  h1 { font-size: 68px; }
+  address { align-items: flex-end; margin: 0; }
+  .intro { font-size: 24px; }
+  .figures { grid-template-columns: repeat(4, 1fr); }
+  article, dl { display: grid; grid-template-columns: 184px 1fr; }
+  .when { padding-top: 3px; }
+  .when small { display: block; margin: 0; }
+  dt { margin-top: 5px; }
+  dd { margin-top: 3px; }
+  .systems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .systems article { display: block; }
+  .flow ol { display: flex; gap: 20px; }
+  .flow li { flex: 1; margin: 0; }
+  .flow li + li::before { content: "→"; top: 6px; left: -18px; }
 }
 
-.sidebar .tagline {
-    font-size: 1em;
-    color: #92A5B8; /* Muted blue-grey */
-    margin-bottom: 25px;
-    font-style: normal;
-    font-weight: 300; /* Lighter weight for tagline */
-}
-
-.sidebar section {
-    margin-bottom: 15px; /* Consistent bottom margin */
-}
-
-.sidebar h2 {
-    font-size: 1.15em; /* Slightly smaller, more refined */
-    color: #00A3BF; /* Vivid teal/cyan accent */
-    margin-bottom: 18px;
-    border-bottom: 1px solid #34495E;
-    padding-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1.2px; /* Wider spacing for uppercase titles */
-    font-weight: 600;
-}
-.sidebar h2 .fas, .sidebar h2 .fab {
-    margin-right: 12px;
-    font-size: 0.9em; /* Icons slightly smaller than text */
-}
-
-.contact-info p {
-    margin-bottom: 10px;
-    font-size: 0.9em;
-    display: flex;
-    align-items: center;
-    font-weight: 300;
-}
-.contact-info p .fas, .contact-info p .fab {
-    width: 22px;
-    margin-right: 10px;
-    color: #00A3BF;
-    text-align: center;
-}
-.contact-info a {
-    color: #C8D6E5; /* Lighter text for links in sidebar */
-    word-break: break-all; /* Prevent overflow for long links */
-}
-.contact-info a:hover {
-    color: #FFFFFF;
-}
-
-.skills .skill-category {
-    margin-bottom: 12px;
-    font-size: 0.88em;
-    line-height: 1.6;
-}
-.skills .skill-category strong {
-    color: #A8B7C7; /* Slightly lighter for category titles */
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 400; /* Normal weight for these labels */
-}
-
-.soft-skills-sidebar .tags span {
-    display: inline-block;
-    background-color: rgba(0, 163, 191, 0.15); /* Transparent accent */
-    color: #C8D6E5;
-    padding: 6px 12px;
-    border-radius: 15px; /* More rounded "pill" shape */
-    margin-right: 6px;
-    margin-bottom: 8px;
-    font-size: 0.85em;
-    border: 1px solid rgba(0, 163, 191, 0.3);
-    transition: all 0.2s ease;
-}
-.soft-skills-sidebar .tags span:hover {
-    background-color: rgba(0, 163, 191, 0.3);
-    color: #FFFFFF;
-}
-
-.languages-spoken p {
-    font-size: 0.9em;
-    margin-bottom: 6px;
-    font-weight: 300;
-}
-
-.hobbies-sidebar p {
-    font-size: 0.9em;
-    line-height: 1.6;
-    color: #A8B7C7;
-    font-weight: 300;
-}
-
-/* --- Main Content (Right Column) --- */
-.main-content {
-    width: 64%;
-    padding: 40px 35px; /* Slightly more horizontal padding */
-    background-color: #FFFFFF;
-}
-.main-content a {
-    /* color: #007BFF; */ /* Existing primary link color */
-    font-weight: 600; /* Optional: Make links in main content slightly bolder */
-}
-.main-header { /* For Name and Title if you want to separate them */
-    text-align: left;
-    margin-bottom: 30px;
-}
-.main-header h1 {
-    font-size: 2.8em;
-    color: #1A2F4B; /* Match sidebar dark color for main name */
-    margin-bottom: 5px;
-}
-.main-header .main-tagline {
-    font-size: 1.3em;
-    color: #007BFF; /* Use primary link color for tagline */
-    font-weight: 400;
-    margin-bottom: 25px;
-}
-
-
-.main-section {
-    margin-bottom: 35px;
-}
-.main-section:last-child {
-    margin-bottom: 0;
-}
-
-.main-section > h2 {
-    font-size: 1.7em; /* Larger main section titles */
-    color: #1A2F4B; /* Match sidebar dark color */
-    margin-bottom: 25px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #007BFF; /* Primary accent border */
-    display: flex;
-    align-items: center;
-    font-weight: 700;
-}
-.main-section > h2 .fas, .main-section > h2 .fab {
-    margin-right: 15px;
-    color: #007BFF;
-    font-size: 0.85em;
-}
-
-#profile-main p {
-    font-size: 1em; /* Slightly smaller for denser text */
-    color: #495057; /* Softer black */
-    line-height: 1.8;
-}
-
-.job, .education-entry, .project {
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    position: relative; /* For potential timeline effects later */
-}
-.job:not(:last-child), .education-entry:not(:last-child), .project:not(:last-child) {
-    border-bottom: 1px solid #E9ECEF; /* Lighter, subtle separator */
-}
-
-
-.entry-header { /* If you use the suggested HTML structure */
-    margin-bottom: 10px;
-}
-
-.job h3, .education-entry h3, .project h3 {
-    font-size: 1.3em;
-    color: #343A40; /* Darker grey for titles */
-    margin-bottom: 6px;
-    font-weight: 600;
-}
-.job h3 a, .education-entry h3 a, .project h3 a { /* If titles become links */
-    color: #343A40;
-}
-.job h3 a:hover, .education-entry h3 a:hover, .project h3 a:hover {
-    color: #007BFF;
-}
-
-
-.company-location-date {
-    font-size: 0.9em;
-    color: #6C757D; /* Grey for meta info */
-    margin-bottom: 12px;
-    line-height: 1.5;
-    font-style: normal;
-    font-weight: 400;
-}
-
-.job-lead {
-    margin-bottom: 8px;
-}
-.job ul {
-    padding-left: 20px; /* Standard indent */
-}
-.job ul li {
-    color: #495057;
-    font-size: 0.95em;
-    line-height: 1.75;
-    margin-bottom: 9px; /* Slightly less space for denser bullets */
-}
-.job ul li::marker {
-    color: #007BFF; /* Accent color for bullets */
-}
-
-.job h3 a:hover, .education-entry h3 a:hover, .project h3 a:hover,
-.job h3:hover, .education-entry h3:hover, .project h3:hover { /* If not links */
-    color: #0056b3; /* Darker blue on hover, or your main accent */
-    transition: color 0.2s ease-in-out;
-}
-
-.education-entry p, .project p {
-    color: #495057;
-    font-size: 0.95em;
-    margin-bottom: 8px;
-    line-height: 1.7;
-}
-.education-entry p strong, .project p strong {
-    color: #212529;
-    font-weight: 600;
-}
-
-
-/* --- Responsive Design (Largely similar, minor tweaks if needed) --- */
-@media (max-width: 1024px) { /* More aggressive stacking for wider tablets */
-    .cv-container {
-        flex-direction: column;
-        margin: 0 auto;
-        border-radius: 0;
-        box-shadow: none; /* Remove shadow when full-width */
-        min-height: auto;
-    }
-    .sidebar, .main-content {
-        width: 100%;
-        border-radius: 0;
-    }
-    .sidebar {
-        min-width: auto;
-        padding: 25px 20px; /* Adjust padding */
-        border-bottom: 3px solid #007BFF;
-    }
-    .main-content {
-        padding: 25px 20px; /* Adjust padding */
-    }
-}
-
-@media (max-width: 576px) { /* Mobile */
-    body { font-size: 15px; }
-    .sidebar { padding: 20px 15px; }
-    .main-content { padding: 25px 15px; } /* More padding for main content on mobile */
-
-    .sidebar .profile-header h1 { font-size: 1.6em; }
-    .main-section > h2 { font-size: 1.4em; }
-    .job h3, .education-entry h3, .project h3 { font-size: 1.2em; }
-}
-
-/* --- Print Styles (Crucial for "Best CV" when submitted as PDF) --- */
 @media print {
-    /* Page & base */
-    body {
-        background-color: #FFFFFF;
-        color: #000000;
-        font-family: 'Times New Roman', Times, serif;
-        font-size: 11pt;                 /* was 9pt */
-        line-height: 1.45;               /* slightly looser for print */
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-    h1, h2, h3, h4, h5, h6 { font-family: Georgia, Times, serif; }
-
-    .cv-container {
-        display: flex !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-    }
-
-    /* Layout */
-    .sidebar {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 35% !important;           /* was 30% */
-        min-width: 0 !important;
-        padding: 0.5cm !important;       /* was 0.3cm */
-        margin: 0 !important;
-        background-color: #ededed !important;
-        color: #000 !important;
-        border-right: 0.5pt solid #b0b0b0 !important;
-        box-sizing: border-box !important;
-        font-size: 10.5pt !important;    /* was 7.5pt */
-        line-height: 1.35 !important;    /* was 1.2 */
-        page-break-inside: avoid !important;
-        word-break: break-word;
-    }
-    .main-content {
-        display: block !important;
-        width: 65% !important;           /* match sidebar */
-        padding: 0.5cm 0.6cm 0.5cm 0.7cm !important;
-        box-sizing: border-box !important;
-        font-size: 11pt !important;      /* align with body */
-        line-height: 1.45 !important;
-    }
-
-    /* Typography */
-    .sidebar .profile-header h1 { font-size: 16pt !important; color: #000 !important; }
-    .sidebar .tagline { font-size: 10pt !important; color: #333 !important; }
-    .sidebar h2 { font-size: 12pt !important; color: #000 !important; border-bottom: 1px solid #666 !important; }
-    .sidebar h2 .fas, .sidebar h2 .fab { display: none !important; }
-
-    /* Sidebar content */
-    .contact-info p,
-    .skills-deep-dive .skill-main-category strong,
-    .skills-deep-dive .skill-items,
-    .languages-spoken p,
-    .key-certifications p {
-        font-size: 10pt !important;      /* was 7.5pt */
-        color: #000 !important;
-        line-height: 1.35 !important;
-    }
-    .soft-skills-sidebar .tags span,
-    .skill-tag-container .skill-tag {
-        display: inline-block;
-        background-color: transparent !important;     /* pick ONE style */
-        color: #000 !important;
-        border: 0.5pt solid #333 !important;
-        padding: 2pt 5pt !important;
-        margin: 2pt !important;
-        font-size: 9.5pt !important;                  /* was 6–7.5pt */
-        line-height: 1.2 !important;
-    }
-
-    /* Main content */
-    .main-header h1 { font-size: 22pt; color: #000 !important; }
-    .main-header .main-tagline { font-size: 12pt; color: #333 !important; }
-    .main-section > h2 {
-        font-size: 14pt;
-        color: #000 !important;
-        border-bottom: 1px solid #000 !important;
-        padding-bottom: 5px;
-        margin-bottom: 10px;
-    }
-    .main-section > h2 .fas, .main-section > h2 .fab { display: none; }
-    .job h3, .education-entry h3, .project h3 { font-size: 12pt; }
-    .company-location-date { font-size: 10pt; color: #333 !important; }
-    .job ul li, .job-lead, .education-entry p, .project p { font-size: 10.5pt; line-height: 1.5; }
-    .job, .education-entry, .project { page-break-inside: avoid; border-bottom: none; margin-bottom: 15px; padding-bottom: 5px; }
-
-    /* Links */
-    a { color: #000 !important; text-decoration: none; }
-    /* a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; } */
-}
-
-.skills-deep-dive .skill-category-group {
-    margin-bottom: 18px;
-}
-
-.skills-deep-dive .skill-main-category strong {
-    color: #A8B7C7; /* From previous version, ensure consistency */
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600; /* Make main category slightly bolder */
-    font-size: 0.9em;
-    text-transform: uppercase; /* Optional: if you want uppercase main categories */
-    letter-spacing: 0.5px;
-}
-
-.skills-deep-dive .skill-items {
-    font-size: 0.88em;
-    color: #D0D9E2;   /* Lighter text for items */
-    line-height: 1.7;
-    padding-left: 10px;
-}
-
-
-/* --- Key Certifications Section in Sidebar --- */
-.key-certifications p {
-    font-size: 0.88em;
-    margin-bottom: 6px;
-    font-weight: 300;
-    color: #C8D6E5;
-}
-
-/* --- Main Content - Education Section Refinements --- */
-.education-entry .degree-title {
-    font-weight: 600; /* Make degree title stand out a bit more */
-    color: #343A40;   /* Match job titles */
-    font-size: 1.1em; /* Slightly larger if needed */
-    margin-bottom: 3px;
-}
-.education-entry p { /* General paragraphs within education entry */
-    margin-bottom: 6px;
-}
-
-
-/* --- Awards Section --- */
-.award-entry {
-    margin-bottom: 15px;
-}
-.award-entry p strong {
-    color: #343A40; /* Match job titles */
-    font-size: 1.1em;
-    font-weight: 600;
-}
-.award-entry .award-detail {
-    font-size: 0.9em;
-    color: #6C757D;
-    display: block;
-    margin-top: 2px;
-}
-
-/* --- Responsive adjustments for detailed skills --- */
-@media (max-width: 576px) {
-    .skills-deep-dive .skill-main-category strong {
-        font-size: 0.85em;
-    }
-    .skills-deep-dive .skill-items {
-        font-size: 0.82em;
-        padding-left: 5px;
-    }
-}
-
-/* Ensure print styles from previous version are maintained and test thoroughly */
-@media print {
-    /* ... (existing print styles) ... */
-
-    .skills-deep-dive { /* How skills should print if sidebar is visible */
-        /* Simple text flow for print if sidebar is shown */
-    }
-    .key-certifications {
-        /* Simple text flow for print */
-    }
-    .award-entry p strong {
-        font-size: 11pt; color: #000 !important;
-    }
-    .award-entry .award-detail {
-        font-size: 9pt; color: #333 !important;
-    }
-}
-
-.skill-tag-container {
-    display: flex;
-    flex-wrap: wrap; /* Allows tags to wrap to the next line */
-    gap: 8px;        /* Space between tags */
-    padding-left: 0; /* If you don't want an overall indent for the tag container */
-    margin-top: 5px;  /* Space below the category title */
-}
-
-.skill-tag {
-    display: inline-block;
-    background-color: rgba(0, 163, 191, 0.18); /* Slightly more opaque than soft skill tags or different base */
-    color: #D0D9E2;
-    padding: 5px 10px;
-    border-radius: 4px; /* Less rounded than soft skill tags for differentiation */
-    font-size: 0.82em; /* Adjust for readability */
-    border: 1px solid rgba(0, 163, 191, 0.35);
-    transition: all 0.2s ease;
-    line-height: 1.4; /* Adjust for single line tags */
-}
-
-.skill-tag:hover {
-    background-color: rgba(0, 163, 191, 0.4);
-    color: #FFFFFF;
-    border-color: rgba(0, 163, 191, 0.6);
-}
-
-/* Adjust responsive font size for skill tags if needed */
-@media (max-width: 576px) {
-    .skill-tag {
-        font-size: 0.78em;
-        padding: 4px 8px;
-    }
+  @page { size: A4; margin: 12mm 14mm 11mm; }
+  body { background: none; font-size: 9.2pt; line-height: 1.32; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  nav { display: none; }
+  main { display: block; max-width: none; padding: 0; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 6pt; }
+  h1 { font-size: 31pt; }
+  address { align-items: flex-end; margin: 0; font-size: 8pt; line-height: 1.4; }
+  .paper-only { display: inline; }
+  a { text-decoration: none; }
+  /* Each block is painted whole and in order, so the text a program reads from the PDF is in order too. */
+  main > *, section > * { position: relative; z-index: 0; }
+  .intro { margin-top: 7pt; font-size: 11.6pt; line-height: 1.3; }
+  .figures { grid-template-columns: repeat(4, 1fr); gap: 0 12pt; margin-top: 7pt; padding: 5pt 0; }
+  .figures li { font-size: 7.5pt; line-height: 1.3; }
+  .figures strong { font-size: 13pt; }
+  .strip { margin: 7pt 0 0; }
+  .strip li { height: 10pt; }
+  .strip b { top: 3pt; height: 4.4pt; }
+  .strip span { font-size: 7.3pt; line-height: 10pt; }
+  .years { height: 9pt; }
+  .years i { font-size: 6.8pt; line-height: 10pt; }
+  section { margin-top: 9pt; }
+  h2 { font-size: 14pt; padding-top: 4pt; break-after: avoid; }
+  article, dl { display: grid; grid-template-columns: 35mm 1fr; margin-top: 5.5pt; }
+  article, .flow, .shipped, dl { break-inside: avoid; }
+  .when { font-size: 7.5pt; padding-top: 1.6pt; }
+  .when small { display: block; margin: 0; font-size: 7.5pt; }
+  h3 { font-size: 10.6pt; }
+  .lead { margin-top: 1pt; }
+  ul { margin: 1.5pt 0 0 9pt; }
+  li { margin-top: 1pt; }
+  .stack { font-size: 7.6pt; margin-top: 1pt; }
+  .shipped { margin-top: 5pt; }
+  dt { font-size: 8pt; margin-top: 1.5pt; }
+  dd { margin-top: 1pt; }
+  /* One under the other: side by side, a program that reads across the page would mix them. */
+  .systems { display: block; }
+  .systems article { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6pt; }
+  .systems .stack { margin: 0 0 0 auto; }
+  .systems p:not([class]) { order: 1; width: 100%; }
+  .flow { margin-top: 6pt; }
+  .flow figcaption { font-size: 7.6pt; }
+  .flow ol { display: flex; gap: 14pt; margin-top: 2pt; }
+  .flow li { flex: 1; margin: 0; padding: 3pt 5pt; font-size: 7.3pt; line-height: 1.25; }
+  .flow li strong { font-size: 9pt; }
+  .flow li + li::before { content: "→"; top: 3pt; left: -12.5pt; font-size: 9pt; line-height: 12pt; }
 }

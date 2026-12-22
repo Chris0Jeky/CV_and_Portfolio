@@ -19,7 +19,7 @@ user-invocable: true
    - Skills and technologies → verify they're accurate
    - Project descriptions → enhance wording but don't fabricate outcomes
 2. **Identify all pages that need the update**:
-   - CV update → `CV/cv.html` + check `cv-tabloid.html` + `cv-academic.html`
+   - CV update → `CV/cv.html` + check `cv-academic.html`
    - Portfolio update → `Portfolio/portfolio.html`
    - New project → new file in `Portfolio/projects/` + link from portfolio
 3. **Read the target section** in each file.
