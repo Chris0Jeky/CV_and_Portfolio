@@ -13,13 +13,13 @@ test('the ticker and the bulletin quote the same merge-model figure as the numbe
   }
 });
 
-test('the shared script runs on a case study page, which has no loader', () => {
+function runSharedScript(loader) {
   const handlers = {};
   const on = (type, run) => (handlers[type] ??= []).push(run);
   const element = () => ({ style: {}, classList: { add() {}, remove() {} }, appendChild() {}, addEventListener() {} });
   const document = {
-    addEventListener: on, body: element(), documentElement: element(), head: element(),
-    createElement: element, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [],
+    addEventListener: on, body: element(), documentElement: element(), head: element(), createElement: element,
+    getElementById: id => (id === 'page-loader' ? loader : null), querySelector: () => null, querySelectorAll: () => [],
   };
   const window = { addEventListener: on, pageYOffset: 0, innerWidth: 1280, innerHeight: 900 };
   class IntersectionObserver { observe() {} }
@@ -27,4 +27,14 @@ test('the shared script runs on a case study page, which has no loader', () => {
     document, window, console, IntersectionObserver, setTimeout: run => run(), requestAnimationFrame() {},
   });
   for (const type of ['DOMContentLoaded', 'load']) handlers[type].forEach(run => run({}));
+}
+
+test('the shared script runs on a case study page, which has no loader', () => {
+  runSharedScript(null);
+});
+
+test('the shared script still dismisses a loader where there is one', () => {
+  const added = [];
+  runSharedScript({ classList: { add: name => added.push(name) } });
+  assert.deepEqual(added, ['fade-out']);
 });
