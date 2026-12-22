@@ -115,7 +115,7 @@ window.WealthLensFeature = function WealthLensFeature() {
       color: 'var(--ink-dim)',
       letterSpacing: '0.05em'
     }
-  }, "Conversations in progress with ", /*#__PURE__*/React.createElement("em", null, "Tax Justice UK"), ", ", /*#__PURE__*/React.createElement("em", null, "Equality Trust"), ", and ", /*#__PURE__*/React.createElement("em", null, "Patriotic Millionaires UK"), ". Code GPL-3.0, charts CC-BY 4.0.")), /*#__PURE__*/React.createElement(ChartArticleMock, null)), /*#__PURE__*/React.createElement("div", {
+  }, "Conversations in progress with ", /*#__PURE__*/React.createElement("em", null, "Tax Justice UK"), ", ", /*#__PURE__*/React.createElement("em", null, "Equality Trust"), ", and ", /*#__PURE__*/React.createElement("em", null, "Patriotic Millionaires UK"), ". Code GPL-3.0, docs CC-BY 4.0; the data keeps each source's own terms.")), /*#__PURE__*/React.createElement(ChartArticleMock, null)), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32
     }
@@ -207,7 +207,7 @@ function WealthCalc() {
 
   // Household wealth at each percentile, for visual context
   var curve = useMemo(function () {
-    var N = 50;
+    var N = 101; // one point per percentile
     return Array.from({
       length: N
     }, function (_, i) {
@@ -291,6 +291,8 @@ function WealthCalc() {
   }, "\xA3"), /*#__PURE__*/React.createElement("input", {
     type: "number",
     value: wealth,
+    min: 0,
+    "aria-label": "Household net wealth in thousands of pounds",
     onChange: function onChange(e) {
       return setWealth(Math.max(0, Math.min(1000000, +e.target.value || 0)));
     },
@@ -317,6 +319,7 @@ function WealthCalc() {
     max: 5000,
     step: 5,
     value: wealth,
+    "aria-label": "Household net wealth in thousands of pounds",
     onChange: function onChange(e) {
       return setWealth(+e.target.value);
     }
@@ -373,7 +376,7 @@ function WealthCalc() {
       marginTop: 6,
       lineHeight: 1.5
     }
-  }, pct < 50 ? "You sit below the median household in Great Britain. ".concat((100 - pct).toFixed(0), "% of households have more.") : pct < 90 ? "You sit above the median household in Great Britain. ".concat((100 - pct).toFixed(0), "% of households have more wealth than you.") : pct < 99 ? "Top ".concat((100 - pct).toFixed(1), "% of households. Statistically: rare.") : "Top 1%. The ONS table stops at the 99th percentile, so the chart does too."))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, Math.abs(pct - 50) < 0.05 ? 'You sit right at the median household in Great Britain.' : pct < 50 ? "You sit below the median household in Great Britain. ".concat((100 - pct).toFixed(0), "% of households have more.") : pct < 90 ? "You sit above the median household in Great Britain. ".concat((100 - pct).toFixed(0), "% of households have more wealth than you.") : pct < 99 ? "Top ".concat((100 - pct).toFixed(1), "% of households. Statistically: rare.") : "Top 1%. The ONS table stops at the 99th percentile, so the chart does too."))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
       marginBottom: 6
@@ -424,6 +427,8 @@ function PercentileChart(_ref) {
   var yVal = curve[i0] * (1 - t) + curve[i1] * t;
   var yourYPx = h - yVal / max * (h - 8) - 4;
   return /*#__PURE__*/React.createElement("svg", {
+    role: "img",
+    "aria-label": "Household wealth rises slowly to \xA3302,500 at the median, then steeply to about \xA33.7 million at the 99th percentile. Your position: ".concat(pct >= 99 ? "99 or above" : pct.toFixed(1), "."),
     width: "100%",
     height: h,
     viewBox: "0 0 ".concat(w, " ").concat(h),
@@ -678,7 +683,7 @@ function ChartArticleMock() {
       color: 'var(--ink-2)',
       letterSpacing: '0.1em'
     }
-  }, "SOURCE:"), ' ', "World Inequality Database \xB7 wid.world \xB7 Accessed 2026-05-14"), /*#__PURE__*/React.createElement("div", {
+  }, "SOURCE:"), ' ', "World Inequality Database \xB7 wid.world \xB7 Accessed 2026-05-14 \xB7 selected years"), /*#__PURE__*/React.createElement("div", {
     style: {
       margin: '8px 18px 14px',
       borderTop: '1px solid var(--rule)',
@@ -739,6 +744,8 @@ function TwoSeriesChart(_ref4) {
     return pathFor(data) + " L".concat(w, ",").concat(h, " L0,").concat(h, " Z");
   }
   return /*#__PURE__*/React.createElement("svg", {
+    role: "img",
+    "aria-label": "Share of UK wealth, 1820 to 2024. The top 10% fell from about 95% to 57%, and the top 1% from 68% to 21%, with the low points around 1990.",
     width: "100%",
     height: h,
     viewBox: "0 0 ".concat(w, " ").concat(h),

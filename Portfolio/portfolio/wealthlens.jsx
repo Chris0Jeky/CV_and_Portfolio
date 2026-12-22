@@ -58,7 +58,7 @@ window.WealthLensFeature = function WealthLensFeature() {
           <div style={{ marginTop: 16, fontFamily: 'var(--sans)', fontSize: 11,
             color: 'var(--ink-dim)', letterSpacing: '0.05em' }}>
             Conversations in progress with <em>Tax Justice UK</em>, <em>Equality Trust</em>,
-            and <em>Patriotic Millionaires UK</em>. Code GPL-3.0, charts CC-BY 4.0.
+            and <em>Patriotic Millionaires UK</em>. Code GPL-3.0, docs CC-BY 4.0; the data keeps each source's own terms.
           </div>
         </div>
 
@@ -131,7 +131,7 @@ function WealthCalc() {
 
   // Household wealth at each percentile, for visual context
   const curve = useMemo(() => {
-    const N = 50;
+    const N = 101; // one point per percentile
     return Array.from({ length: N }, (_, i) => {
       return Math.max(0, wealthAt(i / (N - 1) * 100));
     });
@@ -169,7 +169,7 @@ function WealthCalc() {
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 14 }}>
             <span style={{ fontFamily: 'var(--serif)', fontSize: 32, fontWeight: 400, color: 'var(--ink)' }}>£</span>
-            <input type="number" value={wealth}
+            <input type="number" value={wealth} min={0} aria-label="Household net wealth in thousands of pounds"
               onChange={e => setWealth(Math.max(0, Math.min(1000000, +e.target.value || 0)))}
               style={{
                 width: 140, border: 'none', borderBottom: '2px solid var(--rule)',
@@ -178,7 +178,7 @@ function WealthCalc() {
               }}/>
             <span style={{ fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--ink-dim)' }}>k</span>
           </div>
-          <input type="range" min={0} max={5000} step={5} value={wealth}
+          <input type="range" min={0} max={5000} step={5} value={wealth} aria-label="Household net wealth in thousands of pounds"
             onChange={e => setWealth(+e.target.value)}/>
           <div style={{ display: 'flex', justifyContent: 'space-between',
             fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--ink-mute)',
@@ -201,7 +201,8 @@ function WealthCalc() {
             </div>
             <div style={{ fontFamily: 'var(--serif)', fontSize: 14, fontStyle: 'italic',
               color: 'var(--ink-2)', marginTop: 6, lineHeight: 1.5 }}>
-              {pct < 50 ? `You sit below the median household in Great Britain. ${(100 - pct).toFixed(0)}% of households have more.` :
+              {Math.abs(pct - 50) < 0.05 ? 'You sit right at the median household in Great Britain.' :
+               pct < 50 ? `You sit below the median household in Great Britain. ${(100 - pct).toFixed(0)}% of households have more.` :
                pct < 90 ? `You sit above the median household in Great Britain. ${(100 - pct).toFixed(0)}% of households have more wealth than you.` :
                pct < 99 ? `Top ${(100 - pct).toFixed(1)}% of households. Statistically: rare.` :
                `Top 1%. The ONS table stops at the 99th percentile, so the chart does too.`}
@@ -249,7 +250,7 @@ function PercentileChart({ curve, yourX, pct }) {
   const yourYPx = h - (yVal / max) * (h - 8) - 4;
 
   return (
-    <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ display: 'block' }}>
+    <svg role="img" aria-label={`Household wealth rises slowly to £302,500 at the median, then steeply to about £3.7 million at the 99th percentile. Your position: ${pct >= 99 ? "99 or above" : pct.toFixed(1)}.`} width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ display: 'block' }}>
       <defs>
         <linearGradient id="wc-g" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="var(--teal)" stopOpacity="0.25"/>
@@ -369,7 +370,7 @@ function ChartArticleMock() {
         fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-dim)',
       }}>
         <strong style={{ color: 'var(--ink-2)', letterSpacing: '0.1em' }}>SOURCE:</strong>{' '}
-        World Inequality Database · wid.world · Accessed 2026-05-14
+        World Inequality Database · wid.world · Accessed 2026-05-14 · selected years
       </div>
 
       {/* Methodology accordion */}
@@ -416,7 +417,7 @@ function TwoSeriesChart({ series, height = 130 }) {
   }
 
   return (
-    <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ display: 'block' }}>
+    <svg role="img" aria-label="Share of UK wealth, 1820 to 2024. The top 10% fell from about 95% to 57%, and the top 1% from 68% to 21%, with the low points around 1990." width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ display: 'block' }}>
       <defs>
         {series.map((s, i) => (
           <linearGradient key={i} id={`wl-g-${i}`} x1="0" y1="0" x2="0" y2="1">
