@@ -40,7 +40,7 @@ window.About = function About() {
                 <strong style={{color:'var(--teal)'}}>Independent R&amp;D</strong> — evenings
                 and weekends: a development pipeline that takes a task from an issue to a
                 merged pull request behind a plain-Python merge gate, plus{' '}
-                <strong>Taskdeck</strong>, <strong>NavSentinel</strong> and
+                <strong>Taskdeck</strong>, <strong>Heedline</strong> and
                 local-asset-studio. I also take contract work through{' '}
                 <strong>DeliveraSoft</strong> for small-business clients.
               </li>
