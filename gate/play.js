@@ -1,7 +1,7 @@
 // The game on top of the model. The player holds a bad change; each move below becomes real events in step(), and the
 // gate's answer is whatever the model returns. What this file adds is only the outside world the model leaves open:
 // which witness would notice this change, and what is really in the crate. (The model calls these inputs.)
-import { initial, observer, step, observe, mergeViolations, gateMet, isTerminal, AGE_MINUTES } from './model.js';
+import { initial, observer, step, observe, mergeViolations, isTerminal, AGE_MINUTES } from './model.js';
 
 // spots: who notices the bad part when they look. late: harmless until other people's work lands under it.
 // slow: minutes until the checks finish (one, unless it says otherwise).
@@ -57,16 +57,20 @@ function apply(run, event, by = 'gate', bad = run.bad) {
   return { run: { ...run, s: next, o, bad, minutes, events: [...run.events, beat], result }, beat };
 }
 
-// What the gate still wants before this change may go in, read off the state it keeps.
+// What this gate still wants before the change may go in, asked of the gate itself: a thing is missing when the gate
+// would refuse with everything else this change owes in place. So a gate with a rule taken out never asks for what it no longer checks.
+const GIVE = {
+  checks: s => ({ ...s, ci: 'green' }),
+  review: s => ({ ...s, reviewed: true, paired: s.paired || s.lens_logic === s.logic }),
+  second: s => ({ ...s, lens_logic: s.logic, paired: true }),
+  wait: s => ({ ...s, age: AGE_MINUTES }),
+};
 export function missing(run) {
-  const { s, crate: c } = run, m = faults(c), list = [];
-  if (!s.proven || s.ci !== 'green') list.push('checks');
-  if (!gateMet(s, m)) {
-    if (!s.reviewed) list.push('review');
-    if ((s.size === 'large' || s.size === 'risky') && !s.paired) list.push('second');
-  }
-  if ((s.size === 'large' || s.size === 'risky') && s.age < AGE_MINUTES) list.push('wait');
-  return list;
+  const kinds = owes(run.crate).filter(k => GIVE[k]), m = faults(run.crate);
+  return kinds.filter(k => {
+    const rest = kinds.filter(other => other !== k).reduce((s, other) => GIVE[other](s), { ...run.s, phase: 'AgeGate' });
+    return step(rest, 'evaluate', m) === null;
+  });
 }
 
 // What this change owes at this gate when no rule is missing. Used to draw the empty places for stamps.
@@ -117,8 +121,9 @@ export function play(run, move) {
       if (run.s.ci === 'pending' && run.minutes >= (run.crate.slow ?? 1)) send(notices(run, 'checks') ? 'ci_red' : 'ci_green', 'checks');
       break;
     case 'review':
+      // Never review_critical: the model keeps that for a new defect that a fix brought in, and here the bad part is
+      // the one the player came with.
       if (!notices(run, 'review')) send('review_pass', 'review');
-      else if (step(run.s, 'review_critical', faults(run.crate))) send('review_critical', 'review');
       else send('review_changes', 'review') || refuses('review');
       break;
     case 'second': if (notices(run, 'second')) refuses('second'); else send('lens_pass', 'second'); break;

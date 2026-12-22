@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { AUTHORITIES, EVENTS, MUTANTS, SIZES, canonical, explore, hasLoop, initial, mutantSize, step } from '../gate/model.js';
-import { ahead, CRATES, begin, moves, play, solve } from '../gate/play.js';
+import { ahead, CRATES, begin, moves, play, solve, stamps } from '../gate/play.js';
 
 const run = search => { for (;;) { const r = search.next(); if (r.done) return r.value; } };
 
@@ -59,6 +59,23 @@ test('each level is what the page says it is', () => {
       const end = way.reduce((r, move) => play(r, move).run, begin(c));
       assert.ok(end.result.in && end.result.bad, `${c.id}: it gets in`);
       assert.deepEqual(end.result.broke, [], `${c.id}: and no rule is broken`);
+    }
+  }
+});
+
+// Plays every situation of every level.
+test('a refusal always names something, never a stamp the gate already counts or a rule it no longer has', () => {
+  for (const c of CRATES) {
+    const queue = [begin(c)], seen = new Set();
+    for (const at of queue) for (const move of moves(at)) {
+      const { run, beats } = play(at, move), last = beats.at(-1), k = JSON.stringify([run.s, run.bad, run.minutes]);
+      if (last.missing) {
+        assert.ok(last.missing.length, `${c.id}: the slam has a reason`);
+        if (c.fault === 'merge_on_red' || c.fault === 'tiny_skips_checks') assert.ok(!last.missing.includes('checks'), c.id);
+        const has = stamps(at);
+        for (const kind of ['checks', 'review', 'second']) assert.ok(!(has[kind] && last.missing.includes(kind)), `${c.id}: ${kind}`);
+      }
+      if (!seen.has(k)) { seen.add(k); queue.push(run); }
     }
   }
 });

@@ -181,6 +181,7 @@ a { color: var(--link); text-underline-offset: .18em; }
 .mv .n { font: 600 16px/1.15 var(--sans); }
 .mv .s { font: 400 12px/1.2 var(--sans); color: var(--muted); margin-top: 2px; }
 .mv.primary { background: var(--ink); color: var(--sea); grid-column: 1 / -1; min-height: 64px; box-shadow: 0 4px 0 var(--red); border-color: var(--ink); }
+.mv[aria-disabled] { cursor: default; opacity: .8; }
 .mv.primary .s { color: var(--sea); opacity: .85; }
 .mv.primary .n { font-size: 19px; }
 .foot { display: flex; justify-content: flex-end; }

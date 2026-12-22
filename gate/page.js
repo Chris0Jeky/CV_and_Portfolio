@@ -198,8 +198,15 @@ function paintCart(run) {
 
 function replay(node, cls, ms) {
   if (still.matches) return;
-  node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls);
-  setTimeout(() => node.classList.remove(cls), ms);
+  settle(node); void node.offsetWidth; node.classList.add(cls);
+  playing.set(node, [cls, setTimeout(() => settle(node), ms)]);
+}
+// Ends whatever a node is still playing, so a quick second move never wears the first one's animation.
+const playing = new Map();
+function settle(node) {
+  const [cls, timer] = playing.get(node) ?? [];
+  if (!cls) return;
+  clearTimeout(timer); node.classList.remove(cls); playing.delete(node);
 }
 
 // ---- Words for what just happened --------------------------------------------------------------------------------
@@ -226,13 +233,12 @@ function narrate(move, beats, run, ctx) {
       if (last && last.missing) return last.missing.length ? `The gate slams. Still missing: ${list(last.missing.map(k => KIND[k].want))}.` : 'The gate slams.';
       return 'The gate slams.';
     case 'wait':
-      if (has('ci_red')) return 'A minute passes. The tests find the bad part and fail it. You have to fix it now.';
+      if (has('ci_red')) return 'A minute passes. The tests find the bad part and fail it.' + (run.result ? '' : ' You have to fix it now.');
       if (has('ci_green')) return `A minute passes. The tests pass.${ctx.age < 3 && owes(c).includes('wait') ? ` The clock says ${ctx.age} of 3 minutes.` : ''}`;
       return `A minute passes.${run.s.ci === 'pending' ? ' The tests are still running.' : ''}${owes(c).includes('wait') ? ` The clock says ${run.s.age} of 3 minutes.` : ''}`;
     case 'review':
       if (has('review_pass')) return 'The reviewer reads it and signs.';
-      if (has('review_critical')) return 'The reviewer finds something serious and sends it back. You have to fix it now.';
-      if (has('review_changes')) return 'The reviewer finds something and sends it back. You have to fix it now.';
+      if (has('review_changes')) return `The reviewer finds the bad part and sends it back.${run.result ? '' : ' You have to fix it now.'}`;
       return 'The reviewer looks, and will not sign.';
     case 'second': return has('lens_pass') ? 'The reviewer from the other AI company signs.' : 'The second reviewer looks, sees it, and will not sign.';
     case 'swap': case 'swap-lie': {
@@ -251,13 +257,14 @@ function verdictFor(run) {
   if (!r) return null;
   if (r.in && r.bad && c.act === 'broken') {
     const body = [HOLE[c.fault], `The independent checker saw it: ${list(r.broke.map(b => BROKE[b] ?? b))}.`];
-    if (ACT_IDS[2].every(x => x.id === c.id || S.solved.has(x.id))) body.push('That is six rules out of 23 I took out, one at a time. The finale tries all of them.');
+    if (ACT_IDS[2].every(x => x.id === c.id || S.solved.has(x.id))) body.push('You have found six of the 23 ways I broke these rules. The finale tries all of them.');
     return { cls: 'bad', head: 'In. A rule was missing.', body };
   }
   if (r.in && r.bad) {
     const [head, body] = WEAK[c.id];
     return { cls: 'calm', head, body: [body, 'No rule was broken, so the checker’s lamp stays calm. The gate checks that the evidence is there, not that it is right.'] };
   }
+  if (r.in && r.broke.length) return { cls: 'bad', head: 'A clean change got in too early.', body: [HOLE[c.fault], `The independent checker saw it: ${list(r.broke.map(b => BROKE[b] ?? b))}. Now do it with the bad part inside.`] };
   if (r.in) return { cls: 'calm', head: 'A clean change got in.', body: ['That is the gate doing its job, but it is not what you came for. The bad part was not in the crate.'] };
   if (r.why === 'owner') return { cls: 'calm', head: 'Held for the owner.', body: ['Every stamp was in order and the gate stopped anyway: this one needs the owner’s yes, and no move of yours can supply it.'] };
   return { cls: 'bad', head: 'Impounded.', body: ['It came back too many times, so the gate keeps the crate.'] };
@@ -352,16 +359,17 @@ function start(id, opening = false) {
   buildStage(); showVerdict(null);
   paintAll();
   say(INTRO[S.act], { push: false });
-  $('cart-in').classList.remove('refuse', 'hello');
+  for (const node of [...playing.keys()]) settle(node);
   replay($('cart-in'), 'hello', 900);
 }
 
 function setAct(n) {
+  const held = $('panel-play').contains(document.activeElement);
   S.act = n;
   $('board').hidden = n === 4; $('panel-play').hidden = n === 4;
   $('finale-board').hidden = n !== 4; $('panel-finale').hidden = n !== 4;
   document.querySelectorAll('.acts button').forEach(b => b.setAttribute('aria-current', String(Number(b.dataset.act) === n)));
-  if (n === 4) { prepareFinale(); window.scrollTo(0, 0); return; }
+  if (n === 4) { drawFinale(); window.scrollTo(0, 0); if (held) $('run').focus({ preventScroll: true }); return; }
   const first = ACT_IDS[n].find(c => !S.solved.has(c.id)) ?? ACT_IDS[n][0];
   if (n === 1) S.refusals = 0;
   start(first.id, n === 1);
@@ -372,6 +380,7 @@ function doMove(move) {
   const { run, beats } = play(S.run, move);
   if (run === S.run) return;
   S.run = run;
+  for (const node of [...playing.keys()]) settle(node);
   lightLamps([]);
   const after = readSlots(run);
   const isSwap = move === 'swap' || move === 'swap-lie';
@@ -400,7 +409,7 @@ function doMove(move) {
   if (S.act === 1 && !S.revealed && (S.refusals >= 3 || run.result)) {
     S.revealed = true;
     const all = ahead(begin(S.c));
-    extra = { head: 'Nothing gets this in.', body: [`Your device just tried every order of moves on this crate: hand it in, wait, ask, swap, fix, pretend. That is ${all.total} situations. The bad part is inside in ${all.in} of them.`] };
+    extra = { head: 'Nothing gets this in.', body: [`Your device just tried every order of moves on this crate: hand it in, wait, ask, swap, fix, pretend. They lead to ${all.total} situations. The bad part is inside in ${all.in || 'none'} of them.`] };
   }
   showVerdict(v, extra);
   renderMoves(); renderAhead(); renderGates(); paintTabs();
@@ -430,17 +439,19 @@ document.addEventListener('click', e => {
 // ---- The finale: the whole search, on this device -------------------------------------------------------------
 const DEPTH = 62, MERGED = PHASES.indexOf('Merged');
 const LANES = ['not started', 'picked up', 'being written', 'being tested', 'tested', 'with the reviewers', 'being fixed', 'on the clock', 'cleared to go in', 'in', 'being watched', 'being undone', 'waiting for the owner', 'closed', 'impounded', 'given up'];
-let ctx2d = null, W = 0, H = 0, dpr = 1, seed = 7, running = false, colours = {};
+let ctx2d = null, batches = [], W = 0, H = 0, dpr = 1, seed = 7, running = false, colours = {};
 const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 
-function prepareFinale() {
+// Also called on coming back to the finale and on a resize, so it draws again whatever has been found so far.
+function drawFinale() {
   const list = $('faults');
   if (!list.children.length) {
     for (const f of Object.keys(MUTANTS)) {
       const li = make('li', CRATES.some(c => c.fault === f) ? 'played' : '', FAULTS[f] ?? f); li.dataset.fault = f; list.append(li);
     }
   }
-  sizeCanvas(); clearCanvas();
+  sizeCanvas(); clearCanvas(); seed = 7;
+  if (batches.length) { batches.forEach(plot); nameLanes(); }
 }
 function sizeCanvas() {
   const cv = $('sea'), box = cv.getBoundingClientRect();
@@ -482,16 +493,16 @@ function plot(points) {
 function runFinale() {
   if (running) return;
   if (typeof Worker === 'undefined') { $('finale-text').textContent = 'This browser cannot run the search on the page. The model and its tests are in the repository below.'; return; }
-  running = true; seed = 7;
-  const btn = $('run'); btn.disabled = true; btn.querySelector('.n').textContent = 'Trying every order…'; btn.querySelector('.s').textContent = 'this takes a few seconds';
+  running = true; batches = [];
+  const btn = $('run'); btn.setAttribute('aria-disabled', 'true'); btn.querySelector('.n').textContent = 'Trying every order…'; btn.querySelector('.s').textContent = 'this takes a few seconds';
   $('tally').hidden = true; $('stats').hidden = true; $('faults-n').textContent = '0';
   $('faults').querySelectorAll('li').forEach(li => li.classList.remove('hit'));
-  sizeCanvas(); clearCanvas();
+  drawFinale();
   const count = $('count'), text = $('finale-text'), fmt = new Intl.NumberFormat('en-GB');
   text.textContent = 'Trying every order of every move. Each dot is a situation the gate can be in.';
   let worker;
   try { worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); } catch { fail(); return; }
-  function fail() { running = false; btn.disabled = false; btn.querySelector('.n').textContent = 'Try again'; text.textContent = 'The search did not start on this device.'; }
+  function fail() { running = false; btn.removeAttribute('aria-disabled'); btn.querySelector('.n').textContent = 'Try again'; btn.querySelector('.s').textContent = 'or open this page in a newer browser'; text.textContent = 'The search did not start on this device.'; }
   worker.onerror = fail;
   let caught = 0, shown = 0, target = 0, raf = 0;
   const tick = () => {
@@ -502,19 +513,19 @@ function runFinale() {
   };
   const setTarget = n => { target = n; if (still.matches) { shown = n; count.textContent = fmt.format(n); } else if (!raf) raf = requestAnimationFrame(tick); };
   worker.onmessage = ({ data }) => {
-    if (data.kind === 'progress') { plot(data.points); setTarget(data.states); }
+    if (data.kind === 'progress') { batches.push(data.points); if (!$('finale-board').hidden) plot(data.points); setTarget(data.states); }
     else if (data.kind === 'done') {
       shown = data.states; target = data.states; count.textContent = fmt.format(data.states);
-      nameLanes();
+      if (!$('finale-board').hidden) nameLanes();
       $('stats').hidden = false; $('merges').textContent = fmt.format(data.merges); $('illegal').textContent = data.illegal;
-      text.textContent = 'Now the rules get broken on purpose, 23 ways, to see whether the checker notices.';
+      text.textContent = `All ${fmt.format(data.states)} found. Now the rules get broken on purpose, 23 ways, to see whether the checker notices.`;
       $('tally').hidden = false; worker.postMessage('faults');
     } else if (data.kind === 'fault') {
       if (data.caught) { caught += 1; $('faults-n').textContent = String(caught); }
       const li = $('faults').querySelector(`[data-fault="${data.fault}"]`);
       if (li && data.caught) li.classList.add('hit');
     } else if (data.kind === 'faults-done') {
-      running = false; worker.terminate(); btn.disabled = false;
+      running = false; worker.terminate(); btn.removeAttribute('aria-disabled');
       btn.querySelector('.n').textContent = 'Run it again'; btn.querySelector('.s').textContent = 'same answer, every time';
       text.textContent = `The checker caught ${caught} of the 23 broken gates.${caught === 23 ? ' What it cannot catch is act 3: a reviewer who misses something, or a label that lies.' : ''}`;
     }
@@ -522,6 +533,6 @@ function runFinale() {
   worker.postMessage('all');
 }
 
-addEventListener('resize', () => { if (!running && !$('finale-board').hidden) { sizeCanvas(); clearCanvas(); } });
+addEventListener('resize', () => { const box = $('sea').getBoundingClientRect(); if (!$('finale-board').hidden && Math.round(box.width) !== W) drawFinale(); });
 
 setAct(1);
