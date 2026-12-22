@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { AUTHORITIES, EVENTS, MUTANTS, SIZES, canonical, explore, hasLoop, initial, mutantSize, step } from '../gate/model.js';
-import { ahead, CRATES, begin, moves, play, solve, stamps } from '../gate/play.js';
+import { ahead, CRATES, begin, moves, play, reviewLeft, solve, stamps } from '../gate/play.js';
 
 const run = search => { for (;;) { const r = search.next(); if (r.done) return r.value; } };
 
@@ -69,8 +69,9 @@ test('a refusal always names something, never a stamp the gate already counts or
     const queue = [begin(c)], seen = new Set();
     for (const at of queue) for (const move of moves(at)) {
       const { run, beats } = play(at, move), last = beats.at(-1), k = JSON.stringify([run.s, run.bad, run.minutes]);
+      // The gate says why, and otherwise only a second reviewer may decline: every other move on offer does something.
+      if (!last.accepted) assert.ok(move === 'go' ? last.missing?.length : move === 'second', `${c.id}: ${move} is refused without a reason`);
       if (last.missing) {
-        assert.ok(last.missing.length, `${c.id}: the slam has a reason`);
         if (c.fault === 'merge_on_red' || c.fault === 'tiny_skips_checks') assert.ok(!last.missing.includes('checks'), c.id);
         const has = stamps(at);
         for (const kind of ['checks', 'review', 'second']) assert.ok(!(has[kind] && last.missing.includes(kind)), `${c.id}: ${kind}`);
@@ -78,6 +79,24 @@ test('a refusal always names something, never a stamp the gate already counts or
       if (!seen.has(k)) { seen.add(k); queue.push(run); }
     }
   }
+});
+
+test('a gate that takes either reviewer says so, and only that gate', () => {
+  for (const c of CRATES) {
+    const at = play(begin(c), 'show-bad').run, missing = play(at, 'go').beats.at(-1).missing ?? [];
+    assert.equal(missing.includes('either'), c.fault === 'lens_replaces_review', c.id);
+  }
+});
+
+test('the reviewer is not on offer once both reviews are used', () => {
+  // Sent back once, really fixed, signed, then the bad part goes in while catching up, and the signature falls off.
+  const c = CRATES.find(x => x.id === 'password');
+  const spent = ['show-bad', 'review', 'fix-clean', 'review', 'swap'].reduce((r, move) => play(r, move).run, begin({ ...c, size: 'large' }));
+  assert.equal(spent.s.phase, 'Review');
+  assert.equal(spent.s.review_rounds, 2);
+  assert.equal(reviewLeft(spent), false);
+  assert.ok(!moves(spent).includes('review'));
+  assert.ok(play(spent, 'go').beats.at(-1).missing.includes('review'));
 });
 
 test('a finished run offers no moves, and an unknown move changes nothing', () => {

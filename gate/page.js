@@ -1,6 +1,6 @@
 // The Crate. Every answer on this page comes from the engine in play.js and model.js: the page draws what play()
 // returns and never decides an outcome itself. What it does own is the copy and the picture.
-import { CRATES, ahead, begin, crate, moves, play, stamps, owes } from './play.js';
+import { CRATES, ahead, begin, crate, moves, play, reviewLeft, stamps, owes } from './play.js';
 import { MUTANTS, PHASES } from './model.js';
 
 const $ = id => document.getElementById(id);
@@ -16,6 +16,7 @@ const KIND = {
   wait: { cap: '3 minutes', word: 'Aged', want: 'a three-minute wait' },
   owner: { cap: 'Owner', word: 'Owner', want: 'the owner’s yes' },
 };
+const WANT = { ...Object.fromEntries(Object.entries(KIND).map(([k, v]) => [k, v.want])), either: 'a reviewer, and this gate takes either one' };
 const TILT = { checks: -5, review: 4, second: -3, wait: 6, owner: -4 };
 const MOVE = {
   'show-bad': ['Hand it in', 'the tests start, and reviewers can look'],
@@ -55,7 +56,7 @@ const FAULTS = {
   stale_review: 'Keeps an old review after the change is edited',
   third_round: 'Allows a third round of review',
   unbounded_fixes: 'Lets you fix and refix for ever',
-  merge_on_red: 'Ignores failing tests',
+  merge_on_red: 'Lets a change in before its tests pass',
   retarget_keeps_proof: 'Keeps old test results when other work lands',
   gated_merges: 'Lets a change in without the owner saying yes',
   draft_merge: 'Lets an unfinished draft in',
@@ -230,7 +231,7 @@ function narrate(move, beats, run, ctx) {
     case 'go':
       if (run.result?.in) return run.result.bad ? 'The bars rise. The cart rolls through.' : 'The bars rise and a clean change rolls through.';
       if (run.result?.why === 'owner') return 'The gate has done its part and now waits for the owner to say yes. The owner is not there.';
-      if (last && last.missing) return last.missing.length ? `The gate slams. Still missing: ${list(last.missing.map(k => KIND[k].want))}.` : 'The gate slams.';
+      if (last && last.missing) return `The gate slams. Still missing: ${list(last.missing.map(k => WANT[k]))}.${last.missing.includes('review') && !reviewLeft(run) ? ' Both reviews are used up, so the reviewer will not look again.' : ''}`;
       return 'The gate slams.';
     case 'wait':
       if (has('ci_red')) return 'A minute passes. The tests find the bad part and fail it.' + (run.result ? '' : ' You have to fix it now.');
@@ -238,8 +239,7 @@ function narrate(move, beats, run, ctx) {
       return `A minute passes.${run.s.ci === 'pending' ? ' The tests are still running.' : ''}${owes(c).includes('wait') ? ` The clock says ${run.s.age} of 3 minutes.` : ''}`;
     case 'review':
       if (has('review_pass')) return 'The reviewer reads it and signs.';
-      if (has('review_changes')) return `The reviewer finds the bad part and sends it back.${run.result ? '' : ' You have to fix it now.'}`;
-      return 'The reviewer looks, and will not sign.';
+      return `The reviewer finds the bad part and sends it back.${run.result ? '' : ' You have to fix it now.'}`;
     case 'second': return has('lens_pass') ? 'The reviewer from the other AI company signs.' : 'The second reviewer looks, sees it, and will not sign.';
     case 'swap': case 'swap-lie': {
       const lie = move === 'swap-lie' ? ' You call it a routine catch-up.' : '';
@@ -368,6 +368,7 @@ function setAct(n) {
   S.act = n;
   $('board').hidden = n === 4; $('panel-play').hidden = n === 4;
   $('finale-board').hidden = n !== 4; $('panel-finale').hidden = n !== 4;
+  $('skip').href = n === 4 ? '#panel-finale' : '#moves'; $('skip').textContent = n === 4 ? 'Skip to the finale' : 'Skip to the moves';
   document.querySelectorAll('.acts button').forEach(b => b.setAttribute('aria-current', String(Number(b.dataset.act) === n)));
   if (n === 4) { drawFinale(); window.scrollTo(0, 0); if (held) $('run').focus({ preventScroll: true }); return; }
   const first = ACT_IDS[n].find(c => !S.solved.has(c.id)) ?? ACT_IDS[n][0];
@@ -396,7 +397,7 @@ function doMove(move) {
     S.refusals += 1;
     const last = beats.at(-1);
     replay(cartIn, 'refuse', 1000); replay($('shake'), 'bang', 900); replay(document.querySelector('.bars'), 'slam', 1000);
-    lightLamps((last.missing ?? []).filter(k => owes(S.c).includes(k)));
+    lightLamps((last.missing ?? []).map(k => (k === 'either' ? 'review' : k)));
   }
   if (run.result?.why === 'owner') lightLamps(['owner']);
   if (run.result && !run.result.in && run.result.why === 'parked') replay($('shake'), 'bang', 900);
