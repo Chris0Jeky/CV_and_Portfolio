@@ -50,6 +50,15 @@ ENTRY:
                                       the figures in index.html and the IdleHarbor count in
                                       fleet/page.js come from the same reading, so change them together
 
+GAME:
+  gate/index.html                   ← "The Crate": get a bad change past the published merge rules
+  gate/model.js                     ← Port of agent-harness scripts/merge_gate_model.py (GPL-3.0); change it only to follow
+                                      the original, and re-record scripts/fixtures/gate-walks.json with scripts/gate-walks.py
+  gate/play.js                      ← Levels and moves, all answered by the model
+  gate/page.js, style.css           ← Words and pictures only; no outcome is decided here
+  gate/worker.js                    ← The full search, run in the visitor's browser
+  scripts/gate-model.test.mjs       ← Proves the port and every level
+
 ARCHIVE (reference only — do not edit):
   Portfolio/archive/*               ← Previous versions
 
