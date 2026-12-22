@@ -70,8 +70,10 @@ export function missing(run) {
   return kinds.flatMap(k => {
     const rest = kinds.filter(other => other !== k).reduce((s, other) => GIVE[other](s), { ...run.s, phase: 'AgeGate' });
     if (step(rest, 'evaluate', m) !== null) return [];
-    // One broken gate takes the second reviewer in place of the first, so there it is either of them that is missing.
-    return k === 'review' && !kinds.includes('second') && step(GIVE.second(rest), 'evaluate', m) !== null ? ['either'] : [k];
+    if (k !== 'review' || kinds.includes('second') || step(GIVE.second(rest), 'evaluate', m) === null) return [k];
+    // One broken gate takes the second reviewer in place of the first. Name whoever the model would still hear.
+    const second = step(run.s, 'lens_pass', m) !== null;
+    return [!second ? 'review' : step(run.s, 'review_pass', m) !== null ? 'either' : 'second'];
   });
 }
 

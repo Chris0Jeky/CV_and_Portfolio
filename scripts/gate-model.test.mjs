@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { AUTHORITIES, EVENTS, MUTANTS, SIZES, canonical, explore, hasLoop, initial, mutantSize, step } from '../gate/model.js';
-import { ahead, CRATES, begin, moves, play, reviewLeft, solve, stamps } from '../gate/play.js';
+import { ahead, CRATES, begin, moves, play, reviewLeft, solve } from '../gate/play.js';
 
 const run = search => { for (;;) { const r = search.next(); if (r.done) return r.value; } };
 
@@ -63,29 +63,53 @@ test('each level is what the page says it is', () => {
   }
 });
 
-// Plays every situation of every level.
-test('a refusal always names something, never a stamp the gate already counts or a rule it no longer has', () => {
-  for (const c of CRATES) {
-    const queue = [begin(c)], seen = new Set();
-    for (const at of queue) for (const move of moves(at)) {
-      const { run, beats } = play(at, move), last = beats.at(-1), k = JSON.stringify([run.s, run.bad, run.minutes]);
-      // The gate says why, and otherwise only a second reviewer may decline: every other move on offer does something.
-      if (!last.accepted) assert.ok(move === 'go' ? last.missing?.length : move === 'second', `${c.id}: ${move} is refused without a reason`);
-      if (last.missing) {
-        if (c.fault === 'merge_on_red' || c.fault === 'tiny_skips_checks') assert.ok(!last.missing.includes('checks'), c.id);
-        const has = stamps(at);
-        for (const kind of ['checks', 'review', 'second']) assert.ok(!(has[kind] && last.missing.includes(kind)), `${c.id}: ${kind}`);
-      }
-      if (!seen.has(k)) { seen.add(k); queue.push(run); }
-    }
+// Every situation of every level, with every move on offer there.
+function* everyMove(c) {
+  const queue = [begin(c)], seen = new Set();
+  for (const at of queue) for (const move of moves(at)) {
+    const { run, beats } = play(at, move), k = JSON.stringify([run.s, run.bad, run.minutes]);
+    yield { at, move, run, beats };
+    if (!seen.has(k)) { seen.add(k); queue.push(run); }
+  }
+}
+
+test('every refused event has a reason: the gate names what is missing, or a second reviewer declines', () => {
+  for (const c of CRATES) for (const { move, beats } of everyMove(c)) for (const beat of beats) {
+    if (beat.accepted) { assert.equal(beat.missing, undefined); continue; }
+    if (move === 'go') assert.ok(beat.event === 'evaluate' && beat.missing?.length, `${c.id}: the gate refuses without a reason`);
+    else assert.ok(move === 'second' && beat.event === null, `${c.id}: ${move} sends ${beat.event}, which is refused`);
   }
 });
 
-test('a gate that takes either reviewer says so, and only that gate', () => {
+test('what the gate names is what the model would take, no less and no more', () => {
+  const EVENT = { checks: ['ci_green'], review: ['review_pass'], second: ['lens_pass'], wait: ['tick', 'tick', 'tick'] };
+  const heard = new Set();
   for (const c of CRATES) {
-    const at = play(begin(c), 'show-bad').run, missing = play(at, 'go').beats.at(-1).missing ?? [];
-    assert.equal(missing.includes('either'), c.fault === 'lens_replaces_review', c.id);
+    const m = c.fault ? [c.fault] : [];
+    const opens = (s, kinds) => {
+      for (const e of kinds.flatMap(k => EVENT[k])) { s = step(s, e, m); if (s === null) return false; }
+      return step(s, 'evaluate', m) !== null;
+    };
+    for (const { at, move, beats } of everyMove(c)) {
+      const names = move === 'go' && beats.at(-1).missing;
+      if (!names) continue;
+      const who = names.find(k => ['review', 'second', 'either'].includes(k)), where = `${c.id}: ${names} at ${JSON.stringify(at.s)}`;
+      const ways = names.includes('either') ? ['review', 'second'].map(k => names.map(n => (n === 'either' ? k : n))) : [names];
+      if (names.includes('review') && !reviewLeft(at)) {
+        // A dead end, which the page says in words. Nobody the gate would take can still sign.
+        assert.equal(step(at.s, 'review_pass', m), null, where);
+        assert.ok(!opens(at.s, names.map(n => (n === 'review' ? 'second' : n))), where);
+        continue;
+      }
+      for (const way of ways) {
+        assert.ok(opens(at.s, way), where);
+        for (const k of way) assert.ok(!opens(at.s, way.filter(x => x !== k)), `${where}: ${k} is not needed`);
+      }
+      if (!names.includes('either') && who === 'review' && !names.includes('second')) assert.ok(!opens(at.s, names.map(n => (n === 'review' ? 'second' : n))), `${where}: the second would do too`);
+      if (c.id === 'delivery' && who) heard.add(who);
+    }
   }
+  assert.deepEqual([...heard].sort(), ['either', 'second'], 'the delivery gate hears either, then only the second');
 });
 
 test('the reviewer is not on offer once both reviews are used', () => {

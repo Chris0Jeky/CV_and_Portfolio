@@ -397,7 +397,8 @@ function doMove(move) {
     S.refusals += 1;
     const last = beats.at(-1);
     replay(cartIn, 'refuse', 1000); replay($('shake'), 'bang', 900); replay(document.querySelector('.bars'), 'slam', 1000);
-    lightLamps((last.missing ?? []).map(k => (k === 'either' ? 'review' : k)));
+    // A small crate has one place for a reviewer, whichever of the two the gate would take.
+    lightLamps((last.missing ?? []).map(k => (owes(S.c).includes(k) ? k : 'review')));
   }
   if (run.result?.why === 'owner') lightLamps(['owner']);
   if (run.result && !run.result.in && run.result.why === 'parked') replay($('shake'), 'bang', 900);
