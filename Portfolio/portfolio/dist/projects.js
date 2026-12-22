@@ -154,13 +154,13 @@ var CATALOG = [{
   name: 'SwarmingLilMen',
   cat: 'systems · simulation · performance',
   stack: 'C# · .NET 8 · Raylib · SIMD',
-  desc: 'A 2D swarm simulation targeting 50k–100k interactive agents at 60 FPS via Structure-of-Arrays data layout and an allocation-free hot path. Deterministic, seeded, reproducible. Ships with four browser demos: Boids, Vicsek phase transitions, ant-colony optimisation, and particle-swarm optimisation. The bridge between NPDL theory and watching it happen at 60 frames per second.'
+  desc: 'A 2D swarm simulation built on a Structure-of-Arrays data layout and an allocation-free hot path. The target is 50k–100k interactive agents at 60 FPS, and it is not there yet. Deterministic, seeded, reproducible. Ships with ten browser demos, from Boids, ant colonies and Vicsek phase transitions to fireflies, Turing patterns and phantom traffic jams. The bridge between NPDL theory and watching it happen.'
 }, {
   num: '029',
   name: 'EduHub',
-  cat: 'edtech · fullstack · realtime',
-  stack: 'Vue · Node · MongoDB · JWT',
-  desc: 'Full-stack educational platform with a Vue 2 frontend and a JWT-secured Node/Express API. Lives, ships, has users.'
+  cat: 'edtech · fullstack · coursework',
+  stack: 'Vue · Node · MongoDB',
+  desc: 'University coursework: an after-school lessons shop with a Vue 2 frontend and a Node/Express API over MongoDB. The frontend is still online; the API behind it is switched off.'
 }, {
   num: '028',
   name: 'AI Data Analytics Suite',
@@ -620,7 +620,7 @@ function TaskdeckFeature() {
     num: "041",
     name: "Taskdeck",
     cat: "Local-first Devtool \xB7 Clean Architecture",
-    years: "2025 \u2014 active \xB7 v0.3.0 beta",
+    years: "2025 \u2014 active \xB7 v0.3.1 beta",
     team: "solo \xB7 .NET 8 \xB7 Vue 3 \xB7 SQLite \xB7 MCP",
     tone: "forest"
   }), /*#__PURE__*/React.createElement("div", {
@@ -646,7 +646,7 @@ function TaskdeckFeature() {
       lineHeight: 1.65,
       color: 'var(--ink-2)'
     }
-  }, "Backend is .NET 8 ASP.NET Core + EF Core + SQLite, structured as a strict four-layer Clean Architecture (Domain \u2192 Application \u2192 Infrastructure \u2192 Api) with ", /*#__PURE__*/React.createElement("strong", null, "architecture tests mechanically enforcing layer purity"), "\u2014 forbidden imports caught in CI before merge. Frontend is Vue 3 + TypeScript + Pinia + Vite + Tailwind. Realtime via SignalR with claims-derived authorisation. ", /*#__PURE__*/React.createElement("strong", null, "9,799 tests"), " total: 6,532 backend (incl. FsCheck property tests + fuzz tests), 3,267 frontend unit + integration, plus 24 Playwright E2E and k6 load profiles. CI ships CycloneDX SBOMs and SLSA provenance."), /*#__PURE__*/React.createElement("p", {
+  }, "Backend is .NET 8 ASP.NET Core + EF Core + SQLite, structured as a strict four-layer Clean Architecture (Domain \u2192 Application \u2192 Infrastructure \u2192 Api) with ", /*#__PURE__*/React.createElement("strong", null, "architecture tests mechanically enforcing layer purity"), "\u2014 forbidden imports caught in CI before merge. Frontend is Vue 3 + TypeScript + Pinia + Vite + Tailwind. Realtime via SignalR with claims-derived authorisation. ", /*#__PURE__*/React.createElement("strong", null, "9,799 tests"), " at the May 2026 count: 6,532 backend (incl. FsCheck property tests + fuzz tests), 3,267 frontend unit + integration, plus 24 Playwright E2E and k6 load profiles. CI ships CycloneDX SBOMs and SLSA provenance."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -659,7 +659,7 @@ function TaskdeckFeature() {
       background: 'var(--paper-3)',
       padding: '0 4px'
     }
-  }, "ILlmProvider"), ": Mock (deterministic, default), OpenAI GPT-4o-mini, Gemini 2.5 Flash \u2014 config-gated, never on by accident. The chat-to-proposal pipeline asks the model for structured JSON, parses to planner calls, and falls back to a static regex-based intent classifier when parsing fails. The LLM is a tool, not a coworker."), /*#__PURE__*/React.createElement("p", {
+  }, "ILlmProvider"), ": Mock (deterministic, default), OpenAI, or any OpenAI-compatible endpoint you point it at. All config-gated, never on by accident. The chat-to-proposal pipeline asks the model for structured JSON, parses to planner calls, and falls back to a static regex-based intent classifier when parsing fails. The LLM is a tool, not a coworker."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -694,7 +694,7 @@ function TaskdeckFeature() {
     style: {
       color: 'var(--rouge)'
     }
-  }, "\u2715"), " not a team platform (single user, on purpose)"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "\u2715"), " not a team platform (boards can be shared, but it is built for one person)"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     style: {
       color: 'var(--rouge)'
     }
@@ -725,16 +725,16 @@ function TaskdeckFeature() {
     }
   }, /*#__PURE__*/React.createElement("a", {
     className: "btn",
-    href: "https://github.com/Chris0Jeky/Taskdeck",
+    href: "https://github.com/Chris0Jeky/Taskdeck-Releases/releases/latest",
     target: "_blank",
     rel: "noopener",
     "data-pb-project": "taskdeck",
-    "data-pb-link": "repo",
+    "data-pb-link": "site",
     style: {
       borderColor: 'var(--forest)',
       color: 'var(--forest)'
     }
-  }, "\u2197 Repo"), /*#__PURE__*/React.createElement("a", {
+  }, "\u2197 Download for Windows"), /*#__PURE__*/React.createElement("a", {
     className: "btn",
     href: "#contact"
   }, "\u25B7 Beta interest"))), /*#__PURE__*/React.createElement(TaskdeckMock, null)), /*#__PURE__*/React.createElement("div", {
@@ -845,7 +845,7 @@ function TaskdeckMock() {
   }, {
     t: '14:00:22',
     lvl: 'cyan',
-    msg: 'CI · 9,799 tests · 0 failed · 38.2s'
+    msg: 'CI · all checks passed'
   }];
   useEffect(function () {
     var id = setInterval(function () {
@@ -889,7 +889,7 @@ function TaskdeckMock() {
       fontSize: 10,
       letterSpacing: '0.1em'
     }
-  }, /*#__PURE__*/React.createElement("span", null, "TASKDECK \xB7 LOCAL \xB7 v0.4"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "TASKDECK \xB7 SAMPLE BOARD \xB7 v0.3.1"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
     style: {
       color: 'var(--term-green)'
     }
@@ -909,7 +909,7 @@ function TaskdeckMock() {
     badge: '3'
   }, {
     title: 'APPLIED',
-    items: ['✓ rotate scan secrets', '✓ split deploy stage', '✓ ship taskdeck v0.4']
+    items: ['✓ rotate scan secrets', '✓ split deploy stage', '✓ ship taskdeck v0.3.1']
   }].map(function (col) {
     return /*#__PURE__*/React.createElement("div", {
       key: col.title,
@@ -1029,7 +1029,7 @@ function TaskdeckMock() {
       letterSpacing: '0.14em',
       marginBottom: 4
     }
-  }, "CI \xB7 LAST 24 BUILDS"), /*#__PURE__*/React.createElement("div", {
+  }, "CI \xB7 24 BUILDS \xB7 SAMPLE DATA"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'flex-end',
@@ -1239,7 +1239,7 @@ function IPDFeature() {
       margin: '20px 0',
       overflow: 'auto'
     }
-  }, "@inproceedings{tcaci_nipd_2025,\n  title     = \"Navigating the N-Person Prisoners' Dilemma\",\n  author    = \"Tcaci, C.\",\n  booktitle = \"SGAI-AI 2025\",\n  publisher = \"Springer\",\n  year      = 2025,\n  note      = \"lead author \xB7 presented at conference\"\n}"), /*#__PURE__*/React.createElement("div", {
+  }, "@inproceedings{tcaci_nipd_2025,\n  title     = \"Navigating the N-Person Prisoners' Dilemma:\n               From the Tragic Valley to the Collaborative Hill\",\n  author    = \"Tcaci, C. and Huyck, C.\",\n  booktitle = \"Artificial Intelligence XLII (SGAI-AI 2025)\",\n  publisher = \"Springer\",\n  year      = 2025,\n  note      = \"lead author \xB7 presented at conference\"\n}"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 10,
@@ -1250,7 +1250,7 @@ function IPDFeature() {
     style: {
       color: 'var(--gold)'
     }
-  }, "Springer 2025"), ['Python', 'PyTorch', 'NumPy', 'NetworkX', 'Plotly Dash', 'Game Theory', 'MARL'].map(function (s) {
+  }, "Springer 2025"), ['Python', 'NumPy', 'NetworkX', 'Plotly Dash', 'Game Theory', 'MARL'].map(function (s) {
     return /*#__PURE__*/React.createElement("span", {
       key: s,
       style: {

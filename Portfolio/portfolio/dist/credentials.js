@@ -86,7 +86,7 @@ window.Credentials = function Credentials() {
     style: {
       marginBottom: 14
     }
-  }, "In press \xB7 indexed"), /*#__PURE__*/React.createElement("div", {
+  }, "Springer \xB7 indexed"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: 'var(--mono)',
       fontSize: 10,

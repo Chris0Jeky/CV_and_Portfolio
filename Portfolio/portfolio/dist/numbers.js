@@ -82,11 +82,11 @@ window.ByTheNumbers = function ByTheNumbers() {
     };
   }, []);
   var stats = [{
-    v: '50,542',
+    v: '641,327',
     l: 'merge-model states checked',
     accent: 'forest'
   }, {
-    v: '16',
+    v: '23',
     l: 'seeded defects · all caught',
     accent: 'forest'
   }, {
@@ -100,7 +100,7 @@ window.ByTheNumbers = function ByTheNumbers() {
     l: 'months · ge digital placement'
   }, {
     v: '138',
-    l: 'tranco sites · navsentinel run',
+    l: 'tranco sites · heedline run',
     accent: 'rouge'
   }, {
     v: '0.2 GB',
@@ -199,5 +199,5 @@ window.ByTheNumbers = function ByTheNumbers() {
       fontSize: 10,
       color: 'var(--ink-mute)'
     }
-  }, "Fig. 7 \u2014 figures from the October 2026 CV"))));
+  }, "Fig. 7 \u2014 merge-model figures read 22 December 2026 \xB7 the rest from the October 2026 CV"))));
 };

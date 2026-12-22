@@ -75,9 +75,9 @@ const CATALOG = [
 { num: '034', name: 'AgentForge', cat: 'devtool · agent orchestration', stack: 'Python 3.11 · git worktrees · MCP · GitHub CLI',
   desc: 'A local-first "agent farm" for running multiple coding agents without them stepping on each other. Each task gets its own git worktree, the orchestrator handles spawning, harness checks, PR comment commands, MCP toolkit sync, and policy-as-code. Trust-first automation for the case where the automation itself is plural.' },
 { num: '030', name: 'SwarmingLilMen', cat: 'systems · simulation · performance', stack: 'C# · .NET 8 · Raylib · SIMD',
-  desc: 'A 2D swarm simulation targeting 50k–100k interactive agents at 60 FPS via Structure-of-Arrays data layout and an allocation-free hot path. Deterministic, seeded, reproducible. Ships with four browser demos: Boids, Vicsek phase transitions, ant-colony optimisation, and particle-swarm optimisation. The bridge between NPDL theory and watching it happen at 60 frames per second.' },
-{ num: '029', name: 'EduHub', cat: 'edtech · fullstack · realtime', stack: 'Vue · Node · MongoDB · JWT',
-  desc: 'Full-stack educational platform with a Vue 2 frontend and a JWT-secured Node/Express API. Lives, ships, has users.' },
+  desc: 'A 2D swarm simulation built on a Structure-of-Arrays data layout and an allocation-free hot path. The target is 50k–100k interactive agents at 60 FPS, and it is not there yet. Deterministic, seeded, reproducible. Ships with ten browser demos, from Boids, ant colonies and Vicsek phase transitions to fireflies, Turing patterns and phantom traffic jams. The bridge between NPDL theory and watching it happen.' },
+{ num: '029', name: 'EduHub', cat: 'edtech · fullstack · coursework', stack: 'Vue · Node · MongoDB',
+  desc: 'University coursework: an after-school lessons shop with a Vue 2 frontend and a Node/Express API over MongoDB. The frontend is still online; the API behind it is switched off.' },
 { num: '028', name: 'AI Data Analytics Suite', cat: 'ml · dual model', stack: 'Python · LSTM · Random Forest',
   desc: 'Dual-model: student performance prediction (Random Forest, 98% R²) and fake-news detection (LSTM, 99.9% accuracy). The percentages are real. My faith in the second number, in production, is calibrated accordingly.' },
 { num: '027', name: 'Java ML Classifiers (from scratch)', cat: 'ml · educational', stack: 'Java · no libraries',
@@ -316,7 +316,7 @@ function TaskdeckFeature() {
   return (
     <article style={{ borderTop: '1px solid var(--rule)', paddingTop: 32 }}>
       <FeatureHeader num="041" name="Taskdeck" cat="Local-first Devtool · Clean Architecture"
-      years="2025 — active · v0.3.0 beta" team="solo · .NET 8 · Vue 3 · SQLite · MCP" tone="forest" />
+      years="2025 — active · v0.3.1 beta" team="solo · .NET 8 · Vue 3 · SQLite · MCP" tone="forest" />
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 48 }}>
         <div>
@@ -336,14 +336,14 @@ function TaskdeckFeature() {
             with <strong>architecture tests mechanically enforcing layer purity</strong>
             — forbidden imports caught in CI before merge. Frontend is Vue 3 + TypeScript
             + Pinia + Vite + Tailwind. Realtime via SignalR with claims-derived
-            authorisation. <strong>9,799 tests</strong> total: 6,532 backend (incl. FsCheck
+            authorisation. <strong>9,799 tests</strong> at the May 2026 count: 6,532 backend (incl. FsCheck
             property tests + fuzz tests), 3,267 frontend unit + integration, plus 24 Playwright E2E
             and k6 load profiles. CI ships CycloneDX SBOMs and SLSA provenance.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             LLM is multi-provider behind <code style={{ fontFamily: 'var(--mono)', fontSize: 14, background: 'var(--paper-3)', padding: '0 4px' }}>ILlmProvider</code>:
-            Mock (deterministic, default), OpenAI GPT-4o-mini, Gemini 2.5 Flash — config-gated,
-            never on by accident. The chat-to-proposal pipeline asks the model for structured
+            Mock (deterministic, default), OpenAI, or any OpenAI-compatible endpoint you point it
+            at. All config-gated, never on by accident. The chat-to-proposal pipeline asks the model for structured
             JSON, parses to planner calls, and falls back to a static regex-based intent
             classifier when parsing fails. The LLM is a tool, not a coworker.
           </p>
@@ -360,7 +360,7 @@ function TaskdeckFeature() {
             <div className="label" style={{ marginBottom: 6, color: 'var(--forest)' }}>What Taskdeck is NOT</div>
             <div style={{ fontFamily: 'var(--mono)', fontSize: 12, lineHeight: 1.7, color: 'var(--ink-2)' }}>
               <div><span style={{ color: 'var(--rouge)' }}>✕</span> not a cloud SaaS (yet)</div>
-              <div><span style={{ color: 'var(--rouge)' }}>✕</span> not a team platform (single user, on purpose)</div>
+              <div><span style={{ color: 'var(--rouge)' }}>✕</span> not a team platform (boards can be shared, but it is built for one person)</div>
               <div><span style={{ color: 'var(--rouge)' }}>✕</span> not an autonomous AI agent</div>
             </div>
           </div>
@@ -374,8 +374,8 @@ function TaskdeckFeature() {
             )}
           </div>
           <div style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a className="btn" href="https://github.com/Chris0Jeky/Taskdeck" target="_blank" rel="noopener" data-pb-project="taskdeck" data-pb-link="repo"
-            style={{ borderColor: 'var(--forest)', color: 'var(--forest)' }}>↗ Repo</a>
+            <a className="btn" href="https://github.com/Chris0Jeky/Taskdeck-Releases/releases/latest" target="_blank" rel="noopener" data-pb-project="taskdeck" data-pb-link="site"
+            style={{ borderColor: 'var(--forest)', color: 'var(--forest)' }}>↗ Download for Windows</a>
             <a className="btn" href="#contact">▷ Beta interest</a>
           </div>
         </div>
@@ -431,7 +431,7 @@ function TaskdeckMock() {
     { t: '14:01:18', lvl: 'dim',   msg: 'signalR · 1 client subscribed' },
     { t: '14:00:55', lvl: 'rouge', msg: 'rejected · stale baseline · no apply' },
     { t: '14:00:41', lvl: 'ok',    msg: 'GP-06 check passed · proposal-first ✓' },
-    { t: '14:00:22', lvl: 'cyan',  msg: 'CI · 9,799 tests · 0 failed · 38.2s' },
+    { t: '14:00:22', lvl: 'cyan',  msg: 'CI · all checks passed' },
   ];
   useEffect(() => {
     const id = setInterval(() => setTick((t) => (t + 1) % LOG_LINES.length), 1700);
@@ -459,7 +459,7 @@ function TaskdeckMock() {
         padding: '8px 12px', borderBottom: '1px solid #1a2329',
         color: 'var(--term-dim)', fontSize: 10, letterSpacing: '0.1em'
       }}>
-        <span>TASKDECK · LOCAL · v0.4</span>
+        <span>TASKDECK · SAMPLE BOARD · v0.3.1</span>
         <span><span style={{ color: 'var(--term-green)' }}>●</span> SYNCED · OFFLINE</span>
       </div>
 
@@ -467,7 +467,7 @@ function TaskdeckMock() {
         {[
         { title: 'CAPTURE', items: ['~ refactor scan stage', '~ write up case study', '~ retire jenkins-prod-2'] },
         { title: 'PROPOSED', items: ['+ add audit trail', '+ rename pipeline-77', '− deprecate legacy-aws-key'], badge: '3' },
-        { title: 'APPLIED', items: ['✓ rotate scan secrets', '✓ split deploy stage', '✓ ship taskdeck v0.4'] }].
+        { title: 'APPLIED', items: ['✓ rotate scan secrets', '✓ split deploy stage', '✓ ship taskdeck v0.3.1'] }].
         map((col) =>
         <div key={col.title} style={{ background: 'var(--term-bg)', padding: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -524,14 +524,14 @@ function TaskdeckMock() {
         </div>
       </div>
 
-      {/* Sparkline — CI test runs over the last 24 builds */}
+      {/* Sparkline — illustrative CI history, not real builds */}
       <div style={{
         borderTop: '1px solid #1a2329', padding: '10px 14px',
         display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 12
       }}>
         <div>
           <div style={{ color: 'var(--term-dim)', fontSize: 9, letterSpacing: '0.14em', marginBottom: 4 }}>
-            CI · LAST 24 BUILDS
+            CI · 24 BUILDS · SAMPLE DATA
           </div>
           <div style={{
             display: 'flex', alignItems: 'flex-end', gap: 2, height: 22
@@ -666,9 +666,10 @@ function IPDFeature() {
             background: 'var(--paper-3)', padding: 16, borderLeft: '3px solid var(--rouge)',
             margin: '20px 0', overflow: 'auto'
           }}>{`@inproceedings{tcaci_nipd_2025,
-  title     = "Navigating the N-Person Prisoners' Dilemma",
-  author    = "Tcaci, C.",
-  booktitle = "SGAI-AI 2025",
+  title     = "Navigating the N-Person Prisoners' Dilemma:
+               From the Tragic Valley to the Collaborative Hill",
+  author    = "Tcaci, C. and Huyck, C.",
+  booktitle = "Artificial Intelligence XLII (SGAI-AI 2025)",
   publisher = "Springer",
   year      = 2025,
   note      = "lead author · presented at conference"
@@ -676,7 +677,7 @@ function IPDFeature() {
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <span className="stamp" style={{ color: 'var(--gold)' }}>Springer 2025</span>
-            {['Python', 'PyTorch', 'NumPy', 'NetworkX', 'Plotly Dash', 'Game Theory', 'MARL'].map((s) =>
+            {['Python', 'NumPy', 'NetworkX', 'Plotly Dash', 'Game Theory', 'MARL'].map((s) =>
             <span key={s} style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px', border: '1px solid var(--rule)' }}>{s}</span>
             )}
           </div>

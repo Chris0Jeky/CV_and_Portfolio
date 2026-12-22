@@ -48,12 +48,12 @@ window.ByTheNumbers = function ByTheNumbers() {
   }, []);
 
   const stats = [
-    { v: '50,542', l: 'merge-model states checked', accent: 'forest' },
-    { v: '16', l: 'seeded defects · all caught', accent: 'forest' },
+    { v: '641,327', l: 'merge-model states checked', accent: 'forest' },
+    { v: '23', l: 'seeded defects · all caught', accent: 'forest' },
     { v: '72', l: 'products · nmap port checks · ge' },
     { v: '~140', l: 'deploy pipelines · ge' },
     { v: '14', l: 'months · ge digital placement' },
-    { v: '138', l: 'tranco sites · navsentinel run', accent: 'rouge' },
+    { v: '138', l: 'tranco sites · heedline run', accent: 'rouge' },
     { v: '0.2 GB', l: 'gpu spill on decodes · was 3.7 GB', accent: 'teal' },
     { v: '1', l: 'paper · springer · SGAI-AI 25', accent: 'gold' },
   ];
@@ -106,7 +106,7 @@ window.ByTheNumbers = function ByTheNumbers() {
 
         <div style={{ marginTop: 8, textAlign: 'right' }}>
           <span className="label" style={{ fontSize: 10, color: 'var(--ink-mute)' }}>
-            Fig. 7 — figures from the October 2026 CV
+            Fig. 7 — merge-model figures read 22 December 2026 · the rest from the October 2026 CV
           </span>
         </div>
       </div>

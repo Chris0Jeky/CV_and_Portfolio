@@ -44,9 +44,9 @@ window.Contact = function Contact() {
               <ContactRow label="GitHub" value="github.com/Chris0Jeky" href="https://github.com/Chris0Jeky" pb={{ contact: 'github' }}/>
               <ContactRow label="LinkedIn" value="linkedin.com/in/cristian-tcaci" href="https://linkedin.com/in/cristian-tcaci" pb={{ contact: 'linkedin' }}/>
               <ContactRow label="Repo · WealthLens" value="github.com/Chris0Jeky/wealthlens-hq" href="https://github.com/Chris0Jeky/wealthlens-hq" pb={{ project: 'wealthlens' }}/>
-              <ContactRow label="Repo · Taskdeck" value="github.com/Chris0Jeky/Taskdeck" href="https://github.com/Chris0Jeky/Taskdeck" pb={{ project: 'taskdeck' }}/>
+              <ContactRow label="App · Taskdeck" value="github.com/Chris0Jeky/Taskdeck-Releases" href="https://github.com/Chris0Jeky/Taskdeck-Releases/releases/latest" pb={{ project: 'taskdeck', link: 'site' }}/>
               <ContactRow label="Repo · NPDL" value="github.com/Chris0Jeky/N-person-prisoners-dilemma-simulation" href="https://github.com/Chris0Jeky/N-person-prisoners-dilemma-simulation" pb={{ project: 'npdl' }}/>
-              <ContactRow label="Repo · NavSentinel" value="github.com/Chris0Jeky/NavSentinel" href="https://github.com/Chris0Jeky/NavSentinel" pb={{ project: 'navsentinel' }}/>
+              <ContactRow label="Repo · Heedline" value="github.com/Chris0Jeky/NavSentinel" href="https://github.com/Chris0Jeky/NavSentinel" pb={{ project: 'navsentinel' }}/>
             </div>
 
           </div>
@@ -103,7 +103,7 @@ window.Contact = function Contact() {
 function ContactRow({ label, value, href, pb = {} }) {
   return (
     <a href={href} target="_blank" rel="noopener"
-      data-pb-contact={pb.contact} data-pb-project={pb.project} data-pb-link={pb.project ? 'repo' : undefined} style={{
+      data-pb-contact={pb.contact} data-pb-project={pb.project} data-pb-link={pb.project ? pb.link || 'repo' : undefined} style={{
       display: 'grid', gridTemplateColumns: '120px 1fr 30px', gap: 16,
       padding: '12px 0', borderTop: '1px solid var(--rule)',
       alignItems: 'baseline', textDecoration: 'none',
@@ -130,7 +130,6 @@ window.Colophon = function Colophon() {
     push('boot', 'tcaci.io v5 mounted · paper: ok · ink: ok');
     push('ok',   'fonts loaded (newsreader, ibm plex, caveat)');
     push('ok',   'no ad trackers · first-party beta usage stats: see the Beta pill');
-    push('ok',   'wealthlens data pipeline: 10/10 datasets fresh');
     push('info', 'visitor: anonymous · respect: assumed');
 
     // Track section visibility

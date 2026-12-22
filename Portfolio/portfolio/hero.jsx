@@ -136,8 +136,8 @@ function ProposalCard({ state, setState }) {
         <DiffLine kind="add">+   - middlesex    # reporting pipelines</DiffLine>
         <DiffLine kind="add">+   - deliverasoft # contract work</DiffLine>
         <DiffLine kind="add">+ building:</DiffLine>
-        <DiffLine kind="add">+   - taskdeck     # work platform · v0.3.0</DiffLine>
-        <DiffLine kind="add">+   - navsentinel  # browser security</DiffLine>
+        <DiffLine kind="add">+   - taskdeck     # work platform · v0.3.1</DiffLine>
+        <DiffLine kind="add">+   - heedline     # browser security</DiffLine>
         <DiffLine kind="add">+   - local-asset-studio</DiffLine>
       </div>
 
