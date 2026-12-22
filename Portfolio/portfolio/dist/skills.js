@@ -244,7 +244,7 @@ function SkillBreakdown() {
     className: "ok"
   }, "\u25B8"), " data pipelines \xB7 pandas, validation, freshness tracking ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
-  }, "// reproducible, cited, scheduled")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "// reproducible, cited, dated")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "cyan"
   }, "\u25B8"), " c# \xB7 .net 8, ef core, signalr ", /*#__PURE__*/React.createElement("span", {
     className: "dim"

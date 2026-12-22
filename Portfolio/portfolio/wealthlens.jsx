@@ -20,11 +20,11 @@ window.WealthLensFeature = function WealthLensFeature() {
             April 2020 to March 2022) and most people have no idea what that distribution looks like.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)' }}>
-            Twelve datasets. Twelve chart articles. Eleven Python fetch scripts. Every
-            number cites its source URL and access date. Every transformation is
-            reproducible from a script you can read. Nothing is fabricated, nothing is
-            paraphrased, nothing is paywalled. The one illustrative series, productivity against
-            pay, says so on its own page. Mobile-responsive, WCAG AA, dark mode,
+            Twelve datasets. Twelve chart articles. Every number cites its source URL and
+            access date. Eleven of the twelve are reproducible from a Python script you
+            can read. Nothing is fabricated, nothing is
+            paraphrased, nothing is paywalled. Three series are illustrative (productivity against
+            pay, the tax mix and real wages), and each says so on its own page. Mobile-responsive, WCAG AA, dark mode,
             PWA-ready, no ad tracking (only the same beta usage stats as this page), no opinion-as-data — just the receipts.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)' }}>
@@ -94,7 +94,7 @@ window.WealthLensFeature = function WealthLensFeature() {
 /* ============ Wealth percentile calculator ============ */
 function WealthCalc() {
   // £ thousands → percentile, from ONS "Household total wealth in Great Britain: April 2018 to
-  // March 2020", Figure 2 (P1 to P99). Straight lines between the points; ONS publishes nothing above P99.
+  // March 2020", Figure 2 (P1 to P99). Straight lines between the points; the table stops at P99.
   const ANCHORS = [
     [-1.7, 1], [2.5, 2], [6.7, 5], [15.4, 10], [27.2, 15], [44.7, 20],
     [71, 25], [107.2, 30], [146.4, 35], [193.8, 40], [246.6, 45], [302.5, 50],
@@ -204,7 +204,7 @@ function WealthCalc() {
               {pct < 50 ? `You sit below the median household in Great Britain. ${(100 - pct).toFixed(0)}% of households have more.` :
                pct < 90 ? `You sit above the median household in Great Britain. ${(100 - pct).toFixed(0)}% of households have more wealth than you.` :
                pct < 99 ? `Top ${(100 - pct).toFixed(1)}% of households. Statistically: rare.` :
-               `Top 1%. ONS publishes no finer cut than this, so the chart stops here.`}
+               `Top 1%. The ONS table stops at the 99th percentile, so the chart does too.`}
             </div>
           </div>
         </div>
@@ -265,7 +265,7 @@ function PercentileChart({ curve, yourX, pct }) {
       {/* Your position marker */}
       <line x1={yourPx} x2={yourPx} y1={0} y2={h} stroke="var(--rouge)" strokeWidth="1" strokeDasharray="3 3"/>
       <circle cx={yourPx} cy={yourYPx} r="6" fill="var(--rouge)" stroke="var(--paper)" strokeWidth="2"/>
-      <text x={yourPx + 8} y={Math.max(14, yourYPx - 8)}
+      <text x={yourX > 0.8 ? yourPx - 8 : yourPx + 8} textAnchor={yourX > 0.8 ? 'end' : 'start'} y={Math.max(14, yourYPx - 8)}
         style={{ fontFamily: 'var(--mono)', fontSize: 10, fill: 'var(--rouge)' }}>
         you · {pct >= 99 ? '99+' : pct.toFixed(1)}
       </text>
@@ -448,11 +448,11 @@ function ChartCatalogue() {
     ['04', 'Capital Gains Concentration', 'HMRC', 'annual'],
     ['05', 'Productivity vs. Pay', 'ONS · illustrative', '1970–2023'],
     ['06', 'Regional Income (GDHI)', 'ONS', '2023'],
-    ['07', 'Tax Composition', 'HMRC', '2018–24'],
+    ['07', 'Tax Composition', 'HMRC · illustrative', '2018–24'],
     ['08', 'Bank Rate vs. CPI', 'Bank of England', '2000–2026'],
     ['09', 'Child Poverty by Region', 'DWP / HMRC', '2021–24'],
     ['10', 'Generational Wealth Gap', 'Resolution Foundation', 'cohort'],
-    ['11', 'Real Wage Stagnation', 'ONS ASHE', '2000–2024'],
+    ['11', 'Real Wage Stagnation', 'ONS ASHE · illustrative', '2000–2024'],
     ['12', 'Who Pays Inheritance Tax?', 'HMRC', 'annual'],
   ];
   return (
