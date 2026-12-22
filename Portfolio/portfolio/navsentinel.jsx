@@ -11,8 +11,8 @@ window.NavSentinelFeature = function NavSentinelFeature() {
         <div>
           <p className="dropcap" style={{ fontSize: 18, lineHeight: 1.65, marginTop: 0 }}>
             <em style={{color:'var(--rouge)'}}>Heedline</em> (NavSentinel until September 2026) is a
-            navigation-intent firewall as a browser extension. It scores every click before it gets to
-            turn into a navigation — catching deceptive overlays, retargeted clicks,
+            navigation-intent firewall as a browser extension. It scores clicks before they get to
+            turn into a navigation, and can roll some back just after — catching deceptive overlays, retargeted clicks,
             popunders, DoubleClickjacking, and ClickFix fake-CAPTCHA attacks — and it
             never sends anything about your browsing anywhere. It judges the{' '}
             <strong>interaction, not a list of bad domains</strong>.
@@ -57,7 +57,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
         <span className="term-label">$ heedline --explain blocked-click</span>
         <div><span className="prompt">▸</span> every decision is <span className="cyan">explainable</span>. CDS, NRS, and reason codes surface in the debug overlay + blocked-event log.</div>
         <div><span className="prompt">▸</span> diminishing returns: NRS &gt; 100 gets 50% weight on the excess. <span className="dim">// no runaway scores.</span></div>
-        <div><span className="prompt">▸</span> no reputation service, no domain blocklist in the build. <span className="cyan">no remote lookups at runtime.</span></div>
+        <div><span className="prompt">▸</span> no reputation service, no domain blocklist in the default build. <span className="cyan">no remote lookups at runtime.</span></div>
         <div><span className="prompt">▸</span> clipboard contents are <span className="ok">never stored</span>. only metadata (length, command-likeness) crosses the bridge.</div>
         <div><span className="prompt">▸</span> trusted-domain list is for credential submits only. it is <em>not</em> a generic "good site" allowlist.</div>
         <div><span className="prompt">▸</span> same-org exemption (unity · google · microsoft · &c.) is explicit and auditable. attackers can't \"unity-phishing.com\" their way in.</div>

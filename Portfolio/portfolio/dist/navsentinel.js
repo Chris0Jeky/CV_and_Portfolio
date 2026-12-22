@@ -41,7 +41,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     style: {
       color: 'var(--rouge)'
     }
-  }, "Heedline"), " (NavSentinel until September 2026) is a navigation-intent firewall as a browser extension. It scores every click before it gets to turn into a navigation \u2014 catching deceptive overlays, retargeted clicks, popunders, DoubleClickjacking, and ClickFix fake-CAPTCHA attacks \u2014 and it never sends anything about your browsing anywhere. It judges the", ' ', /*#__PURE__*/React.createElement("strong", null, "interaction, not a list of bad domains"), ". Zero network calls. Zero remote telemetry. Zero \"helpful\" cloud reputation lookups. It is pre-alpha: you build it from the repo or load a pre-release zip, it is not in the Chrome Web Store, and nobody independent has audited it yet."), /*#__PURE__*/React.createElement("p", {
+  }, "Heedline"), " (NavSentinel until September 2026) is a navigation-intent firewall as a browser extension. It scores clicks before they get to turn into a navigation, and can roll some back just after \u2014 catching deceptive overlays, retargeted clicks, popunders, DoubleClickjacking, and ClickFix fake-CAPTCHA attacks \u2014 and it never sends anything about your browsing anywhere. It judges the", ' ', /*#__PURE__*/React.createElement("strong", null, "interaction, not a list of bad domains"), ". Zero network calls. Zero remote telemetry. Zero \"helpful\" cloud reputation lookups. It is pre-alpha: you build it from the repo or load a pre-release zip, it is not in the Chrome Web Store, and nobody independent has audited it yet."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -116,7 +116,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     className: "dim"
   }, "// no runaway scores.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
-  }, "\u25B8"), " no reputation service, no domain blocklist in the build. ", /*#__PURE__*/React.createElement("span", {
+  }, "\u25B8"), " no reputation service, no domain blocklist in the default build. ", /*#__PURE__*/React.createElement("span", {
     className: "cyan"
   }, "no remote lookups at runtime.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
