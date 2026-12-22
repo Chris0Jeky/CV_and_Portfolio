@@ -197,11 +197,7 @@ function GEDigitalReport() {
       margin: 0,
       lineHeight: 1
     }
-  }, "GE Digital ", /*#__PURE__*/React.createElement("em", {
-    style: {
-      color: 'var(--rouge)'
-    }
-  }, "\u2014 14 mo.")), /*#__PURE__*/React.createElement("div", {
+  }, "GE Digital"), /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
       textAlign: 'right'

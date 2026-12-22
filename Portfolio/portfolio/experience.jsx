@@ -121,7 +121,7 @@ function GEDigitalReport() {
         <div className="label">Placement · case study</div>
         <h3 style={{ fontFamily: 'var(--serif)', fontSize: 44, fontWeight: 400,
           letterSpacing: '-0.02em', margin: 0, lineHeight: 1 }}>
-          GE Digital <em style={{color:'var(--rouge)'}}>— 14 mo.</em>
+          GE Digital
         </h3>
         <div className="label" style={{ textAlign: 'right' }}>Jun 2023 — Sep 2024 · Software Engineer Intern</div>
       </div>
