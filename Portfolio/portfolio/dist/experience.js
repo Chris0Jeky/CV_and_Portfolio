@@ -219,22 +219,22 @@ function GEDigitalReport() {
       lineHeight: 1.65,
       marginTop: 0
     }
-  }, "A fourteen-month software engineering placement in Cambridge. I started on the", ' ', /*#__PURE__*/React.createElement("strong", null, "Smallworld"), " product: fixed hard-to-reproduce bugs in a large legacy Magik codebase, improved database access to make upgrades smoother, added MUnit tests and wrote up known pitfalls for new developers."), /*#__PURE__*/React.createElement("p", {
+  }, "A fourteen-month software engineering placement in Cambridge. I started on the", ' ', /*#__PURE__*/React.createElement("strong", null, "Smallworld"), " product: fixed hard-to-reproduce bugs in a large legacy Magik codebase, improved database access to make upgrades smoother, added MUnit tests and wrote up known pitfalls for new developers."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 16,
-      lineHeight: 1.7,
-      color: 'var(--ink-2)'
-    }
-  }, "Then I took over a security automation project. I extended ", /*#__PURE__*/React.createElement("strong", null, "Nmap"), ' ', "port scanning from internal builds to the Jenkins pipelines that deploy to AWS, across 72 products and about 140 pipelines, using Bash and Groovy. Each fresh deployment's open ports are checked against a per-product allow-list, and an unexpected port fails the build. Telling ephemeral-port noise from real exposure was most of the work, done with DevOps engineers and security architects."), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 20
+      margin: '4px 0 20px'
     }
   }, /*#__PURE__*/React.createElement("span", {
     className: "stamp",
     style: {
       color: 'var(--gold)'
     }
-  }, "GE Spotlight Award \xB7 Deliver with Focus"))), /*#__PURE__*/React.createElement("aside", {
+  }, "GE Spotlight Award \xB7 Smallworld release, Dec 2023")), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: 16,
+      lineHeight: 1.7,
+      color: 'var(--ink-2)'
+    }
+  }, "Then I took over a security automation project. I extended ", /*#__PURE__*/React.createElement("strong", null, "Nmap"), ' ', "port scanning from internal builds to the Jenkins pipelines that deploy to AWS, across 72 products and about 140 pipelines, using Bash and Groovy. Each fresh deployment's open ports are checked against a per-product allow-list, and an unexpected port fails the build. Telling ephemeral-port noise from real exposure was most of the work, done with DevOps engineers and security architects.")), /*#__PURE__*/React.createElement("aside", {
     style: {
       borderLeft: '1px solid var(--rule)',
       paddingLeft: 32
@@ -573,7 +573,7 @@ function Timeline() {
   }, {
     year: '2023 — 24',
     title: 'GE Digital · Software Engineer Intern (14 months)',
-    body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, then Nmap port checks on the Jenkins pipelines that deploy to AWS, across 72 products and about 140 pipelines. GE Spotlight Award, "Deliver with Focus".'
+    body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then Nmap port checks on the Jenkins pipelines that deploy to AWS, across 72 products and about 140 pipelines.'
   }];
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "label",
