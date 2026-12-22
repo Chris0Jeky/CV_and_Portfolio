@@ -65,7 +65,7 @@ window.About = function About() {
     style: {
       color: 'var(--teal)'
     }
-  }, "Independent R&D"), " \u2014 evenings and weekends: a development pipeline that takes a task from an issue to a merged pull request behind a plain-Python merge gate, plus", ' ', /*#__PURE__*/React.createElement("strong", null, "Taskdeck"), ", ", /*#__PURE__*/React.createElement("strong", null, "NavSentinel"), " and local-asset-studio. I also take contract work through", ' ', /*#__PURE__*/React.createElement("strong", null, "DeliveraSoft"), " for small-business clients.")), /*#__PURE__*/React.createElement("p", {
+  }, "Independent R&D"), " \u2014 evenings and weekends: a development pipeline that takes a task from an issue to a merged pull request behind a plain-Python merge gate, plus", ' ', /*#__PURE__*/React.createElement("strong", null, "Taskdeck"), ", ", /*#__PURE__*/React.createElement("strong", null, "Heedline"), " and local-asset-studio. I also take contract work through", ' ', /*#__PURE__*/React.createElement("strong", null, "DeliveraSoft"), " for small-business clients.")), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 17,
       lineHeight: 1.7,
