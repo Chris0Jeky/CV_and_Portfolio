@@ -16,7 +16,7 @@ const KIND = {
   wait: { cap: '3 minutes', word: 'Aged', want: 'a three-minute wait' },
   owner: { cap: 'Owner', word: 'Owner', want: 'the owner’s yes' },
 };
-const WANT = { ...Object.fromEntries(Object.entries(KIND).map(([k, v]) => [k, v.want])), either: 'a reviewer, and this gate takes either one' };
+const WANT = { ...Object.fromEntries(Object.entries(KIND).map(([k, v]) => [k, v.want])), either: 'one of the two reviewers' };
 const TILT = { checks: -5, review: 4, second: -3, wait: 6, owner: -4 };
 const MOVE = {
   'show-bad': ['Hand it in', 'the tests start, and reviewers can look'],
