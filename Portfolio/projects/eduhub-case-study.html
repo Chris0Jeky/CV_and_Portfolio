@@ -324,7 +324,7 @@
                     The Vue.js frontend utilizes:
                 </p>
                 <ul>
-                    <li>Component-based design for modularity</li>
+                    <li>One Vue instance, with no build step</li>
                     <li>Reactive data binding for real-time updates</li>
                     <li>Computed properties for efficient calculations</li>
                     <li>Watchers for automatic data synchronization</li>
@@ -339,25 +339,25 @@
                 <div class="challenge-solution">
                     <h5>Challenge: Database Field Compatibility</h5>
                     <p><strong>Problem:</strong> Legacy database used 'space' while new code expected 'spaces'</p>
-                    <p><strong>Solution:</strong> Implemented field normalization middleware to support both formats transparently</p>
+                    <p><strong>Solution:</strong> The API accepts either name and keeps both in step</p>
                 </div>
                 
                 <div class="challenge-solution">
-                    <h5>Challenge: Real-time Availability Synchronization</h5>
-                    <p><strong>Problem:</strong> Keeping lesson availability synchronized across multiple users</p>
-                    <p><strong>Solution:</strong> API calls on cart operations with optimistic UI updates and rollback handling</p>
+                    <h5>Challenge: Keeping Availability Up to Date</h5>
+                    <p><strong>Problem:</strong> The spaces left in a lesson change as people fill their carts</p>
+                    <p><strong>Solution:</strong> The page changes the number at once and sends it to the API with each cart action</p>
                 </div>
                 
                 <div class="challenge-solution">
                     <h5>Challenge: Transaction Integrity</h5>
-                    <p><strong>Problem:</strong> Preventing race conditions in concurrent bookings</p>
-                    <p><strong>Solution:</strong> MongoDB transactions with proper rollback handling and atomic operations</p>
+                    <p><strong>Problem:</strong> An order must never be saved halfway</p>
+                    <p><strong>Solution:</strong> Each order is written in a MongoDB transaction, so all of it is saved or none of it</p>
                 </div>
                 
                 <div class="challenge-solution">
                     <h5>Challenge: Responsive Design Complexity</h5>
                     <p><strong>Problem:</strong> Complex layout requirements for multiple screen sizes</p>
-                    <p><strong>Solution:</strong> Mobile-first approach with CSS Grid and Flexbox, progressive enhancement</p>
+                    <p><strong>Solution:</strong> A Flexbox layout that rearranges itself on screens up to 768 pixels wide</p>
                 </div>
             </section>
 

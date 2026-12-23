@@ -757,6 +757,7 @@ h1, h2, h3, h4, h5 {
     height: 200%;
     background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 50%);
     animation: rotate 20s linear infinite;
+    pointer-events: none;
 }
 
 @keyframes rotate {

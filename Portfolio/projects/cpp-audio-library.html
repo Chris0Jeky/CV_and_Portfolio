@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Cpath d='M6 6h20v6h-7v14h-6V12H6z' fill='%23cc3a2e'/%3E%3C/svg%3E">
     <title>C++ Audio Library Management System - Cristian Tcaci</title>
-    <meta name="description" content="A music catalogue in C++17 with five ways to search it, safe to read and write from several threads, and tested on Linux, macOS and Windows">
+    <meta name="description" content="A music catalogue in C++17 with its own search engine, safe to use from several threads, and tested on Linux, macOS and Windows">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="project-detail.css">
@@ -42,7 +42,7 @@
                 <a href="../portfolio.html">Portfolio</a> / <a href="../portfolio.html#projects">Projects</a> / C++ Project
             </div>
             <h1>Audio Library Management System</h1>
-            <p class="subtitle">A music catalogue in C++17, with five ways to search it</p>
+            <p class="subtitle">A music catalogue in C++17, with its own search engine</p>
             <div class="project-meta">
                 <span><i class="fas fa-calendar"></i> 2023-2024</span>
                 <span><i class="fas fa-university"></i> Middlesex University</span>
@@ -60,7 +60,7 @@
         <section class="content-section">
             <h2>Project Overview</h2>
             <div class="highlight-box">
-                <p>A music catalogue that began as coursework for CST2550 on one hash table, and was later rebuilt. Now it can be searched five ways, and several threads can read it while another one changes it, without any of them seeing a half-changed track.</p>
+                <p>A music catalogue that began as coursework for CST2550 on one hash table, and was later rebuilt. Now it has a search engine that can match five ways, and several threads can share one catalogue without any of them seeing a half-changed track.</p>
             </div>
         </section>
 
@@ -74,7 +74,7 @@
                 </div>
                 <div class="metric-card">
                     <div class="metric-value">5</div>
-                    <div class="metric-label">ways to search</div>
+                    <div class="metric-label">ways to match</div>
                     <div class="metric-description">exact, prefix, substring, fuzzy and regex</div>
                 </div>
                 <div class="metric-card">
@@ -94,7 +94,7 @@
             <h2>How It Works</h2>
             <ul>
                 <li><strong>Looking up a name.</strong> Title, artist, album and genre each have their own hash index, so finding an exact one takes about as long in a large library as in a small one.</li>
-                <li><strong>Searching for part of a name.</strong> Prefix, substring, fuzzy and regex search read every indexed word, so they slow down as the library grows. Fuzzy search counts the letters that would have to change (Levenshtein distance).</li>
+                <li><strong>Searching for part of a name.</strong> The catalogue searches for a piece of a word. The search engine under it can also match whole words, beginnings, near misses (Levenshtein distance) and regular expressions. All but whole words read every indexed word, so they slow down as the library grows.</li>
                 <li><strong>Many threads.</strong> A <code>std::shared_mutex</code> lets many readers in at once, or one writer. A search hands back read-only snapshots of tracks, so a later change never alters a result you already hold.</li>
                 <li><strong>Files.</strong> It reads and writes CSV and JSON.</li>
             </ul>
