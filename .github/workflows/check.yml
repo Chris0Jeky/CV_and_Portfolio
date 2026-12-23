@@ -1,5 +1,5 @@
 # Runs the site's own checks on every pull request, and again on main. It publishes nothing: GitHub Pages builds main
-# by itself, so a red run on main means the live site already has the fault.
+# by itself, so a red run on main can mean that the live site already has the fault.
 name: check
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: check-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   site:
     name: site
@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 22.17.0 # the version package.json installs
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
