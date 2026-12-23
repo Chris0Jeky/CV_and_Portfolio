@@ -87,7 +87,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     rel: "noopener noreferrer",
     "data-pb-project": "navsentinel",
     "data-pb-link": "site"
-  }, "\u25B7 See it catch a fake CAPTCHA"), /*#__PURE__*/React.createElement("a", {
+  }, "\u25B7 See its fake CAPTCHA warning"), /*#__PURE__*/React.createElement("a", {
     className: "btn btn-rouge",
     href: "https://github.com/Chris0Jeky/NavSentinel",
     target: "_blank",

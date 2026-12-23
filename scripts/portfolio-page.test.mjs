@@ -129,7 +129,14 @@ test('the shared story gives all seven tools a proof and something to open, on a
   const nodes = render({ type: section('story').window.CommonThread, props: {}, children: [] });
   const rows = nodes.filter(node => node.props?.className === 'ledger-row');
   assert.equal(rows.length, 7);
-  const opens = nodes.filter(node => node.props?.className === 'ledger-open').map(node => node.props.href);
+  const opens = rows.map(row => {
+    const inner = render(row.children);
+    assert.ok(inner.find(node => node.type === 'p').children.join('').length > 40, 'a proof');
+    const { href, target, rel } = inner.find(node => node.props?.className === 'ledger-open').props;
+    if (href.startsWith('https:')) assert.deepEqual([target, rel], ['_blank', 'noopener noreferrer']);
+    else if (!href.startsWith('#')) assert.ok(existsSync(new URL(`../Portfolio/${href}index.html`, import.meta.url)), href);
+    return href;
+  });
   assert.equal(new Set(opens).size, 7);
   // Every link inside the page lands on something that exists.
   for (const [, id] of read('portfolio/story.jsx').matchAll(/href: '#([\w-]+)'/g)) {

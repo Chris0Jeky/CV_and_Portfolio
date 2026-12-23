@@ -13,12 +13,12 @@ const LEDGER = [
     open: { label: 'See a sample board', href: '#taskdeck-board' } },
   { name: 'Heedline', kind: 'browser guard · pre-alpha', href: '#tool-heedline',
     proof: 'Can stop a risky click, usually asks about a risky password form, and gives its reasons. It makes no network calls.',
-    open: { label: 'See it catch a fake CAPTCHA', href: 'https://chris0jeky.github.io/NavSentinel/', pb: 'navsentinel' } },
+    open: { label: 'See its fake CAPTCHA warning', href: 'https://chris0jeky.github.io/NavSentinel/', pb: 'navsentinel' } },
   { name: 'Local Asset Studio', kind: 'pictures and 3D · personal', href: '#tool-studio',
     proof: 'Saves the recipe behind each picture it makes. An agent can inspect a picture, but only a person can accept it.',
     open: { label: 'See a picture and its recipe', href: '../lanternkeeper/' } },
   { name: 'Alibi', kind: 'puzzle cabinet · live',
-    proof: 'A hint reasons from the clues and your board. It uses the stored answer only when you ask for a step and confirm it.',
+    proof: 'Hints never read the stored answer. Only a separate reveal does, and it places nothing until you confirm.',
     open: { label: 'Play a case', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/' } },
 ];
 
@@ -49,8 +49,8 @@ window.CommonThread = function CommonThread() {
         <div className="ledger">
           {LEDGER.map((t) => <LedgerRow key={t.name} {...t} />)}
           <p className="ledger-turn">
-            Two more hold the work itself to it. Coding agents do much of the typing, and can merge many
-            changes without asking me. A change goes in on checks that ran, not on an agent’s word.
+            Two more are for the work itself. Coding agents do much of the typing, and can merge many
+            changes without asking me, so a change goes in on checks that ran, not on an agent’s word.
           </p>
           {AGENT_LEDGER.map((t) => <LedgerRow key={t.name} {...t} />)}
         </div>
@@ -103,7 +103,7 @@ window.CommonThread = function CommonThread() {
               phone: 'images/tools/heedline-prompt-phone.webp', pw: 684, ph: 1088,
               alt: 'Heedline’s prompt, “Credential submit blocked”: risk score 100, six reasons such as “Form submits to a different host than the page”, and buttons to cancel, proceed once or trust the site.' }}
             caption="A made-up login page from its own test gym."
-            links={[{ label: 'See it catch a fake CAPTCHA', href: 'https://chris0jeky.github.io/NavSentinel/', pb: 'navsentinel', kind: 'site' },
+            links={[{ label: 'See its fake CAPTCHA warning', href: 'https://chris0jeky.github.io/NavSentinel/', pb: 'navsentinel', kind: 'site' },
               { label: 'How the scoring works', href: '#feature-heedline' },
               { label: 'Repo', href: 'https://github.com/Chris0Jeky/NavSentinel', pb: 'navsentinel' }]}>
             <p>

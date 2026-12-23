@@ -32,7 +32,7 @@ var LEDGER = [{
   href: '#tool-heedline',
   proof: 'Can stop a risky click, usually asks about a risky password form, and gives its reasons. It makes no network calls.',
   open: {
-    label: 'See it catch a fake CAPTCHA',
+    label: 'See its fake CAPTCHA warning',
     href: 'https://chris0jeky.github.io/NavSentinel/',
     pb: 'navsentinel'
   }
@@ -48,7 +48,7 @@ var LEDGER = [{
 }, {
   name: 'Alibi',
   kind: 'puzzle cabinet · live',
-  proof: 'A hint reasons from the clues and your board. It uses the stored answer only when you ask for a step and confirm it.',
+  proof: 'Hints never read the stored answer. Only a separate reveal does, and it places nothing until you confirm.',
   open: {
     label: 'Play a case',
     href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/'
@@ -98,7 +98,7 @@ window.CommonThread = function CommonThread() {
     }, t));
   }), /*#__PURE__*/React.createElement("p", {
     className: "ledger-turn"
-  }, "Two more hold the work itself to it. Coding agents do much of the typing, and can merge many changes without asking me. A change goes in on checks that ran, not on an agent\u2019s word."), AGENT_LEDGER.map(function (t) {
+  }, "Two more are for the work itself. Coding agents do much of the typing, and can merge many changes without asking me, so a change goes in on checks that ran, not on an agent\u2019s word."), AGENT_LEDGER.map(function (t) {
     return /*#__PURE__*/React.createElement(LedgerRow, _extends({
       key: t.name
     }, t));
@@ -169,7 +169,7 @@ window.CommonThread = function CommonThread() {
     },
     caption: "A made-up login page from its own test gym.",
     links: [{
-      label: 'See it catch a fake CAPTCHA',
+      label: 'See its fake CAPTCHA warning',
       href: 'https://chris0jeky.github.io/NavSentinel/',
       pb: 'navsentinel',
       kind: 'site'
