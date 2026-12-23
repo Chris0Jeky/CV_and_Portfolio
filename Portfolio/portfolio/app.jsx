@@ -103,4 +103,9 @@ function App() {
   );
 }
 
+// The first drawing keeps a phone busy for a second or two, and the browser asks for a font only once it has been
+// drawn with. Asking now fills that time.
+['400 1em Newsreader', 'italic 400 1em Newsreader', '400 1em "IBM Plex Sans"', '400 1em "IBM Plex Mono"', '700 1em "IBM Plex Mono"']
+  .forEach(font => document.fonts?.load(font).catch(() => {}));
+
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);

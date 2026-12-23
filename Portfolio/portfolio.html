@@ -13,10 +13,16 @@
 <script defer src="pulseboard.js"></script>
 <script defer src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
 <script defer src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..700;1,6..72,200..700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400..700&display=swap&text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%C2%A2%C2%A3%C2%A7%C2%A9%C2%B0%C2%B2%C2%B6%C2%B7%C3%97%C3%A0%C3%A9%C5%82%E2%80%93%E2%80%94%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A6%E2%82%AC%E2%84%96%E2%86%90%E2%86%91%E2%86%92%E2%86%93%E2%86%94%E2%86%97%E2%86%A9%E2%86%BA%E2%86%BB%E2%87%84%E2%88%92%E2%89%A0%E2%89%A4%E2%89%A5%E2%94%80%E2%94%82%E2%95%90%E2%96%8C%E2%96%8D%E2%9C%93" rel="stylesheet">
 <style>
+  /* Cut to what this page uses by scripts/cut-fonts.py. IBM Plex comes from Google, asked for the same characters. */
+  @font-face { font-family: Newsreader; src: url(fonts/newsreader.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: Newsreader; src: url(fonts/newsreader-italic.woff2) format("woff2"); font-weight: 300 500; font-style: italic; font-display: swap; }
+  @font-face { font-family: Caveat; src: url(fonts/caveat-games.woff2) format("woff2"); font-display: swap; unicode-range: U+20-17F, U+2010-2122; }
+  @font-face { font-family: Caveat; src: url(fonts/caveat.woff2) format("woff2"); font-display: swap; unicode-range: U+20, U+22, U+2F, U+43, U+63, U+65, U+68, U+69, U+6C, U+6D, U+72, U+73, U+77, U+79, U+2014; }
   :root {
     --paper: #f4f1ea;
     --paper-2: #ebe6db;
@@ -361,8 +367,8 @@
   <button type="button" class="btn mobile-nav-palette" id="mobile-nav-palette" aria-haspopup="dialog" aria-controls="command-palette">Command palette</button>
 </dialog>
 
-<!-- Precompiled from portfolio/*.jsx by `npm run build` (scripts/build-jsx.mjs). Deferred, so they run after
-     the plain scripts below, in this order, as the in-browser Babel loader ran them. -->
+<!-- Precompiled from portfolio/*.jsx by `npm run build` (scripts/build-jsx.mjs). They run in this order, and the
+     effects and games below them come last, so that nobody waits for those to read the page. -->
 <script defer src="portfolio/dist/utils.js"></script>
 <script defer src="portfolio/dist/hero.js"></script>
 <script defer src="portfolio/dist/about.js"></script>
@@ -379,11 +385,12 @@
 <script defer src="portfolio/dist/doom.js"></script>
 <script defer src="portfolio/dist/survivors.js"></script>
 <script defer src="portfolio/dist/app.js"></script>
+<!-- Not deferred: it has to name the landing route before the deferred pulseboard.js runs. -->
 <script src="portfolio/pulseboard-events.js"></script>
-<script src="portfolio/effects.js"></script>
-<script src="portfolio/effects-extra.js"></script>
-<script src="portfolio/survivors-game.js"></script>
-<script src="portfolio/arcade-plus.js"></script>
+<script defer src="portfolio/effects.js"></script>
+<script defer src="portfolio/effects-extra.js"></script>
+<script defer src="portfolio/survivors-game.js"></script>
+<script defer src="portfolio/arcade-plus.js"></script>
 <script>
 (() => {
   const menu = document.getElementById('mobile-nav');
