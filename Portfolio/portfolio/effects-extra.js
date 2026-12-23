@@ -106,6 +106,7 @@
     'EXTRA · HEEDLINE · ZERO REMOTE LOOKUPS',
   ];
   function spawnNewsboy() {
+    if (innerWidth < 720) return; // on a phone he walks over the words
     const headline = HEADLINES[Math.floor(Math.random() * HEADLINES.length)];
     const dur = 14 + Math.random() * 4;
     const fromLeft = Math.random() < 0.5;

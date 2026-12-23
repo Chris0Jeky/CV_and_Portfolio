@@ -38,9 +38,10 @@ window.Projects = function Projects() {
         {/* Catalogue rows for the rest */}
         <div style={{ marginTop: 64 }}>
           <div className="label" style={{ marginBottom: 16 }}>The rest of the catalogue</div>
-          {CATALOG.map((p, i) =>
-          <CatalogRow key={i} {...p} />
-          )}
+          {CATALOG.slice(0, 5).map((p) => <CatalogRow key={p.num} {...p} />)}
+          <Fold title={`${CATALOG.length - 5} more, mostly older`}>
+            {CATALOG.slice(5).map((p) => <CatalogRow key={p.num} {...p} />)}
+          </Fold>
         </div>
       </div>
     </section>);
@@ -190,6 +191,7 @@ function MetricalgoFeature() {
             answer. Tool output is stripped of provider role markers, escaped and wrapped before
             it re-enters the model.
           </p>
+          <Fold title="How the assistant and the backtests work">
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)' }}>
             Each tool call's arguments are schema-checked and every call is recorded by a
             policy layer. Admin tools re-check the user's role in the database at execution
@@ -202,6 +204,7 @@ function MetricalgoFeature() {
             reader that produces identical state, and an atomic warm cache, over a legacy MySQL
             store kept read-only. Every run is stamped with the engine version and input hashes.
           </p>
+          </Fold>
           <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {['React', 'SSE', 'Tool calling', 'Policy layer', 'MySQL', 'Parquet', 'DuckDB', 'QuantLib', 'Decimal', 'Mutation tests'].map((s) =>
             <span key={s} style={{
@@ -216,6 +219,7 @@ function MetricalgoFeature() {
       </div>
 
       {/* Field note */}
+      <Fold title="Metricalgo, in five notes">
       <div className="term" style={{ marginTop: 32 }}>
         <span className="term-label">$ tail -f architecture.notes</span>
         <div><span className="prompt">▸</span> the assistant only sees what the user can see; a <span className="ok">content hash</span> catches a changed result.</div>
@@ -224,6 +228,7 @@ function MetricalgoFeature() {
         <div><span className="prompt">▸</span> a written calculation spec is the authority for P&amp;L and fees, checked by an independent Decimal reference calculator.</div>
         <div><span className="prompt">▸</span> golden cases, QuantLib cross-checks and mutation tests guard the engine.</div>
       </div>
+      </Fold>
     </article>);
 
 }
@@ -345,6 +350,7 @@ function TaskdeckFeature() {
             a board directly. Those changes are recorded, and most can be undone until a
             later change touches the same fields.
           </p>
+          <Fold title="How Taskdeck is built and tested">
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             Backend is .NET 8 ASP.NET Core + EF Core + SQLite, structured as a strict
             four-layer Clean Architecture (Domain → Application → Infrastructure → Api)
@@ -368,7 +374,7 @@ function TaskdeckFeature() {
             OpenTelemetry instrumentation, and an MCP server for tool extensibility. The
             kind of plumbing you usually have to apologise for shipping without.
           </p>
-
+          </Fold>
           <div style={{ marginTop: 16, padding: 14,
             background: 'var(--paper-2)', border: '1px solid var(--rule)',
             borderLeft: '4px solid var(--forest)' }}>
@@ -509,7 +515,7 @@ function TaskdeckMock() {
       </div>
 
       {/* Live audit tail — fills the right column nicely */}
-      <div style={{
+      <div className="desk-only" style={{
         borderTop: '1px solid #1a2329', padding: '10px 14px',
         background: 'rgba(0,0,0,0.18)'
       }}>
@@ -542,7 +548,7 @@ function TaskdeckMock() {
       </div>
 
       {/* Sparkline — illustrative CI history, not real builds */}
-      <div style={{
+      <div className="desk-only" style={{
         borderTop: '1px solid #1a2329', padding: '10px 14px',
         display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 12
       }}>
@@ -661,6 +667,7 @@ function IPDFeature() {
             games. <strong>Published in Springer proceedings at SGAI-AI 2025</strong>,
             lead author, presented at conference.
           </p>
+          <Fold title="The strategies, the networks and the citation">
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             Twelve-plus strategies, from classical reactive policies (Tit-for-Tat,
             Pavlov, Generous TFT) to reinforcement learners (Q-Learning, Hysteretic-Q,
@@ -691,7 +698,7 @@ function IPDFeature() {
   year      = 2025,
   note      = "lead author · presented at conference"
 }`}</pre>
-
+          </Fold>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <span className="stamp" style={{ color: 'var(--gold)' }}>Springer 2025</span>
             {['Python', 'NumPy', 'Pandas', 'Matplotlib', 'Plotly Dash', 'NetworkX', 'Game Theory', 'MARL'].map((s) =>
@@ -776,7 +783,7 @@ function IPDFeature() {
 function FeatureHeader({ num, name, cat, years, team, tone }) {
   const color = tone === 'rouge' ? 'var(--rouge)' : tone === 'forest' ? 'var(--forest)' : tone === 'gold' ? 'var(--gold)' : tone === 'teal' ? 'var(--teal)' : 'var(--ink)';
   return (
-    <div style={{
+    <div className="feature-head" style={{
       display: 'grid', gridTemplateColumns: '90px 1fr auto', gap: 24, alignItems: 'baseline',
       borderBottom: '2px solid var(--rule)', paddingBottom: 12, marginBottom: 24
     }}>
@@ -809,7 +816,7 @@ function ToolLink({ name, label, href }) {
 function CatalogRow({ num, name, cat, stack, desc, links }) {
   const [hover, setHover] = useState(false);
   return (
-    <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+    <div className="catalog-row" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
     style={{
       display: 'grid', gridTemplateColumns: '60px 1fr 1.4fr 180px', gap: 24,
       padding: '18px 0', borderTop: '1px solid var(--rule)', alignItems: 'baseline',

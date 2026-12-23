@@ -37,27 +37,21 @@ window.Hero = function Hero(_ref) {
     }
   }, [state]);
   return /*#__PURE__*/React.createElement("section", {
+    className: "hero",
     style: {
-      paddingTop: 56,
-      paddingBottom: 64,
       position: 'relative'
     }
   }, /*#__PURE__*/React.createElement("div", {
     className: "container"
   }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: 40
-    }
+    className: "hero-kicker"
   }, /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
       color: 'var(--rouge)'
     }
   }, "\u2726 SOFTWARE ENGINEER \xB7 LONDON"), /*#__PURE__*/React.createElement("div", {
-    className: "label"
+    className: "label desk-only"
   }, "PROPOSED CHANGE \xB7 pending review")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
@@ -115,14 +109,7 @@ window.Hero = function Hero(_ref) {
       marginBottom: 12
     }
   }, "\u2190 rhymes w/ \"lychee\"")), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontFamily: 'var(--serif)',
-      fontSize: 22,
-      lineHeight: 1.5,
-      maxWidth: 580,
-      margin: '0 0 28px',
-      color: 'var(--ink-2)'
-    }
+    className: "hero-lede"
   }, "Software engineer working on ", /*#__PURE__*/React.createElement("em", {
     style: {
       color: 'var(--rouge)'
@@ -210,7 +197,7 @@ function ProposalCard(_ref2) {
     style: {
       color: 'var(--ink-mute)'
     }
-  }, "+14 \u22121")), /*#__PURE__*/React.createElement("div", {
+  }, "+12 \u22121")), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: 'var(--mono)',
       fontSize: 12.5,
@@ -222,33 +209,33 @@ function ProposalCard(_ref2) {
     kind: "meta"
   }, "@@ identity.yml @@"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "del"
-  }, "- title: \"Backend \xB7 Platform \xB7 Civic Data\""), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "title: \"Backend \xB7 Platform \xB7 Civic Data\""), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+ title: \"Software Engineer\""), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "title: \"Software Engineer\""), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+ education: \"BSc CS \xB7 First Class \xB7 Middlesex 2025\""), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "education: \"BSc CS \xB7 First Class \xB7 Middlesex 2025\""), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+ published: \"Springer \xB7 SGAI-AI 2025 \xB7 lead author\""), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "published: \"Springer \xB7 SGAI-AI 2025 \xB7 lead author\""), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+ focus: \"data pipelines \xB7 platforms \xB7 tooling\""), /*#__PURE__*/React.createElement(DiffLine, null, " "), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "focus: \"data pipelines \xB7 platforms \xB7 tooling\""), /*#__PURE__*/React.createElement(DiffLine, null, " "), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "meta"
   }, "@@ now.yml @@"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+ work:"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "work:"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+   - metricalgo   # AI research assistant"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "  - metricalgo   # AI research assistant"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+   - middlesex    # reporting pipelines"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "  - middlesex    # reporting pipelines"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+   - deliverasoft # contract work"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "  - deliverasoft # contract work"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+ building:"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "building:"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+   - taskdeck     # work platform \xB7 v0.3.1"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "  - taskdeck     # work platform \xB7 v0.3.1"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+   - heedline     # browser security"), /*#__PURE__*/React.createElement(DiffLine, {
+  }, "  - heedline     # browser security"), /*#__PURE__*/React.createElement(DiffLine, {
     kind: "add"
-  }, "+   - local-asset-studio")), /*#__PURE__*/React.createElement("div", {
+  }, "  - local-asset-studio")), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: '1px solid var(--rule)',
       padding: '14px 16px',
@@ -352,7 +339,8 @@ function DiffLine(_ref3) {
     }
   }, colors.mark), /*#__PURE__*/React.createElement("span", {
     style: {
-      color: kind === 'meta' ? colors.color : undefined
+      color: kind === 'meta' ? colors.color : undefined,
+      whiteSpace: 'pre-wrap'
     }
   }, children));
 }
