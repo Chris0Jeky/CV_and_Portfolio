@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 
@@ -37,4 +37,83 @@ test('the shared script still dismisses a loader where there is one', () => {
   const added = [];
   runSharedScript({ classList: { add: name => added.push(name) } });
   assert.deepEqual(added, ['fade-out']);
+});
+
+// The compiled sections are classic scripts, so a sandbox can read their top-level names back.
+function section(name, { state, wide = false } = {}) {
+  const context = {
+    window: { matchMedia: () => ({ matches: wide, addEventListener() {}, removeEventListener() {} }) },
+    React: {
+      createElement: (type, props, ...children) => ({ type, props: props || {}, children }),
+      useState: initial => [state ?? (typeof initial === 'function' ? initial() : initial), () => {}],
+      useEffect() {}, useRef: () => ({}), useMemo: make => make(),
+    },
+  };
+  vm.runInNewContext(read(`portfolio/dist/${name}.js`), context);
+  return context;
+}
+
+// Elements and strings in document order, with components expanded.
+function render(node) {
+  if (Array.isArray(node)) return node.flatMap(render);
+  if (node == null || typeof node === 'boolean') return [];
+  if (typeof node !== 'object') return [String(node)];
+  if (typeof node.type === 'function') return render(node.type({ ...node.props, children: node.children }));
+  return [node, ...render(node.children)];
+}
+
+test('every catalogue row but Historical Stats Tools leads somewhere', () => {
+  const { CATALOG, CatalogRow } = section('projects');
+  assert.equal(CATALOG.slice(0, 2).map(row => row.name).join(), 'Alibi,SwarmingLilMen');
+  for (const row of CATALOG) {
+    const links = render(CatalogRow(row)).filter(node => node.type === 'a');
+    if (row.name === 'Historical Stats Tools') {
+      assert.equal(links.length, 0, 'it has no public page');
+      continue;
+    }
+    assert.ok(links.length, `${row.name} has no link`);
+    for (const { props } of links) {
+      if (props.href.startsWith('https://')) {
+        assert.equal(props.target, '_blank', props.href);
+        assert.equal(props.rel, 'noopener noreferrer', props.href);
+      } else {
+        assert.ok(existsSync(new URL(`../Portfolio/${props.href}`, import.meta.url)), `${props.href} is missing`);
+      }
+    }
+  }
+});
+
+test('no catalogue row shows a hover state that reads as a project status', () => {
+  for (const hover of [false, true]) {
+    const { CATALOG, CatalogRow } = section('projects', { state: hover });
+    for (const row of CATALOG) {
+      for (const text of render(CatalogRow(row)).filter(node => typeof node === 'string')) {
+        assert.ok(text !== 'idle' && text !== '→ open', `${row.name} shows "${text}"`);
+      }
+    }
+  }
+});
+
+test('Taskdeck says the key for direct changes is built but not released', () => {
+  const flat = path => read(path).replace(/\s+/g, ' ');
+  const projects = flat('portfolio/projects.jsx');
+  assert.ok(projects.includes('Built since v0.3.1 and not released yet: a key that lets an agent change a board '
+    + 'directly. Those changes are recorded, and most can be undone until a later change touches the same fields.'));
+  const story = flat('portfolio/story.jsx');
+  assert.ok(story.includes("yours: 'Approving it. The draft waits for you.'"));
+  for (const text of [projects, story]) assert.doesNotMatch(text, /give an agent a key/);
+});
+
+test('a folded block starts closed on a phone and open from 720px up', () => {
+  for (const wide of [false, true]) {
+    const { window } = section('utils', { wide });
+    const details = window.Fold({ title: 'Seven things', children: 'them' });
+    assert.equal(details.type, 'details');
+    assert.equal(details.props.open, wide);
+    assert.equal(render(details).filter(node => node.type === 'summary').length, 1);
+  }
+  const folds = ['projects', 'wealthlens', 'skills']
+    .flatMap(name => [...read(`portfolio/${name}.jsx`).matchAll(/<Fold title="([^"]+)">/g)]);
+  assert.equal(folds.length, 4);
+  assert.match(read('portfolio.html'), /@media \(min-width: 720px\) \{ \.fold > summary,/);
 });
