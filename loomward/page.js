@@ -12,7 +12,7 @@ const P=[
 {n:'Documents',mb:312,g:[[238,312,'238 documents: your CV, thesis and scans','Documents']]},
 {n:'Desktop old',mb:67,g:[[142,67,'140 screenshots, a CV and the signed lease','Desktop old']]},
 {n:'New folder, sort this!!',mb:185,g:[[87,185,'87 things you meant to sort','Three folders']]}];
-const CAM=1118/420,N=P.length,out=new Set(),stick=new Set();let stickCam=420; // pictures from this index up are on the stick
+const CAM=1118/420,N=P.length,out=new Set(),stick=new Set(),stickCam=new Set(); // stickCam: which of the 420 pictures are on the stick
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('en-GB'),gb=m=>m>=1000?(m/1024).toFixed(1)+' GB':Math.max(1,Math.round(m))+' MB';
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const holds=()=>Math.max(0,...P.map((p,i)=>p.cam&&!out.has(i)?p.cam:0)); // pictures 0..holds-1 are still in some folder
@@ -39,7 +39,7 @@ function layout(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRa
    const kind=parts[pi][0];cells.push({p:i,kind,f:kind==='cam'?Math.floor(t-acc):0,hx:x+(k%cols)*u+(w-cols*u)/2,hy:y+Math.floor(k/cols)*u+(h-rows*u)/2,odd:(k%cols+Math.floor(k/cols))%2,r:hash(cells.length+1),st:'home'})}});
  for(const c of cells){c.x=c.tx=c.hx;c.y=c.ty=c.hy;c.t=1}settle(true)}
 
-const saved=c=>c.kind==='cam'?c.f>=stickCam:stick.has(c.p+':'+c.kind);
+const saved=c=>c.kind==='cam'?stickCam.has(c.f):stick.has(c.p+':'+c.kind);
 function settle(now){const have=holds(),colN=Math.max(1,Math.floor((W-16)/u)),heap=new Array(colN).fill(0),homes={};
  cells.forEach(c=>{if(c.kind==='cam'&&!out.has(c.p))(homes[c.p]??=[]).push(c)});
  const best=Object.keys(homes).sort((a,b)=>P[b].cam-P[a].cam)[0],sx=W-(W<600?70:120),sy=H-(W<600?64:86);let sn=0;
@@ -68,15 +68,16 @@ function draw(){cx.clearRect(0,0,W,H);const h=u*.56;
   else if(glow>0&&c.kind==='cam'&&!out.has(c.p)&&P[c.p].cam===best)col=c.odd?'#f0d48c':'#d4af57';
   else if(c.kind==='cam'&&out.size&&anyCamOut())col=c.odd?'#c9a95f':'#9d8449';
   cx.fillStyle=col;if(c.st==='stick'&&c.t>=1)cx.fillRect(c.x,c.y,3.4,2.2);else cx.fillRect(c.x,c.y+(c.odd?1:0),u-1.4,h)}
- if(stick.size||stickCam<420){const x=W-(W<600?76:126),y=H-(W<600?104:126);cx.strokeStyle='#e2bf6a';cx.lineWidth=1.5;cx.strokeRect(x,y,52,46);cx.strokeRect(x+13,y-13,26,13)}}
+ if(stick.size||stickCam.size){const x=W-(W<600?76:126),y=H-(W<600?104:126);cx.strokeStyle='#e2bf6a';cx.lineWidth=1.5;cx.strokeRect(x,y,52,46);cx.strokeRect(x+13,y-13,26,13)}}
 const TINT=[['#6f6a5e','#918b7c'],['#666a6c','#888d8f'],['#736657','#978875'],['#636b62','#858f83']];
 const anyCamOut=()=>P.some((p,i)=>p.cam&&out.has(i));
 
 function lost(){const r=[],have=holds();let safe=0;
  for(const i of out){const p=P[i];(p.g||[]).forEach((g,j)=>r.push({k:i+':'+j,n:g[0],mb:g[1],t:g[2],d:g[3],kept:stick.has(i+':'+j)}))}
  if(anyCamOut()){const top=Math.max(...P.map((p,i)=>out.has(i)&&p.cam||0));
-  for(const i of out)if(P[i].cam)safe+=Math.min(have,P[i].cam);
-  if(top>have){const n=top-have,kept=stickCam<=have;r.push({k:'cam',n,mb:n*CAM,t:n===420?'All 420 pictures of 2019':n+' pictures of 2019',d:(n<420?'Only in '+P[0].n+': ':'')+`IMG_${4000+have}.JPG to IMG_${3999+top}.JPG`,kept,from:have})}}
+  safe=Math.min(have,top); // each picture once, however many of the folders held it
+  for(const kept of [false,true]){const ids=[];for(let f=have;f<top;f++)if(stickCam.has(f)===kept)ids.push(f);if(!ids.length)continue;
+   const n=ids.length;r.push({k:kept?'cam-kept':'cam',n,mb:n*CAM,t:n===420?'All 420 pictures of 2019':n+' pictures of 2019',d:(n<420?'Only in '+P[0].n+': ':'')+`IMG_${4000+ids[0]}.JPG to IMG_${4000+ids[n-1]}.JPG`,kept,ids})}}
  return{r:r.sort((a,b)=>a.mb-b.mb),safe}}
 function change(){settle();say()}
 function say(){btn.forEach((b,i)=>b.setAttribute('aria-pressed',out.has(i)));
@@ -84,16 +85,16 @@ function say(){btn.forEach((b,i)=>b.setAttribute('aria-pressed',out.has(i)));
  const add=(t,tag)=>{if(tag){const e=document.createElement(tag);e.textContent=t;h.append(e)}else h.append(t)};
  const one=out.size===1?P[[...out][0]].n:null,lead=all?'If this drive died tonight, you would lose ':one?`Without ${one}, you would lose `:'Without these, you would lose ';
  if(!out.size)add('Pull a folder out and see what you would really lose.');else{add(lead);n?add(gone.length===1?gone[0].t.replace(/^(All|The|Six|Things)/,m=>m.toLowerCase()):fmt(n)+' files for good','em'):add('nothing','b');add('.')}
- const extra=[];if(safe)extra.push(`${fmt(safe)} of its pictures are also somewhere else.`.replace('its',one?'its':'these'));
+ const extra=[];if(safe)extra.push(`${fmt(safe)} of ${one?'its':'the'} pictures are also somewhere else.`);
  $('s').textContent=!out.size?'Press Camera 2019 - Copy. Then press Camera 2019 as well, and look again.':!n&&!kept.length?extra.join(' ')+' You could let this one go.':n&&!kept.length?extra.join(' ')||'There is no other copy of any of it.':`${gb(kept.reduce((a,q)=>a+q.mb,0))} on your stick would save ${fmt(kept.reduce((a,q)=>a+q.n,0))} of them.`;
  $('fl').textContent=out.size?'Nothing falls: it all exists somewhere else.':'What only exists once falls down here.';
  $('back').disabled=!out.size;$('all').disabled=all;
  const l=$('list'),hadFocus=l.contains(document.activeElement)?document.activeElement.dataset.k:null;
  l.replaceChildren(...r.map(q=>{const li=document.createElement('li'),a=document.createElement('strong'),d=document.createElement('span'),b=document.createElement('button');li.className=q.kept?'ok':'';a.textContent=q.t;d.textContent=q.kept?`Safe: a copy is on your stick, ${gb(q.mb)}`:`${gb(q.mb)}. ${q.d}`;
   b.type='button';b.className='b';b.dataset.k=q.k;b.textContent=q.kept?'Take off':'Keep a copy';b.setAttribute('aria-label',`${b.textContent}: ${q.t}`);
-  b.onclick=()=>{if(q.k==='cam')stickCam=q.kept?420:q.from;else q.kept?stick.delete(q.k):stick.add(q.k);change()};li.append(a,d,b);return li}));
- if(hadFocus)l.querySelector(`[data-k="${hadFocus}"]`)?.focus()}
-$('all').onclick=()=>{P.forEach((_,i)=>out.add(i));change()};
-$('back').onclick=()=>{out.clear();stick.clear();stickCam=420;change()};
+  b.onclick=()=>{if(q.ids)q.ids.forEach(f=>q.kept?stickCam.delete(f):stickCam.add(f));else q.kept?stick.delete(q.k):stick.add(q.k);change()};li.append(a,d,b);return li}));
+ if(hadFocus)(l.querySelector(`[data-k="${hadFocus}"]`)||l.querySelector('[data-k^="cam"]'))?.focus()}
+$('all').onclick=()=>{P.forEach((_,i)=>out.add(i));change();$('back').focus()}; // the pressed button is switched off, so focus moves on
+$('back').onclick=()=>{out.clear();stick.clear();stickCam.clear();change();$('all').focus()};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(stage.clientWidth-W)>1||Math.abs(stage.clientHeight-H)>1)layout()},120)});
 layout();say();

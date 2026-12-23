@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { LAMPS, START, WORLD, aim, reach, step } from '../lanternkeeper/walk.js';
 
@@ -37,4 +38,13 @@ test('a tap beside an unlit lamp leads to it, and elsewhere or once it is lit to
   assert.deepEqual(aim(near, none), lamp);
   assert.deepEqual(aim(near, none.with(0, 1)), near);
   assert.deepEqual(aim({ x: 600, y: 100 }, none), { x: 600, y: 100 });
+});
+
+test('the lantern picture holds every side the walk can face', () => {
+  const png = readFileSync(new URL('../lanternkeeper/lantern.png', import.meta.url)), width = png.readUInt32BE(16), height = png.readUInt32BE(20);
+  const sides = new Set();
+  for (const push of [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]]) sides.add(step(START, null, push, .01).facing);
+  assert.deepEqual([...sides].sort(), [0, 1, 2, 3, 4, 5, 6, 7]);
+  const last = 7 * 4 + 3;
+  assert.ok(2 + 68 * (last % 8) + 64 <= width && 2 + 68 * Math.floor(last / 8) + 64 <= height, `${width} by ${height}`);
 });

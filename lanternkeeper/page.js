@@ -34,7 +34,8 @@ function glow(x, y, radius, strength) {
   d.fillStyle = s; d.fillRect((x - radius) / 2, (y - radius) / 2, radius, radius);
 }
 function lamp(x, y, size, side, phase, alpha) {
-  const n = side * 4 + phase; g.globalAlpha = alpha; g.imageSmoothingEnabled = false;
+  const n = side * 4 + phase; // lantern.png holds eight sides of four frames, eight frames to a row
+  g.globalAlpha = alpha; g.imageSmoothingEnabled = false;
   g.drawImage(lantern, 2 + 68 * (n % 8), 2 + 68 * Math.floor(n / 8), 64, 64, x - size / 2, y - size / 2, size, size);
   g.globalAlpha = 1; g.imageSmoothingEnabled = true;
 }
@@ -70,8 +71,8 @@ function tick(t) {
 }
 function wake() { if (!frame && wood && seen) { last = performance.now(); frame = requestAnimationFrame(tick); } }
 
-canvas.addEventListener("pointerdown", e => { const r = canvas.getBoundingClientRect(); target = aim({x: (e.clientX - r.left) / zoom + cam.x, y: (e.clientY - r.top) / zoom + cam.y}, lit); wake(); });
-canvas.addEventListener("keydown", e => { if (KEYS[e.key]) { e.preventDefault(); held.add(e.key); target = null; wake(); } });
+canvas.addEventListener("click", e => { const r = canvas.getBoundingClientRect(); target = aim({x: (e.clientX - r.left) / zoom + cam.x, y: (e.clientY - r.top) / zoom + cam.y}, lit); wake(); });
+canvas.addEventListener("keydown", e => { if (KEYS[e.key] && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); held.add(e.key); target = null; wake(); } });
 addEventListener("keyup", e => held.delete(e.key)); canvas.addEventListener("blur", () => held.clear());
 $("again").addEventListener("click", () => { restart(); canvas.focus({preventScroll: true}); wake(); });
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(canvas);
