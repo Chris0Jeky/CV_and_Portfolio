@@ -375,7 +375,7 @@ window.Colophon = function Colophon() {
       color: 'var(--ink-dim)',
       marginTop: 0
     }
-  }, "Set in ", /*#__PURE__*/React.createElement("em", null, "Newsreader"), " for body and display, ", /*#__PURE__*/React.createElement("em", null, "IBM Plex Sans"), " for chrome and labels, ", /*#__PURE__*/React.createElement("em", null, "IBM Plex Mono"), " for code and engineering inserts, and ", /*#__PURE__*/React.createElement("em", null, "Caveat"), "for the marginalia. Printed in cream, struck through with editorial red. Designed, written, and quietly second-guessed by the editor."), /*#__PURE__*/React.createElement("p", {
+  }, "Set in ", /*#__PURE__*/React.createElement("em", null, "Newsreader"), " for body and display, ", /*#__PURE__*/React.createElement("em", null, "IBM Plex Sans"), " for chrome and labels, ", /*#__PURE__*/React.createElement("em", null, "IBM Plex Mono"), " for code and engineering inserts, and ", /*#__PURE__*/React.createElement("em", null, "Caveat"), " for the marginalia. Printed in cream, struck through with editorial red. Designed, written, and quietly second-guessed by the editor."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 14,
       lineHeight: 1.65,

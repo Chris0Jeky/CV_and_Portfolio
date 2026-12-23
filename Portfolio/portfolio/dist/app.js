@@ -49,6 +49,7 @@ function Nav() {
   }, "Skills"), /*#__PURE__*/React.createElement("a", {
     href: "#contact"
   }, "Contact")), /*#__PURE__*/React.createElement("span", {
+    className: "nav-status",
     style: {
       color: 'var(--ink-dim)'
     }

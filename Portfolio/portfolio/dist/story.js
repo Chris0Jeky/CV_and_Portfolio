@@ -17,7 +17,7 @@ var LEDGER = [{
   kind: 'task board · beta',
   href: '#feature-taskdeck',
   does: 'Turns a pasted email or a loose note into a drafted change to your board.',
-  yours: 'Approving it. Drafts wait for you, unless you give an agent a key to change boards directly.'
+  yours: 'Approving it. The draft waits for you.'
 }, {
   name: 'Heedline',
   kind: 'browser guard · pre-alpha',
@@ -100,10 +100,16 @@ window.CommonThread = function CommonThread() {
     },
     caption: "The atlas, on invented folders.",
     links: [{
+      label: 'Try it on a made-up folder',
+      href: '../loomward/'
+    }, {
+      label: 'Windows test builds',
+      href: 'https://github.com/Chris0Jeky/Loomward/releases'
+    }, {
       label: 'Repo',
       href: 'https://github.com/Chris0Jeky/Loomward'
     }]
-  }, /*#__PURE__*/React.createElement("p", null, "What is this file part of, where does it live, and may anything act on it? Most disk tools blur the three. Loomward keeps them apart, and where it could not look it says so instead of showing a zero."), /*#__PURE__*/React.createElement("p", null, "It does not move, rename or delete your files. The Windows preview is unsigned and early.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "What is this file part of, where does it live, and may anything act on it? Most disk tools blur the three. Loomward keeps them apart, and where it could not look it says so instead of showing a zero."), /*#__PURE__*/React.createElement("p", null, "It does not move, rename or delete your files. The Windows builds are unsigned and early."), /*#__PURE__*/React.createElement("p", null, "Newest, in the nightly test builds: \u201CIf it were gone\u201D. Take a folder away and it says what you would really lose, counting a file as safe only after comparing it with its copy byte by byte.")), /*#__PURE__*/React.createElement("div", {
     className: "plate-pair"
   }, /*#__PURE__*/React.createElement(Plate, {
     id: "tool-studio",
@@ -141,6 +147,11 @@ window.CommonThread = function CommonThread() {
     },
     caption: "A made-up login page from its own test gym.",
     links: [{
+      label: 'See it catch a fake CAPTCHA',
+      href: 'https://chris0jeky.github.io/NavSentinel/',
+      pb: 'navsentinel',
+      kind: 'site'
+    }, {
       label: 'How the scoring works',
       href: '#feature-heedline'
     }, {
@@ -246,7 +257,7 @@ function Plate(_ref2) {
       'aria-label': "".concat(name, ": ").concat(l.label, " (opens in a new tab)")
     } : {}, l.pb ? {
       'data-pb-project': l.pb,
-      'data-pb-link': 'repo'
+      'data-pb-link': l.kind || 'repo'
     } : {}), away ? '↗' : '→', " ", l.label);
   }))));
 }

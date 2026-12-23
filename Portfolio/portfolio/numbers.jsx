@@ -105,7 +105,7 @@ window.ByTheNumbers = function ByTheNumbers() {
 
         <div style={{ marginTop: 8, textAlign: 'right' }}>
           <span className="label" style={{ fontSize: 10, color: 'var(--ink-mute)' }}>
-            Fig. 7 — merge-model figures read 22 December 2026 · the rest from the October 2026 CV
+            Fig. 9 — merge-model figures read 22 December 2026 · the rest from the October 2026 CV
           </span>
         </div>
       </div>

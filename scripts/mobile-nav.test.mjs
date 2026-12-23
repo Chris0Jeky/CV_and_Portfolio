@@ -63,7 +63,7 @@ test('the close button and all five section links dismiss the dialog without can
     close() { closed++; },
     querySelectorAll: () => controls,
   };
-  runInNewContext(menuScript, { document: { getElementById: () => menu } });
+  runInNewContext(menuScript, { document: { getElementById: id => (id === 'mobile-nav' ? menu : null) } });
   for (const control of controls) {
     assert.equal(typeof control.listeners.click, 'function', `${control.name} must have a close handler`);
     let prevented = false;
@@ -72,4 +72,26 @@ test('the close button and all five section links dismiss the dialog without can
   }
   assert.equal(closed, controls.length);
   assert.doesNotThrow(() => runInNewContext(menuScript, { document: { getElementById: () => null } }));
+});
+
+test('the phone menu ends with a button that closes it and opens the command palette', () => {
+  const dialog = html.match(/<dialog\b[^>]*id="mobile-nav"[\s\S]*?<\/dialog>/)[0];
+  assert.match(dialog, /<button\b[^>]*id="mobile-nav-palette"[^>]*>Command palette<\/button>\s*<\/dialog>/);
+  // The floating launcher covers text on a phone, so this button is the way in there.
+  assert.match(html, /@media \(max-width: 719px\) \{\s*#tcaci-counter, \.cp-launcher \{ display: none; \}/);
+
+  const order = [];
+  const palette = { listeners: [], addEventListener(type, listener) { if (type === 'click') this.listeners.push(listener); } };
+  const elements = {
+    'mobile-nav': { close: () => order.push('close menu'), querySelectorAll: () => [palette] },
+    'mobile-nav-palette': palette,
+    '.mobile-menu-btn': { focus: () => order.push('focus menu button') },
+    '.cp-launcher': { click: () => order.push('open palette') },
+  };
+  runInNewContext(menuScript, {
+    document: { getElementById: id => elements[id] ?? null, querySelector: selector => elements[selector] ?? null },
+  });
+  palette.listeners.forEach(listener => listener());
+  // The menu closes first; the palette then remembers the menu button and returns focus to it on Escape.
+  assert.deepEqual(order, ['close menu', 'focus menu button', 'open palette']);
 });

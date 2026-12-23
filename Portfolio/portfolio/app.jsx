@@ -20,7 +20,7 @@ function Nav() {
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </div>
-        <span style={{ color: 'var(--ink-dim)' }}>
+        <span className="nav-status" style={{ color: 'var(--ink-dim)' }}>
           <span style={{ color: 'var(--forest)' }} className="pulse">●</span> open to work
         </span>
         <button type="button" className="mobile-menu-btn" onClick={openMobileNav}

@@ -87,6 +87,17 @@ window.WealthLensFeature = function WealthLensFeature() {
     }
   }, /*#__PURE__*/React.createElement("a", {
     className: "btn",
+    href: "https://chris0jeky.github.io/wealthlens-hq/tools/middle-household",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    "data-pb-project": "wealthlens",
+    "data-pb-link": "site",
+    style: {
+      borderColor: 'var(--teal)',
+      color: 'var(--teal)'
+    }
+  }, "\u25B7 One question: where do you live?"), /*#__PURE__*/React.createElement("a", {
+    className: "btn",
     href: "https://chris0jeky.github.io/wealthlens-hq/",
     target: "_blank",
     rel: "noopener",
@@ -119,12 +130,14 @@ window.WealthLensFeature = function WealthLensFeature() {
     style: {
       marginTop: 32
     }
+  }, /*#__PURE__*/React.createElement(Fold, {
+    title: "WealthLens's twelve datasets, listed"
   }, /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
       marginBottom: 10
     }
-  }, "Fig. 6 \u2014 current catalogue \xB7 12 cited datasets"), /*#__PURE__*/React.createElement(ChartCatalogue, null)), /*#__PURE__*/React.createElement("div", {
+  }, "Fig. 6 \u2014 current catalogue \xB7 12 cited datasets"), /*#__PURE__*/React.createElement(ChartCatalogue, null))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32
     }

@@ -47,8 +47,8 @@ function SkillRadar() {
 
   return (
     <div style={{ border: '1.5px solid var(--rule)', padding: 20, background: 'var(--paper-2)' }}>
-      <div className="label" style={{ marginBottom: 12 }}>Fig. 5 — capability radar · click an axis</div>
-      <svg width="100%" viewBox={`0 0 ${size} ${size}`} style={{ display: 'block' }}>
+      <div className="label" style={{ marginBottom: 12 }}>Fig. 10 — capability radar · click an axis</div>
+      <svg width="100%" viewBox={`-56 0 ${size + 112} ${size}`} style={{ display: 'block' }}>
         {/* concentric polygons */}
         {[0.25, 0.5, 0.75, 1].map((t, i) => (
           <polygon key={i}
@@ -59,13 +59,14 @@ function SkillRadar() {
         {/* axes */}
         {RADAR_AXES.map((a, i) => {
           const [x, y] = point(i, R);
-          const [tx, ty] = point(i, R + 28);
+          // The two level labels sit further out, or their inner half would cross the chart.
+          const [tx, ty] = point(i, R + (i % 4 === 2 ? 44 : 28));
           return (
             <g key={a.key} style={{ cursor: 'pointer' }} onClick={() => setActive(active === a.key ? null : a.key)}>
               <line x1={cx} y1={cy} x2={x} y2={y} stroke="var(--rule)" strokeWidth="0.5"/>
-              <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle"
+              <text className="radar-label" x={tx} y={ty} textAnchor="middle" dominantBaseline="middle"
                 style={{
-                  fontFamily: 'var(--sans)', fontSize: 11, fontWeight: active === a.key ? 700 : 500,
+                  fontFamily: 'var(--sans)', fontWeight: active === a.key ? 700 : 500,
                   letterSpacing: '0.08em', textTransform: 'uppercase',
                   fill: active === a.key ? 'var(--rouge)' : 'var(--ink-2)',
                 }}>{a.label}</text>
@@ -112,24 +113,26 @@ function SkillBreakdown() {
     <div>
       <div className="label" style={{ marginBottom: 16 }}>Self-assessed · honest-ish</div>
 
-      <div className="term">
-        <span className="term-label">$ skills --by-confidence</span>
-        <div><span className="ok">▸</span> python, fastapi, sqlalchemy, pydantic <span className="dim">// daily driver</span></div>
-        <div><span className="ok">▸</span> vue 3, typescript, pinia, echarts <span className="dim">// wealthlens + taskdeck + pulseboard</span></div>
-        <div><span className="ok">▸</span> ci/cd · jenkins, github actions, groovy <span className="dim">// 72 products, ~140 pipelines at ge</span></div>
-        <div><span className="ok">▸</span> backend architecture <span className="dim">// dual-db, audit-friendly, legacy-tolerant</span></div>
-        <div><span className="ok">▸</span> data pipelines · pandas, validation, freshness tracking <span className="dim">// reproducible, cited, dated</span></div>
-        <div><span className="cyan">▸</span> c# · .net 8, ef core, signalr <span className="dim">// taskdeck, reposcope, devfoundry</span></div>
-        <div><span className="cyan">▸</span> react 18 <span className="dim">// the assistant front end at metricalgo</span></div>
-        <div><span className="cyan">▸</span> websockets, signalr, redis <span className="dim">// 4 projects, 3 languages, 0 polling</span></div>
-        <div><span className="cyan">▸</span> ai/llm integration · mcp, multi-provider <span className="dim">// tools, not co-workers</span></div>
-        <div><span className="cyan">▸</span> testing · pytest, vitest, playwright, stryker, hypothesis <span className="dim">// 2,500 reasons to sleep at night, in wealthlens alone</span></div>
-        <div><span className="cyan">▸</span> security · nmap, threat-modelling, browser extensions <span className="dim">// ge port checks, heedline</span></div>
-        <div><span className="warn">▸</span> pytorch · lstm, random forest <span className="dim">// project-by-project, not architecture-level</span></div>
-        <div><span className="warn">▸</span> public speaking <span className="dim">// improving · more reps needed · fewer 9am slots</span></div>
-        <div><span className="dim">▸</span> css <span className="warn">// declared incompetent by myself. retracted upon learning about grid.</span></div>
-        <div><span className="err">▸</span> regex <span className="dim">// can write, can read, refuses to admit which is harder.</span></div>
-      </div>
+      <Fold title="Fifteen skills, ranked by my own confidence">
+        <div className="term">
+          <span className="term-label">$ skills --by-confidence</span>
+          <div><span className="ok">▸</span> python, fastapi, sqlalchemy, pydantic <span className="dim">// daily driver</span></div>
+          <div><span className="ok">▸</span> vue 3, typescript, pinia, echarts <span className="dim">// wealthlens + taskdeck + pulseboard</span></div>
+          <div><span className="ok">▸</span> ci/cd · jenkins, github actions, groovy <span className="dim">// 72 products, ~140 pipelines at ge</span></div>
+          <div><span className="ok">▸</span> backend architecture <span className="dim">// dual-db, audit-friendly, legacy-tolerant</span></div>
+          <div><span className="ok">▸</span> data pipelines · pandas, validation, freshness tracking <span className="dim">// reproducible, cited, dated</span></div>
+          <div><span className="cyan">▸</span> c# · .net 8, ef core, signalr <span className="dim">// taskdeck, reposcope, devfoundry</span></div>
+          <div><span className="cyan">▸</span> react 18 <span className="dim">// the assistant front end at metricalgo</span></div>
+          <div><span className="cyan">▸</span> websockets, signalr, redis <span className="dim">// 4 projects, 3 languages, 0 polling</span></div>
+          <div><span className="cyan">▸</span> ai/llm integration · mcp, multi-provider <span className="dim">// tools, not co-workers</span></div>
+          <div><span className="cyan">▸</span> testing · pytest, vitest, playwright, stryker, hypothesis <span className="dim">// 2,500 reasons to sleep at night, in wealthlens alone</span></div>
+          <div><span className="cyan">▸</span> security · nmap, threat-modelling, browser extensions <span className="dim">// ge port checks, heedline</span></div>
+          <div><span className="warn">▸</span> pytorch · lstm, random forest <span className="dim">// project-by-project, not architecture-level</span></div>
+          <div><span className="warn">▸</span> public speaking <span className="dim">// improving · more reps needed · fewer 9am slots</span></div>
+          <div><span className="dim">▸</span> css <span className="warn">// declared incompetent by myself. retracted upon learning about grid.</span></div>
+          <div><span className="err">▸</span> regex <span className="dim">// can write, can read, refuses to admit which is harder.</span></div>
+        </div>
+      </Fold>
 
       {/* Pull quote */}
       <div style={{
@@ -171,26 +174,28 @@ function Methods() {
   ];
   return (
     <div>
-      <div className="label" style={{ marginBottom: 16 }}>Methods · the way I work</div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0 }}>
-        {methods.map((m, i) => (
-          <div key={i} style={{
-            padding: 24, borderTop: '1px solid var(--rule)',
-            borderRight: i % 3 === 2 ? 'none' : '1px solid var(--rule)',
-            borderBottom: '1px solid var(--rule)',
-          }}>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--rouge)', letterSpacing: '0.15em', marginBottom: 8 }}>
-              METHOD {String(i + 1).padStart(2, '0')}
+      <Fold title="Seven methods: the way I work">
+        <div className="label" style={{ marginBottom: 16 }}>Methods · the way I work</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0 }}>
+          {methods.map((m, i) => (
+            <div key={i} style={{
+              padding: 24, borderTop: '1px solid var(--rule)',
+              borderRight: i % 3 === 2 ? 'none' : '1px solid var(--rule)',
+              borderBottom: '1px solid var(--rule)',
+            }}>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--rouge)', letterSpacing: '0.15em', marginBottom: 8 }}>
+                METHOD {String(i + 1).padStart(2, '0')}
+              </div>
+              <div style={{ fontFamily: 'var(--serif)', fontSize: 22, letterSpacing: '-0.01em', marginBottom: 8 }}>
+                {m.t}
+              </div>
+              <div style={{ fontFamily: 'var(--sans)', fontSize: 13, color: 'var(--ink-dim)', lineHeight: 1.55 }}>
+                {m.d}
+              </div>
             </div>
-            <div style={{ fontFamily: 'var(--serif)', fontSize: 22, letterSpacing: '-0.01em', marginBottom: 8 }}>
-              {m.t}
-            </div>
-            <div style={{ fontFamily: 'var(--sans)', fontSize: 13, color: 'var(--ink-dim)', lineHeight: 1.55 }}>
-              {m.d}
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </Fold>
     </div>
   );
 }

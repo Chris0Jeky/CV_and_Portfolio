@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Cpath d='M6 6h20v6h-7v14h-6V12H6z' fill='%23cc3a2e'/%3E%3C/svg%3E">
 <title>Cristian Tcaci — Software Engineer · Portfolio</title>
 <meta name="description" content="Software engineer in London working on data pipelines, platforms and developer tooling. Built the AI research assistant at Metricalgo and the outreach reporting pipelines at Middlesex University.">
 <meta property="og:title" content="Cristian Tcaci — Software Engineer · Portfolio">
@@ -186,7 +187,8 @@
     width: 100%; height: 100%; max-width: none; max-height: none;
     margin: 0; padding: 0; border: none;
     background: rgba(244, 241, 234, 0.98);
-    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+    flex-direction: column; align-items: center; justify-content: safe center; gap: clamp(12px, 4vh, 32px);
+    overflow-y: auto;
   }
   .mobile-nav-overlay[open] { display: flex; }
   .mobile-nav-overlay a {
@@ -277,6 +279,55 @@
     h2 { font-size: clamp(32px, 6vw, 56px) !important; }
     .term-label { max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
+  /* Links in catalogue rows and workshop cards (portfolio/projects.jsx) */
+  .catalog-side { text-align: right; }
+  .tool-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-family: var(--mono); font-size: 12px; }
+  .catalog-side .tool-links { justify-content: flex-end; }
+  .tool-links a { display: inline-flex; align-items: center; color: var(--teal); }
+  .tool-links a:hover { color: var(--ink); }
+  .tool-links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  @media (max-width: 900px) {
+    .catalog-side { text-align: left; }
+    .catalog-side .tool-links { justify-content: flex-start; }
+  }
+  @media (max-width: 719px), (pointer: coarse) { .tool-links a { min-height: 44px; } }
+
+  /* Long blocks that a phone folds away (Fold in portfolio/utils.jsx) */
+  .fold > summary {
+    display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 14px;
+    border: 1px solid var(--rule); background: var(--paper-2); cursor: pointer; list-style: none;
+    font-family: var(--sans); font-size: 13px; font-weight: 600; line-height: 1.35;
+  }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::before { content: '+'; font-family: var(--mono); font-size: 18px; color: var(--rouge); }
+  .fold[open] > summary { margin-bottom: 20px; }
+  .fold[open] > summary::before { content: '−'; }
+  .fold > summary:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+
+  .nav-status { white-space: nowrap; }
+  .radar-label { font-size: 13px; letter-spacing: 0.04em !important; }
+
+  /* portfolio/effects.js pins the arcade switch to the top right, on top of the menu button. Where there is a
+     menu button, the switch sits in the bar instead. */
+  @media (max-width: 900px) {
+    .nav-inner { gap: 12px; padding-top: 4px; padding-bottom: 4px; }
+    .nav-inner > a { margin-right: auto; }
+    .nav-inner #tcaci-arcade-toggle { position: static; }
+    .nav-inner #tcaci-toggle-btn { min-height: 44px; }
+    .nav-inner .mobile-menu-btn { min-width: 44px; min-height: 44px; }
+  }
+
+  /* Phone */
+  @media (max-width: 359px) { .nav-inner .tcaci-toggle-label { display: none; } }
+  @media (max-width: 719px) {
+    #tcaci-counter, .cp-launcher { display: none; }
+    .nav-inner > a span { display: none; }
+    footer [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+    footer .container > div:last-child { flex-wrap: wrap; gap: 4px 16px; }
+    .radar-label { font-size: 15px; }
+  }
+  @media (min-width: 720px) { .fold > summary, .mobile-nav-palette { display: none; } }
+
   @media print {
     #paper-shader, #tcaci-boot { display: none !important; }
     body { background: var(--paper) !important; background-image: none !important; }
@@ -299,6 +350,7 @@
   <a href="#projects">Projects</a>
   <a href="#skills">Skills</a>
   <a href="#contact">Contact</a>
+  <button type="button" class="btn mobile-nav-palette" id="mobile-nav-palette" aria-haspopup="dialog" aria-controls="command-palette">Command palette</button>
 </dialog>
 
 <!-- Precompiled from portfolio/*.jsx by `npm run build` (scripts/build-jsx.mjs). Deferred, so they run after
@@ -330,6 +382,15 @@
   if (menu) {
     menu.querySelectorAll('button, a').forEach(control => {
       control.addEventListener('click', () => menu.close());
+    });
+  }
+  // The palette's launcher is hidden on a phone, so the menu presses it instead. The menu button is focused
+  // first, because the palette hands focus back to whatever had it when it opened.
+  const palette = document.getElementById('mobile-nav-palette');
+  if (palette) {
+    palette.addEventListener('click', () => {
+      document.querySelector('.mobile-menu-btn')?.focus();
+      document.querySelector('.cp-launcher')?.click();
     });
   }
 })();

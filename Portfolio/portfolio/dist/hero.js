@@ -81,8 +81,10 @@ window.Hero = function Hero(_ref) {
   }, "Cristian"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
+      flexWrap: 'wrap',
       alignItems: 'baseline',
-      gap: 24,
+      columnGap: 24,
+      rowGap: 8,
       marginBottom: 28
     }
   }, /*#__PURE__*/React.createElement("em", {

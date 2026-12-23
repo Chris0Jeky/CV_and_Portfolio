@@ -117,8 +117,11 @@ var CATALOG = [{
   name: 'Alibi',
   cat: 'game · offline-first PWA · live',
   stack: 'JavaScript · PWA · Cloudflare',
-  desc: 'An illustrated puzzle cabinet: hundreds of logic puzzles across thirteen families, mystery casebooks and a small house to wander, with device-local saves. No account, no subscription, no lives and no always-on connection.',
+  desc: 'An illustrated puzzle cabinet: hundreds of logic puzzles across thirteen families, mystery casebooks and a small house to wander, with device-local saves. No account, no subscription, no lives and no always-on connection. Newest: solve a crime scene, then send it to a friend as a sealed envelope.',
   links: [{
+    label: 'open a sealed case',
+    href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/case/#/play/scene-02@1?sealed'
+  }, {
     label: 'play',
     href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/'
   }, {
@@ -126,17 +129,41 @@ var CATALOG = [{
     href: 'https://github.com/Chris0Jeky/Alibi'
   }]
 }, {
+  num: '030',
+  name: 'SwarmingLilMen',
+  cat: 'simulation · in your browser · live',
+  stack: 'C# · .NET 8 · Raylib · SIMD',
+  desc: 'How does a crowd with no leader move as one? Twelve simulations that run in the browser: circle a shoal of sardines as the dolphin, find the lowest valley under the fog, watch ants work a night market, let roads grow at night. Alongside them, a C# engine built on a Structure-of-Arrays layout, seeded and reproducible.',
+  links: [{
+    label: 'be the dolphin',
+    href: 'https://chris0jeky.github.io/SwarmingLilMen/bait-ball/index.html'
+  }, {
+    label: 'all twelve',
+    href: 'https://chris0jeky.github.io/SwarmingLilMen/'
+  }, {
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/SwarmingLilMen'
+  }]
+}, {
   num: '038',
   name: 'RepoScope',
   cat: 'devtool · offline · 100% local',
   stack: 'C# / .NET 8 · LibGit2Sharp · Vue 3',
-  desc: 'Git repository analyzer that runs on your machine and stays there. CLI + Vue dashboard + static HTML reports. File-level hotspots, code churn over time, contributor patterns. The kind of insight you used to need a SaaS dashboard and a credit card for.'
+  desc: 'Git repository analyzer that runs on your machine and stays there. CLI + Vue dashboard + static HTML reports. File-level hotspots, code churn over time, contributor patterns. The kind of insight you used to need a SaaS dashboard and a credit card for.',
+  links: [{
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/RepoScope'
+  }]
 }, {
   num: '036',
   name: 'DevFoundry',
   cat: 'toolbox · cli + ui · offline',
   stack: 'C# · .NET 8 · Vue 3',
-  desc: 'An offline Swiss-army knife: JSON formatter, JSON⇄YAML, Base64, URL encoder, UUID, MD5/SHA, JWT decoder, timestamp converter, case converter, text diff, colour converter — 11 tools sharing one core, none of them sending your data to a random website that has "free" in the title.'
+  desc: 'An offline Swiss-army knife: JSON formatter, JSON⇄YAML, Base64, URL encoder, UUID, MD5/SHA, JWT decoder, timestamp converter, case converter, text diff, colour converter — 11 tools sharing one core, none of them sending your data to a random website that has "free" in the title.',
+  links: [{
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/DevFoundry'
+  }]
 }, {
   num: '035',
   name: 'Historical Stats Tools',
@@ -148,43 +175,73 @@ var CATALOG = [{
   name: 'AgentForge',
   cat: 'devtool · agent orchestration',
   stack: 'Python 3.11 · git worktrees · MCP · GitHub CLI',
-  desc: 'A local-first "agent farm" for running multiple coding agents without them stepping on each other. Each task gets its own git worktree, the orchestrator handles spawning, harness checks, PR comment commands, MCP toolkit sync, and policy-as-code. Trust-first automation for the case where the automation itself is plural.'
-}, {
-  num: '030',
-  name: 'SwarmingLilMen',
-  cat: 'systems · simulation · performance',
-  stack: 'C# · .NET 8 · Raylib · SIMD',
-  desc: 'A 2D swarm simulation built on a Structure-of-Arrays data layout and an allocation-free hot path. The target is 50k–100k interactive agents at 60 FPS, and it is not there yet. Deterministic, seeded, reproducible. Ships with ten browser demos, from Boids, ant colonies and Vicsek phase transitions to fireflies, Turing patterns and phantom traffic jams. The bridge between NPDL theory and watching it happen.'
+  desc: 'A local-first "agent farm" for running multiple coding agents without them stepping on each other. Each task gets its own git worktree, the orchestrator handles spawning, harness checks, PR comment commands, MCP toolkit sync, and policy-as-code. Trust-first automation for the case where the automation itself is plural.',
+  links: [{
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/AgentForgeProject'
+  }]
 }, {
   num: '029',
   name: 'EduHub',
   cat: 'edtech · fullstack · coursework',
   stack: 'Vue · Node · MongoDB',
-  desc: 'University coursework: an after-school lessons shop with a Vue 2 frontend and a Node/Express API over MongoDB. The frontend is still online; the API behind it is switched off.'
+  desc: 'University coursework: an after-school lessons shop with a Vue 2 frontend and a Node/Express API over MongoDB. The frontend is still online; the API behind it is switched off.',
+  links: [{
+    label: 'open the shop front',
+    href: 'https://chris0jeky.github.io/EduHub-Vue-Client/'
+  }, {
+    label: 'case study',
+    href: 'projects/eduhub-case-study.html'
+  }]
 }, {
   num: '028',
   name: 'AI Data Analytics Suite',
   cat: 'ml · dual model',
   stack: 'Python · PyTorch · scikit-learn',
-  desc: 'Team coursework, two models. A random forest predicts exam scores from messy data (R² 0.68), and an LSTM tells fake news from real: 99.99% accurate in its best recorded run, 97.4% in another. Nearly every real article in that dataset names Reuters in its first line, so my faith in the second model is calibrated accordingly.'
+  desc: 'Team coursework, two models. A random forest predicts exam scores from messy data (R² 0.68), and an LSTM tells fake news from real: 99.99% accurate in its best recorded run, 97.4% in another. Nearly every real article in that dataset names Reuters in its first line, so my faith in the second model is calibrated accordingly.',
+  links: [{
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/AI-Data-Analytics-Suite-Python'
+  }, {
+    label: 'case study',
+    href: 'projects/ai-analytics-case-study.html'
+  }]
 }, {
   num: '027',
   name: 'Java ML Classifiers (from scratch)',
   cat: 'ml · educational',
   stack: 'Java · no libraries',
-  desc: '15+ machine-learning classifiers — k-NN, SVM, MLP, the lot — implemented from scratch in pure Java for digit recognition. The kind of project you do once so you never wonder how it works again.'
+  desc: '15+ machine-learning classifiers — k-NN, SVM, MLP, the lot — implemented from scratch in pure Java for digit recognition. The kind of project you do once so you never wonder how it works again.',
+  links: [{
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/Java-ML-Classifiers-From-Scratch'
+  }, {
+    label: 'case study',
+    href: 'projects/ml-digit-recognition.html'
+  }]
 }, {
   num: '026',
   name: 'Celestial Siege',
   cat: 'game · realtime · multiplayer',
   stack: 'C++17 · HTML5 Canvas · WebSocket',
-  desc: 'Real-time multiplayer tower defence with a C++ WebSocket game server, HTML5 Canvas frontend, and a JSON-based client-server protocol. The least forgiving WebSocket use-case there is: low latency, high frequency, no excuses.'
+  desc: 'Real-time multiplayer tower defence with a C++ WebSocket game server, HTML5 Canvas frontend, and a JSON-based client-server protocol. The least forgiving WebSocket use-case there is: low latency, high frequency, no excuses.',
+  links: [{
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/Celestial-Siege'
+  }]
 }, {
   num: '022',
   name: 'Thread-safe C++ Music Library',
   cat: 'systems · c++17',
   stack: 'C++17 · std::thread',
-  desc: 'High-performance, thread-safe music library with fuzzy and regex search, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.'
+  desc: 'High-performance, thread-safe music library with fuzzy and regex search, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.',
+  links: [{
+    label: 'project page',
+    href: 'https://chris0jeky.github.io/CPP-ThreadSafe-Music-Library/'
+  }, {
+    label: 'case study',
+    href: 'projects/cpp-audio-library.html'
+  }]
 }];
 
 /* ============ WORKSHOP FEATURE ============ */
@@ -193,6 +250,9 @@ var WORKSHOP_TOOLS = [{
   role: 'the rules',
   line: 'A tier ladder that scales review with blast radius, guarded worktree tooling, and an experimental replay lab for checking policy changes.',
   links: [{
+    label: 'replay lab',
+    href: 'https://chris0jeky.github.io/agent-harness/docs/POLICY_LAB.html'
+  }, {
     label: 'repo',
     href: 'https://github.com/Chris0Jeky/agent-harness'
   }]
@@ -201,6 +261,9 @@ var WORKSHOP_TOOLS = [{
   role: 'the map',
   line: 'Components, contracts and flows in one JSON file, each claim proven against git, real traffic laid over the flows, drawn as an offline HTML atlas.',
   links: [{
+    label: 'docs',
+    href: 'https://chris0jeky.github.io/estate-atlas/'
+  }, {
     label: 'repo',
     href: 'https://github.com/Chris0Jeky/estate-atlas'
   }]
@@ -218,8 +281,11 @@ var WORKSHOP_TOOLS = [{
 }, {
   name: 'CommitAtlas',
   role: 'the public view',
-  line: 'GitHub analytics and a portfolio Studio where every reading names its source, window and freshness, and stale data is marked stale.',
+  line: 'GitHub analytics and a portfolio Studio where every reading names its source, window and freshness, and stale data is marked stale. Its stories draw ten projects, from CPython to curl, as islands in one sea.',
   links: [{
+    label: 'watch ten projects rise',
+    href: 'https://commit-atlas.commit-atlas.workers.dev/story'
+  }, {
     label: 'studio',
     href: 'https://commit-atlas.commit-atlas.workers.dev/studio'
   }, {
@@ -327,25 +393,12 @@ function WorkshopFeature() {
         marginTop: 8
       }
     }, t.line), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontFamily: 'var(--mono)',
-        fontSize: 11,
-        marginTop: 10,
-        display: 'flex',
-        gap: 14,
-        flexWrap: 'wrap'
-      }
+      className: "tool-links"
     }, t.links.map(function (l) {
-      return /*#__PURE__*/React.createElement("a", {
+      return /*#__PURE__*/React.createElement(ToolLink, _extends({
         key: l.href,
-        href: l.href,
-        target: "_blank",
-        rel: "noopener noreferrer",
-        "aria-label": "".concat(t.name, ": ").concat(l.label, " (opens in a new tab)"),
-        style: {
-          color: 'var(--teal)'
-        }
-      }, "\u2192 ", l.label);
+        name: t.name
+      }, l));
     })));
   })));
 }
@@ -640,7 +693,7 @@ function TaskdeckFeature() {
     style: {
       color: 'var(--forest)'
     }
-  }, "Taskdeck"), " exists because most \"AI productivity tools\" mutate your data first and apologise later. Taskdeck does the opposite. The loop is", ' ', /*#__PURE__*/React.createElement("strong", null, "Capture \u2192 Triage \u2192 Review \u2192 Apply"), ":", ' ', "you paste anything (an email, a voice-note transcript, a checklist dump), it generates a structured ", /*#__PURE__*/React.createElement("em", null, "proposal diff"), " of what would change on your board, and ", /*#__PURE__*/React.createElement("strong", null, "the change waits"), " until you click \"apply.\" The one exception is yours to make: give an agent a key that changes boards directly, and each of its changes is recorded and can be undone."), /*#__PURE__*/React.createElement("p", {
+  }, "Taskdeck"), " exists because most \"AI productivity tools\" mutate your data first and apologise later. Taskdeck does the opposite. The loop is", ' ', /*#__PURE__*/React.createElement("strong", null, "Capture \u2192 Triage \u2192 Review \u2192 Apply"), ":", ' ', "you paste anything (an email, a voice-note transcript, a checklist dump), it generates a structured ", /*#__PURE__*/React.createElement("em", null, "proposal diff"), " of what would change on your board, and ", /*#__PURE__*/React.createElement("strong", null, "the change waits"), " until you click \"apply.\" Built since v0.3.1 and not released yet: a key that lets an agent change a board directly. Those changes are recorded, and most can be undone until a later change touches the same fields."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -741,6 +794,8 @@ function TaskdeckFeature() {
     style: {
       marginTop: 32
     }
+  }, /*#__PURE__*/React.createElement(Fold, {
+    title: "Taskdeck's ten rules for its own code"
   }, /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
@@ -803,7 +858,7 @@ function TaskdeckFeature() {
       fontSize: 10,
       color: 'var(--ink-mute)'
     }
-  }, "// mechanically enforced by check-golden-principles.mjs. yes, the principles themselves have a CI check."))));
+  }, "// mechanically enforced by check-golden-principles.mjs. yes, the principles themselves have a CI check.")))));
 }
 function TaskdeckMock() {
   var _useState7 = useState(0),
@@ -1474,13 +1529,29 @@ function FeatureHeader(_ref2) {
     }
   }, team)));
 }
-function CatalogRow(_ref3) {
-  var num = _ref3.num,
-    name = _ref3.name,
-    cat = _ref3.cat,
-    stack = _ref3.stack,
-    desc = _ref3.desc,
-    links = _ref3.links;
+
+// An address on another site opens in a new tab; a case study opens here.
+function ToolLink(_ref3) {
+  var name = _ref3.name,
+    label = _ref3.label,
+    href = _ref3.href;
+  var away = href.startsWith('https:');
+  return /*#__PURE__*/React.createElement("a", _extends({
+    href: href
+  }, away ? {
+    target: '_blank',
+    rel: 'noopener noreferrer'
+  } : {}, {
+    "aria-label": "".concat(name, ": ").concat(label).concat(away ? ' (opens in a new tab)' : '')
+  }), "\u2192 ", label);
+}
+function CatalogRow(_ref4) {
+  var num = _ref4.num,
+    name = _ref4.name,
+    cat = _ref4.cat,
+    stack = _ref4.stack,
+    desc = _ref4.desc,
+    links = _ref4.links;
   var _useState19 = useState(false),
     _useState20 = _slicedToArray(_useState19, 2),
     hover = _useState20[0],
@@ -1532,42 +1603,19 @@ function CatalogRow(_ref3) {
       lineHeight: 1.55
     }
   }, desc), /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: 'right'
-    }
+    className: "catalog-side"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: 'var(--mono)',
       fontSize: 10,
       color: 'var(--ink-dim)'
     }
-  }, stack), links ? /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: 'var(--mono)',
-      fontSize: 10,
-      marginTop: 4,
-      display: 'flex',
-      gap: 10,
-      justifyContent: 'flex-end',
-      flexWrap: 'wrap'
-    }
+  }, stack), links && /*#__PURE__*/React.createElement("div", {
+    className: "tool-links"
   }, links.map(function (l) {
-    return /*#__PURE__*/React.createElement("a", {
+    return /*#__PURE__*/React.createElement(ToolLink, _extends({
       key: l.href,
-      href: l.href,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      "aria-label": "".concat(name, ": ").concat(l.label, " (opens in a new tab)"),
-      style: {
-        color: hover ? 'var(--teal)' : 'var(--ink-dim)'
-      }
-    }, "\u2192 ", l.label);
-  })) : /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: 'var(--mono)',
-      fontSize: 10,
-      color: hover ? 'var(--rouge)' : 'var(--ink-mute)',
-      marginTop: 4
-    }
-  }, hover ? '→ open' : 'idle')));
+      name: name
+    }, l));
+  }))));
 }

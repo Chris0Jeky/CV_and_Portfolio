@@ -75,31 +75,32 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     style: {
       marginTop: 20,
       display: 'flex',
+      flexWrap: 'wrap',
       gap: 10
     }
   }, /*#__PURE__*/React.createElement("a", {
     className: "btn",
-    href: "https://github.com/Chris0Jeky/NavSentinel",
-    target: "_blank",
-    rel: "noopener",
-    "data-pb-project": "navsentinel",
-    "data-pb-link": "repo",
-    style: {
-      borderColor: 'var(--rouge)',
-      color: 'var(--rouge)'
-    }
-  }, "\u2197 Repo"), /*#__PURE__*/React.createElement("a", {
-    className: "btn",
     href: "https://chris0jeky.github.io/NavSentinel/",
     target: "_blank",
-    rel: "noopener",
+    rel: "noopener noreferrer",
     "data-pb-project": "navsentinel",
     "data-pb-link": "site",
     style: {
       borderColor: 'var(--rouge)',
       color: 'var(--rouge)'
     }
-  }, "\u25B7 Project page"))), /*#__PURE__*/React.createElement(CDSDemo, null)), /*#__PURE__*/React.createElement("div", {
+  }, "\u25B7 See it catch a fake CAPTCHA"), /*#__PURE__*/React.createElement("a", {
+    className: "btn",
+    href: "https://github.com/Chris0Jeky/NavSentinel",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    "data-pb-project": "navsentinel",
+    "data-pb-link": "repo",
+    style: {
+      borderColor: 'var(--rouge)',
+      color: 'var(--rouge)'
+    }
+  }, "\u2197 Repo"))), /*#__PURE__*/React.createElement(CDSDemo, null)), /*#__PURE__*/React.createElement("div", {
     className: "term",
     style: {
       marginTop: 24

@@ -196,5 +196,5 @@ window.ByTheNumbers = function ByTheNumbers() {
       fontSize: 10,
       color: 'var(--ink-mute)'
     }
-  }, "Fig. 7 \u2014 merge-model figures read 22 December 2026 \xB7 the rest from the October 2026 CV"))));
+  }, "Fig. 9 \u2014 merge-model figures read 22 December 2026 \xB7 the rest from the October 2026 CV"))));
 };
