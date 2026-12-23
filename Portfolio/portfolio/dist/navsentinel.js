@@ -41,7 +41,9 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     style: {
       color: 'var(--rouge)'
     }
-  }, "Heedline"), " (NavSentinel until September 2026) is a navigation-intent firewall as a browser extension. It scores clicks before they get to turn into a navigation, and can roll some back just after \u2014 catching deceptive overlays, retargeted clicks, popunders, DoubleClickjacking, and ClickFix fake-CAPTCHA attacks \u2014 and it never sends anything about your browsing anywhere. It judges the", ' ', /*#__PURE__*/React.createElement("strong", null, "interaction, not a list of bad domains"), ". Zero network calls. Zero remote telemetry. Zero \"helpful\" cloud reputation lookups. It is pre-alpha: you build it from the repo or load a pre-release zip, it is not in the Chrome Web Store, and nobody independent has audited it yet."), /*#__PURE__*/React.createElement("p", {
+  }, "Heedline"), " (NavSentinel until September 2026) is a navigation-intent firewall as a browser extension. It scores clicks before they get to turn into a navigation, and can roll some back just after \u2014 catching deceptive overlays, retargeted clicks, popunders, DoubleClickjacking, and ClickFix fake-CAPTCHA attacks \u2014 and it never sends anything about your browsing anywhere. It judges the", ' ', /*#__PURE__*/React.createElement("strong", null, "interaction, not a list of bad domains"), ". Zero network calls. Zero remote telemetry. Zero \"helpful\" cloud reputation lookups. It is pre-alpha: you build it from the repo or load a pre-release zip, it is not in the Chrome Web Store, and nobody independent has audited it yet."), /*#__PURE__*/React.createElement(Fold, {
+    title: "How Heedline scores a click, and how it is tested"
+  }, /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -53,7 +55,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
       lineHeight: 1.65,
       color: 'var(--ink-2)'
     }
-  }, "Backed by a ", /*#__PURE__*/React.createElement("strong", null, "deterministic Gym"), " that replays each attack, and its harmless lookalike, against the same build: overlay, retargeting, popunder, OAuth, DoubleClickjacking, ClickFix, redirect-chain, phishing-kit, DOM-mutation, CSP and SRI cases. Vitest for the units, Playwright for the rest. Built in TypeScript on the MV3 platform."), /*#__PURE__*/React.createElement("div", {
+  }, "Backed by a ", /*#__PURE__*/React.createElement("strong", null, "deterministic Gym"), " that replays each attack, and its harmless lookalike, against the same build: overlay, retargeting, popunder, OAuth, DoubleClickjacking, ClickFix, redirect-chain, phishing-kit, DOM-mutation, CSP and SRI cases. Vitest for the units, Playwright for the rest. Built in TypeScript on the MV3 platform.")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20,
       display: 'flex',
@@ -100,7 +102,9 @@ window.NavSentinelFeature = function NavSentinelFeature() {
       borderColor: 'var(--rouge)',
       color: 'var(--rouge)'
     }
-  }, "\u2197 Repo"))), /*#__PURE__*/React.createElement(CDSDemo, null)), /*#__PURE__*/React.createElement("div", {
+  }, "\u2197 Repo"))), /*#__PURE__*/React.createElement(CDSDemo, null)), /*#__PURE__*/React.createElement(Fold, {
+    title: "Heedline, in six notes"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "term",
     style: {
       marginTop: 24
@@ -127,7 +131,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
     className: "prompt"
   }, "\u25B8"), " trusted-domain list is for credential submits only. it is ", /*#__PURE__*/React.createElement("em", null, "not"), " a generic \"good site\" allowlist."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
-  }, "\u25B8"), " same-org exemption (unity \xB7 google \xB7 microsoft \xB7 &c.) is explicit and auditable. attackers can't \\\"unity-phishing.com\\\" their way in.")));
+  }, "\u25B8"), " same-org exemption (unity \xB7 google \xB7 microsoft \xB7 &c.) is explicit and auditable. attackers can't \\\"unity-phishing.com\\\" their way in."))));
 };
 
 /* ============ Live CDS Demo ============ */

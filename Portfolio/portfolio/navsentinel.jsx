@@ -20,6 +20,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
             lookups. It is pre-alpha: you build it from the repo or load a pre-release zip, it is not
             in the Chrome Web Store, and nobody independent has audited it yet.
           </p>
+          <Fold title="How Heedline scores a click, and how it is tested">
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             The brain is a two-stage scoring model: a{' '}
             <strong>Click Deception Score (CDS)</strong> computed at click time, then a{' '}
@@ -37,6 +38,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
             DOM-mutation, CSP and SRI cases. Vitest for the units, Playwright for the rest.
             Built in TypeScript on the MV3 platform.
           </p>
+          </Fold>
           <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {['TypeScript','Chrome MV3','Vitest','Playwright','Reason codes','Local-only'].map(s => (
               <span key={s} style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px', border: '1px solid var(--rule)', color: 'var(--ink-2)' }}>{s}</span>
@@ -53,6 +55,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
         <CDSDemo/>
       </div>
 
+      <Fold title="Heedline, in six notes">
       <div className="term" style={{ marginTop: 24 }}>
         <span className="term-label">$ heedline --explain blocked-click</span>
         <div><span className="prompt">▸</span> every decision is <span className="cyan">explainable</span>. CDS, NRS, and reason codes surface in the debug overlay + blocked-event log.</div>
@@ -62,6 +65,7 @@ window.NavSentinelFeature = function NavSentinelFeature() {
         <div><span className="prompt">▸</span> trusted-domain list is for credential submits only. it is <em>not</em> a generic "good site" allowlist.</div>
         <div><span className="prompt">▸</span> same-org exemption (unity · google · microsoft · &c.) is explicit and auditable. attackers can't \"unity-phishing.com\" their way in.</div>
       </div>
+      </Fold>
     </article>
   );
 };

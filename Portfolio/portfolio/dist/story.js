@@ -65,7 +65,9 @@ window.CommonThread = function CommonThread() {
     className: "thread-lead"
   }, /*#__PURE__*/React.createElement("p", {
     className: "pull-quote"
-  }, "Show the evidence. Leave the decision to a person."), /*#__PURE__*/React.createElement("p", null, "I build tools for very different jobs: files, task boards, browsers, pictures, puzzles. They share that one rule. Heedline bends it: a hijacked click cannot wait for an answer, so it may stop one first and then say why.")), /*#__PURE__*/React.createElement("div", {
+  }, "Show the evidence. Leave the decision to a person."), /*#__PURE__*/React.createElement("p", null, "I build tools for very different jobs: files, task boards, browsers, pictures, puzzles. They share that one rule. Heedline bends it: a hijacked click cannot wait for an answer, so it may stop one first and then say why.")), /*#__PURE__*/React.createElement(Fold, {
+    title: "What each tool does, and what it leaves to you"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "ledger"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ledger-head",
@@ -80,7 +82,7 @@ window.CommonThread = function CommonThread() {
     return /*#__PURE__*/React.createElement(LedgerRow, _extends({
       key: t.name
     }, t));
-  })), /*#__PURE__*/React.createElement("p", {
+  }))), /*#__PURE__*/React.createElement("p", {
     className: "label thread-sub"
   }, "Three of them up close, and the agents that help build them"), /*#__PURE__*/React.createElement(Plate, {
     id: "tool-loomward",

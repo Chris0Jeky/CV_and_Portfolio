@@ -41,7 +41,9 @@ window.WealthLensFeature = function WealthLensFeature() {
     style: {
       color: 'var(--teal)'
     }
-  }, "WealthLens UK"), " is the one I can't stop working on. An open-source platform that pulls UK wealth and inequality data from official sources \u2014 ONS, HMRC, the World Inequality Database, the Bank of England, DWP, Resolution Foundation \u2014 and turns it into cited, embeddable, mobile-responsive chart pages that anyone can share. Built because household wealth in Great Britain is about ", /*#__PURE__*/React.createElement("strong", null, "\xA313.6 trillion"), " (ONS, April 2020 to March 2022) and most people have no idea what that distribution looks like."), /*#__PURE__*/React.createElement("p", {
+  }, "WealthLens UK"), " is the one I can't stop working on. An open-source platform that pulls UK wealth and inequality data from official sources \u2014 ONS, HMRC, the World Inequality Database, the Bank of England, DWP, Resolution Foundation \u2014 and turns it into cited, embeddable, mobile-responsive chart pages that anyone can share. Built because household wealth in Great Britain is about ", /*#__PURE__*/React.createElement("strong", null, "\xA313.6 trillion"), " (ONS, April 2020 to March 2022) and most people have no idea what that distribution looks like."), /*#__PURE__*/React.createElement(Fold, {
+    title: "What is in WealthLens, and how it is built"
+  }, /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.7,
@@ -60,7 +62,7 @@ window.WealthLensFeature = function WealthLensFeature() {
       background: 'var(--paper-3)',
       padding: '0 4px'
     }
-  }, "/api/data/*"), ".", ' ', /*#__PURE__*/React.createElement("strong", null, "Vue 3 + TypeScript"), " with Pinia state, Tailwind, Vite, and", ' ', /*#__PURE__*/React.createElement("strong", null, "ECharts"), ", styled until the charts don't feel like a vendor template. Data pipelines in Python 3.11 with Pandas, checked by GitHub Actions; the data itself is refreshed by hand, not on a timer. Deployed to Pages. Backstopped by", ' ', /*#__PURE__*/React.createElement("strong", null, "2,500+ tests"), " (about half Python, half TypeScript) and a CI matrix of ruff, mypy, bandit, vue-tsc and vitest. ", /*#__PURE__*/React.createElement("em", null, "The boring half of \"open civic data\" is exactly why most attempts at it stop after one chart.")), /*#__PURE__*/React.createElement("div", {
+  }, "/api/data/*"), ".", ' ', /*#__PURE__*/React.createElement("strong", null, "Vue 3 + TypeScript"), " with Pinia state, Tailwind, Vite, and", ' ', /*#__PURE__*/React.createElement("strong", null, "ECharts"), ", styled until the charts don't feel like a vendor template. Data pipelines in Python 3.11 with Pandas, checked by GitHub Actions; the data itself is refreshed by hand, not on a timer. Deployed to Pages. Backstopped by", ' ', /*#__PURE__*/React.createElement("strong", null, "2,500+ tests"), " (about half Python, half TypeScript) and a CI matrix of ruff, mypy, bandit, vue-tsc and vitest. ", /*#__PURE__*/React.createElement("em", null, "The boring half of \"open civic data\" is exactly why most attempts at it stop after one chart."))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20,
       display: 'flex',
@@ -141,7 +143,9 @@ window.WealthLensFeature = function WealthLensFeature() {
     style: {
       marginTop: 32
     }
-  }, /*#__PURE__*/React.createElement(WealthCalc, null)), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(WealthCalc, null)), /*#__PURE__*/React.createElement(Fold, {
+    title: "WealthLens, in five notes"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "term",
     style: {
       marginTop: 24
@@ -174,7 +178,7 @@ window.WealthLensFeature = function WealthLensFeature() {
     className: "prompt"
   }, "\u25B8"), " embed codes for journalists and share buttons: ", /*#__PURE__*/React.createElement("span", {
     className: "ok"
-  }, "shipped"), ".")));
+  }, "shipped"), "."))));
 };
 
 /* ============ Wealth percentile calculator ============ */

@@ -41,6 +41,7 @@ window.CommonThread = function CommonThread() {
           </p>
         </div>
 
+        <Fold title="What each tool does, and what it leaves to you">
         <div className="ledger">
           <div className="ledger-head" aria-hidden="true">
             <span className="label">The tool</span>
@@ -49,7 +50,7 @@ window.CommonThread = function CommonThread() {
           </div>
           {LEDGER.map((t) => <LedgerRow key={t.name} {...t} />)}
         </div>
-
+        </Fold>
         <p className="label thread-sub">Three of them up close, and the agents that help build them</p>
 
         <Plate id="tool-loomward" shape="wide" num="050" name="Loomward" tone="var(--teal)"

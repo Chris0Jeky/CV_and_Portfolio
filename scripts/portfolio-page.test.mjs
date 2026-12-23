@@ -131,10 +131,32 @@ test('a folded block starts closed on a phone and open from 720px up', () => {
     assert.equal(details.props.open, wide);
     assert.equal(render(details).filter(node => node.type === 'summary').length, 1);
   }
-  const folds = ['projects', 'wealthlens', 'skills']
-    .flatMap(name => [...read(`portfolio/${name}.jsx`).matchAll(/<Fold title="([^"]+)">/g)]);
-  assert.equal(folds.length, 4);
+  const count = Object.fromEntries(['projects', 'wealthlens', 'navsentinel', 'experience', 'story', 'skills']
+    .map(name => [name, read(`portfolio/${name}.jsx`).split('<Fold ').length - 1]));
+  // Unfolded, these blocks make the page about 10,000 px longer on a phone.
+  assert.deepEqual(count, { projects: 6, wealthlens: 3, navsentinel: 2, experience: 1, story: 1, skills: 2 });
   assert.match(read('portfolio.html'), /@media \(min-width: 720px\) \{ \.fold > summary,/);
+});
+
+test('the newsboy stays off phones, where he walks over the words', () => {
+  const walks = innerWidth => {
+    const timers = [];
+    let made = 0;
+    const node = () => new Proxy(function () {}, { get: (_, key) => key === Symbol.toPrimitive ? () => 0 : node(), set: () => true, apply: () => node() });
+    const document = new Proxy({}, { get: (_, key) => key === 'createElement' ? () => { made += 1; return node(); } : node() });
+    const context = {
+      innerWidth, innerHeight: 800, document, setTimeout: (run, wait) => timers.push({ run, wait }),
+      requestAnimationFrame() {}, addEventListener() {}, matchMedia: () => ({ matches: false }), location: {}, console,
+    };
+    context.window = context;
+    vm.runInNewContext(read('portfolio/effects-extra.js'), context);
+    const first = timers.find(timer => timer.wait === 22000);
+    made = 0;
+    first.run();
+    return made > 0;
+  };
+  assert.equal(walks(375), false);
+  assert.equal(walks(1280), true);
 });
 
 test('no two figures on the page share a number', () => {
