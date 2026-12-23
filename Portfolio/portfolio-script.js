@@ -302,8 +302,8 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(typeWriter, 1500);
     }
     
-    // Magnetic button effect
-    const magneticButtons = document.querySelectorAll('.btn');
+    // Magnetic button effect, except for people who ask for less motion
+    const magneticButtons = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? [] : document.querySelectorAll('.btn');
     magneticButtons.forEach(btn => {
         btn.addEventListener('mousemove', (e) => {
             const rect = btn.getBoundingClientRect();
