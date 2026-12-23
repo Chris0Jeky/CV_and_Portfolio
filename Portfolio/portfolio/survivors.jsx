@@ -77,6 +77,7 @@ window.YokaiSurvivors = function YokaiSurvivors() {
 
   return React.createElement('dialog', {
     ref: panelRef,
+    className: 'game-window',
     'aria-label': 'Yokai Survivors',
     onClose: function() { setOpen(false); },
     onClick: handleClose,

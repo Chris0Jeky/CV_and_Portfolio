@@ -34,7 +34,8 @@ test('every slider and number box on the page has a name', () => {
   const inputs = draw({ type: context.Projects, props: {}, children: [] }).filter(n => n.type === 'input');
   assert.equal(inputs.length, 7);
   for (const i of inputs) assert.ok(i.props['aria-label'], JSON.stringify(i.props));
-  assert.doesNotMatch(read('portfolio.html') + read('portfolio/wealthlens.jsx'), /input[^}]*outline: '?none/, 'a focus mark was removed');
+  assert.ok(inputs.every(i => !('outline' in (i.props.style ?? {}))), 'a focus mark was removed');
+  assert.doesNotMatch(read('portfolio.html'), /^ *input[^{]*\{[^}]*outline: none/m, 'a focus mark was removed');
 });
 
 test('each axis of the radar is a button that Enter and Space press', () => {
@@ -44,6 +45,8 @@ test('each axis of the radar is a button that Enter and Space press', () => {
   for (const { props } of axes) {
     assert.deepEqual([props.role, props.tabIndex, props['aria-expanded']], ['button', 0, false]);
     assert.match(props['aria-label'], /\w, \d+%$/);
+    props.onClick();
+    assert.equal(set.splice(0).length, 1, 'and so does a click');
     for (const key of ['Enter', ' ', 'Tab']) {
       let stopped = false;
       props.onKeyDown({ key, preventDefault() { stopped = true; } });

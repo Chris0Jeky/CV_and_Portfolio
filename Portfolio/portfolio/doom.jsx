@@ -50,7 +50,7 @@ window.DoomEasterEgg = function DoomEasterEgg() {
   if (!open) return null;
 
   return (
-    <dialog ref={panel} tabIndex={-1} aria-label="Doom" onClose={() => setOpen(false)} onClick={close} style={{
+    <dialog ref={panel} className="game-window" tabIndex={-1} aria-label="Doom" onClose={() => setOpen(false)} onClick={close} style={{
       position: 'fixed', inset: 0, width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none',
       boxSizing: 'border-box', margin: 0, padding: 0, border: 0, outline: 'none',
       background: 'rgba(22, 21, 20, 0.82)',

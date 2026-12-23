@@ -163,7 +163,7 @@
       input[type="range"] { cursor: ew-resize !important; }
       /* An open dialog lies above everything, the drawn pointer included, so the real one comes back there. */
       dialog[open], dialog[open] * { cursor: auto !important; }
-      dialog[open] button { cursor: pointer !important; }
+      dialog[open] :is(button, a, [role="option"]) { cursor: pointer !important; }
       #tcaci-cursor.is-press { width: 38px; height: 38px; color: #161514; }
       #tcaci-cursor.is-text  { width: 14px; height: 28px; color: #161514; }
       @media print { #tcaci-cursor { display: none; } html, body, * { cursor: auto !important; } }
@@ -649,6 +649,7 @@
       if (e.shiftKey) return; // shift+right-click = native menu
       // skip in form fields
       if (e.target.matches('input, textarea, [contenteditable="true"]')) return;
+      if (e.target.closest('dialog')) return; // the note would open underneath it
       e.preventDefault();
       const note = annotationFor(e.target);
       pop.innerHTML = `

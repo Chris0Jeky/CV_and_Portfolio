@@ -74,6 +74,7 @@ window.DoomEasterEgg = function DoomEasterEgg() {
   if (!open) return null;
   return /*#__PURE__*/React.createElement("dialog", {
     ref: panel,
+    className: "game-window",
     tabIndex: -1,
     "aria-label": "Doom",
     onClose: function onClose() {
