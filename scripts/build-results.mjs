@@ -5,7 +5,7 @@
 // How to write a record: results/README.md
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = fileURLToPath(new URL('../results/', import.meta.url));
@@ -18,7 +18,9 @@ const FIELDS = ['title', 'project', 'repo', 'date', 'state', 'what', 'proof', 'o
 
 const html = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const TAKEN = new Set(['sky', 'title', 'names', 'still', 'results', 'older']);   // names the page itself uses
-const isDay = day => /^\d{4}-\d\d-\d\d$/.test(day ?? '') && new Date(`${day}T00:00Z`).toJSON()?.startsWith(day);
+// Only a string can match: a list with one word in it would otherwise pass for the word.
+const fits = (pattern, value) => typeof value === 'string' && pattern.test(value);
+const isDay = day => fits(/^\d{4}-\d\d-\d\d$/, day) && new Date(`${day}T00:00Z`).toJSON()?.startsWith(day);
 const inWords = day => new Date(`${day}T00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const away = url => (/^https:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '');
 
@@ -31,29 +33,29 @@ export function faults(record, { today = new Date().toJSON().slice(0, 10), files
     say(/[—–]/.test(value), `${name} has a long dash; use a comma, a colon or a full stop`);
   };
   const address = (value, name) => {
-    if (!/^(https:\/\/[^\s]+|\.\.\/[^\s]+)$/.test(value ?? '')) return say(true, `${name} must start with https:// or, on this site, ../`);
+    if (!fits(/^(https:\/\/[^\s]+|\.\.\/[^\s]+)$/, value)) return say(true, `${name} must start with https:// or, on this site, ../`);
     if (files && value.startsWith('../')) say(files(value.replace(/[?#].*/, '').replace(/\/$/, '/index.html')) === null, `${name}: ${value} does not exist on this site`);
   };
   const file = (name, folder, kind, ending) => {
-    if (!ending.test(name ?? '')) return say(true, `${kind} needs a file name ending in ${ending.source.replace(/[\\$^]|\w+\//g, '')}`);
+    if (!fits(/^[\w.-]+$/, name) || !name.endsWith(ending)) return say(true, `${kind} needs a file name ending in ${ending}`);
     if (!files) return;
     const size = files(`${folder}/${name}`);
     say(size === null, `results/${folder}/${name} does not exist`);
     say(size > LIMITS[kind], `results/${folder}/${name} is ${Math.round(size / 1000)} KB, at most ${LIMITS[kind] / 1000}`);
   };
-  const picture = (value, name) => { file(value?.file, 'pictures', 'picture', /^[\w.-]+\.webp$/); text(value?.alt, `${name}.alt`, 160); };
+  const picture = (value, name) => { file(value?.file, 'pictures', 'picture', '.webp'); text(value?.alt, `${name}.alt`, 160); };
 
   for (const key of Object.keys(record)) say(!FIELDS.includes(key), `${key} is not a field this page knows`);
   for (const shape of SHAPES) say(record[shape] && shape !== record.shape, `${shape} does not belong to the shape ${record.shape}`);
   say(record.picture && !['play', 'film'].includes(record.shape), `picture does not belong to the shape ${record.shape}`);
   text(record.title, 'title', 32); text(record.project, 'project', 32); text(record.what, 'what', 140);
   say(!/[.!?]$/.test(record.what ?? '') || /[.!?]\s/.test(record.what), 'what must be one sentence, with its full stop');
-  say(!/^[\w.-]+\/[\w.-]+$/.test(record.repo ?? ''), 'repo must be owner/name, so that its visibility can be checked');
+  say(!fits(/^[\w.-]+\/[\w.-]+$/, record.repo), 'repo must be owner/name, so that its visibility can be checked');
   say(!isDay(record.date) || record.date > today, 'date must be a real day, not in the future, written 2026-12-23');
   text(record.proof?.fact, 'proof.fact', 180); address(record.proof?.source, 'proof.source');
   say(!isDay(record.proof?.read) || record.proof.read > today, 'proof.read must be the day you read the source');
 
-  say(!Object.hasOwn(STATES, record.state), `state must be one of ${Object.keys(STATES).join(', ')}`);
+  say(typeof record.state !== 'string' || !Object.hasOwn(STATES, record.state), `state must be one of ${Object.keys(STATES).join(', ')}`);
   if (record.state === 'live') say(!record.open, 'a live result needs open: where to open it');
   if (record.state === 'private') {
     say(record.open || record.play, 'a private result carries no link and nothing to play');
@@ -70,11 +72,13 @@ export function faults(record, { today = new Date().toJSON().slice(0, 10), files
     text(question, 'number.question', 120); text(unit, 'number.unit', 24);
     for (const [name, part] of [['known', known], ['answer', answer]]) {
       text(part?.label, `number.${name}.label`, 12);
-      say(!(part?.value > 0 && part.value <= 40), `number.${name}.value must be above 0 and at most 40; change the unit if it is larger`);
+      const value = part?.value;
+      say(!(typeof value === 'number' && value > 0 && value <= 40), `number.${name}.value must be a number above 0 and at most 40; change the unit if it is larger`);
+      say(typeof value === 'number' && Math.round(value * 10) / 10 !== value, `number.${name}.value has more than one decimal, and a guess moves in tenths`);
     }
   } else if (record.shape === 'film') {
-    file(record.film?.file, 'films', 'film', /^[\w.-]+\.mp4$/); picture(record.picture, 'picture');
-    say(!(record.film?.seconds > 0 && record.film.seconds <= 5), 'film.seconds must be its length, at most 5: it starts by itself, and a longer one would need a way to stop it');
+    file(record.film?.file, 'films', 'film', '.mp4'); picture(record.picture, 'picture');
+    say(!(typeof record.film?.seconds === 'number' && record.film.seconds > 0 && record.film.seconds <= 5), 'film.seconds must be its length, at most 5: it starts by itself, and a longer one would need a way to stop it');
   } else say(true, 'shape must be one of ' + SHAPES.join(', '));
   return wrong;
 }
@@ -149,7 +153,7 @@ export function sizeOf(path) {
   for (let part = at; part.length > SITE.length; part = dirname(part)) {
     if (!existsSync(part) || !readdirSync(dirname(part)).includes(basename(part))) return null;
   }
-  return at.startsWith(SITE) && statSync(at).isFile() ? statSync(at).size : null;
+  return at.startsWith(SITE + sep) && statSync(at).isFile() ? statSync(at).size : null;
 }
 
 export function load() {
@@ -162,6 +166,7 @@ export function load() {
     if (record.date !== id[1]) wrong.push(`${name}: its name and its date differ`);
     if (seen.has(id[2])) wrong.push(`${name}: another record is already called ${id[2]}`);
     if (TAKEN.has(id[2])) wrong.push(`${name}: the page itself uses the name ${id[2]}, choose another`);
+    if (/-(title|question)$/.test(id[2])) wrong.push(`${name}: a name cannot end in -title or -question, the page adds those itself`);
     seen.add(id[2]);
     wrong.push(...faults(record, { files: sizeOf }).map(words => `${name}: ${words}`));
     records.push({ ...record, id: id[2] });

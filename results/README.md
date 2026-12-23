@@ -55,7 +55,7 @@ name in the file name decides), and the picture also hangs behind the black hole
 | --- | --- | --- |
 | `play` | something you can put a hand in | `"play": { "url", "label" }` and `picture`. The page at `url` opens in place when pressed, so it must allow framing: pages on chris0jeky.github.io do, Alibi does not |
 | `compare` | the same thing before and after | `"compare": { "before": { "file", "alt", "label" }, "after": { ... } }`, two pictures of the same size, no `picture`. They lie on top of each other with a line to drag across; it comes to rest showing the right four fifths of `after`. `label` is a caption on each side: its name, or "Before" and "After" |
-| `number` | one number people guess wrong | `"number": { "question", "unit", "known": { "label", "value" }, "answer": { "label", "value" } }`, values up to 40, no picture. `question` gives the known value and asks for the other; `what` must not give the answer away |
+| `number` | one number people guess wrong | `"number": { "question", "unit", "known": { "label", "value" }, "answer": { "label", "value" } }`, values up to 40 with at most one decimal, no picture. `question` gives the known value and asks for the other; `what` must not give the answer away |
 | `film` | something that happens in a few seconds | `"film": { "file", "seconds" }` and `picture`, the first frame. Square, silent, at most 5 seconds, dark at the edges, ending on the frame worth keeping |
 
 Pictures are WebP, at most 350 KB: 1600 by 1000, or the size of the film for a `film`. They show the thing itself in the

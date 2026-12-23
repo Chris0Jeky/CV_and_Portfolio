@@ -48,6 +48,10 @@ test('each mistake is named', () => {
     [r => { r.number.answer.value = 28710; }, /at most 40/], [r => { r.title = 'x'.repeat(40); }, /at most 32/], [r => { r.what = 'A thing — done.'; }, /long dash/],
     [r => { r.picture = { file: 'a.webp', alt: 'A picture.' }; }, /picture does not belong/], [r => { r.film = { file: 'a.mp4', seconds: 3 }; }, /film does not belong/],
     [r => { r.users = 500; }, /users is not a field/], [r => { r.repo = 'thing'; }, /owner\/name/],
+    [r => { r.state = ['private']; }, /state must/], [r => { r.repo = ['a/b']; }, /owner\/name/], [r => { r.date = ['2026-12-20']; }, /real day/],
+    [r => { r.open.url = ['https://example.org/']; }, /open\.url/], [r => { r.number.answer.value = true; }, /must be a number/],
+    [r => { r.number.answer.value = 7.64; }, /in tenths/], [r => { r.shape = 'film'; delete r.number; r.film = { file: 'a.mp4', seconds: true }; r.picture = picture; }, /film\.seconds/],
+    [r => { r.shape = 'film'; delete r.number; r.film = { file: 'a.mov', seconds: 4 }; r.picture = { ...picture, file: 'a.png' }; }, /ending in \.mp4\n.*ending in \.webp$/],
   ]) assert.match(wrong(change).join('\n'), words);
   const record = { ...good(), number: undefined, shape: 'film', film: { file: 'a.mp4', seconds: 4 }, picture };
   assert.match(faults(record, { today: TODAY, files: () => null }).join(), /films\/a\.mp4 does not exist/);
@@ -61,6 +65,14 @@ test('files and addresses on this site must exist, spelled as they are on disk',
   assert.deepEqual(play('../gate/'), []);
   for (const url of ['../gate/idnex.html', '../Gate/index.html', '../../outside.html']) assert.match(play(url).join(), /does not exist on this site/, url);
   assert.equal(sizeOf('pictures/Living-Skin.webp'), null);
+});
+
+test('a shared link shows the picture, at the size the page says', () => {
+  const html = page([]), jpg = readFileSync(new URL('../results/preview.jpg', import.meta.url));
+  let at = 2;
+  while (!(jpg[at + 1] >= 0xc0 && jpg[at + 1] <= 0xc2)) at += 2 + jpg.readUInt16BE(at + 2);   // to the block that holds the size
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">') && /og:image:alt" content="[^"]+"/.test(html));
+  assert.deepEqual(['width', 'height'].map(side => +html.match(`og:image:${side}" content="(\\d+)"`)[1]), [jpg.readUInt16BE(at + 7), jpg.readUInt16BE(at + 5)]);
 });
 
 test('words from a record cannot become markup', () => {

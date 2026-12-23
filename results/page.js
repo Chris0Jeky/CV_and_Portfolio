@@ -62,7 +62,8 @@ for (const piece of document.querySelectorAll('[data-compare]')) {
   // A finger that lands here only to scroll the page ends in pointercancel, and the sweep goes on.
   wipe.addEventListener('pointerdown', () => { held = true; });
   wipe.addEventListener('pointercancel', () => { held = false; });
-  for (const end of ['pointerup', 'keydown']) wipe.addEventListener(end, () => { sweeping = false; });
+  wipe.addEventListener('pointerup', () => { sweeping = false; });
+  wipe.addEventListener('keydown', ({ key }) => { if (key !== 'Tab' && key !== 'Shift') sweeping = false; });   // passing by is not taking hold
   if (sweeping) wipe.value = 100;
   set(); piece.append(wipe); piece.classList.add('wiping');
   if (calm) continue;
