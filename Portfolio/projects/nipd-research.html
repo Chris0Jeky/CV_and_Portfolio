@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Cpath d='M6 6h20v6h-7v14h-6V12H6z' fill='%23cc3a2e'/%3E%3C/svg%3E">
     <title>N-Person Iterated Prisoner's Dilemma Research - Cristian Tcaci</title>
-    <meta name="description" content="When does a group cooperate? In these simulations it depends on the vote: agents that answer each other one by one cooperate, and agents with a single vote for the whole group mostly do not.">
+    <meta name="description" content="When does a group cooperate? In these simulations it depends on the vote: agents that answer each other one by one cooperate, and agents with a single vote for the whole group cooperate less.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="project-detail.css">
@@ -42,7 +42,7 @@
                 <a href="../portfolio.html">Portfolio</a> / <a href="../portfolio.html#projects">Projects</a> / Research
             </div>
             <h1>N-Person Iterated Prisoner's Dilemma</h1>
-            <p class="subtitle">Why a group cooperates when its members can answer each other one by one, and stops when they cannot</p>
+            <p class="subtitle">Why a group cooperates when its members can answer each other one by one, and struggles when they cannot</p>
             <div class="project-meta">
                 <span><i class="fas fa-university"></i> Middlesex University</span>
                 <span><i class="fas fa-graduation-cap"></i> Undergraduate Thesis</span>
@@ -61,10 +61,11 @@
         <section class="content-section">
             <h2>The Finding</h2>
             <div class="highlight-box">
-                <p>Give each agent a separate choice towards every other agent, and the group climbs what the paper calls the <strong>Collaborative Hill</strong>. Give each agent one choice for the whole group, and it usually slides towards the <strong>Tragic Valley</strong>, where agents defect. The larger the group, the wider the gap.</p>
+                <p>Give each agent a separate choice towards every other agent, and the group climbs what the paper calls the <strong>Collaborative Hill</strong>. Give each agent one choice for the whole group, and it usually slides towards the <strong>Tragic Valley</strong>, where agents defect. In the three groups below, the larger the group, the wider the gap.</p>
             </div>
             <div class="result-table" tabindex="0" role="region" aria-label="How often the learning agent cooperates, by group size and kind of vote">
                 <table>
+                    <caption>How often one agent that learns (Q-learning) cooperates in a group where all the others play tit for tat, over the last 50 of 5,000 rounds. From Table 2 of the paper.</caption>
                     <thead><tr><th scope="col">Group</th><th scope="col">A choice for each</th><th scope="col">One choice for all</th></tr></thead>
                     <tbody>
                         <tr><th scope="row">5 agents</th><td>93%</td><td>68%</td></tr>
@@ -73,7 +74,6 @@
                     </tbody>
                 </table>
             </div>
-            <p>How often one agent that learns (Q-learning) cooperates in a group where all the others play tit for tat, over the last 50 of 5,000 rounds. From Table 2 of the paper.</p>
         </section>
 
         <!-- Research Context -->
@@ -87,7 +87,7 @@
                     </div>
                     <div class="context-item">
                         <h3>The N-Person Challenge</h3>
-                        <p>Extending to N players dramatically increases complexity. With multiple agents, cooperation becomes harder to achieve as the temptation to defect while others cooperate grows stronger.</p>
+                        <p>With two players you can answer the one who let you down. In a group with one choice for everybody, answering one defector means turning on all the others too.</p>
                     </div>
                     <div class="context-item">
                         <h3>Real-World Relevance</h3>
@@ -148,7 +148,7 @@
                     <div class="component-card">
                         <i class="fas fa-robot"></i>
                         <h4>Agent Design</h4>
-                        <p>Each agent uses Q-learning to adapt strategies based on game history. Agents maintain Q-tables for state-action pairs and update policies based on rewards received.</p>
+                        <p>Some agents follow a fixed rule, such as tit for tat or always defecting. Others use Q-learning: they keep a table of what each choice has paid after the last few rounds, and update it as they play.</p>
                     </div>
                     
                     <div class="component-card">
@@ -204,8 +204,8 @@
             <h2>What the Paper Shows</h2>
             <ul>
                 <li><strong>Why the vote matters.</strong> With a choice for each agent, you can punish the one who defected and reward the one who did not. With one choice for everybody you can only answer the group, so a free rider gets away with it.</li>
-                <li><strong>It holds for fixed rules and for learners.</strong> Agents that follow tit for tat and agents that learn from their payoffs both go the same two ways.</li>
-                <li><strong>There is a way out of the valley.</strong> When the learning agents remembered three rounds in place of two, and gave more weight to later rewards, they cooperated about 72% of the time even with one vote each.</li>
+                <li><strong>Learners show it too.</strong> Where two agents learn from their payoffs and a third plays tit for tat, cooperation holds up with a choice for each and sinks with one choice for all.</li>
+                <li><strong>There is a way out of the valley.</strong> Two learners that remembered three rounds in place of two, and gave more weight to later rewards, cooperated about 72% of the time with one vote each. That was in a group of three, with a tit for tat player as the third.</li>
             </ul>
         </section>
 
