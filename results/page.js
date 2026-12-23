@@ -1,0 +1,99 @@
+// Brings the rooms to life. Without this file every room still shows its picture, its film or its numbers, and its words.
+import { hang } from './sky.js';
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const button = (words, press) => {
+  const made = document.createElement('button');
+  made.type = 'button'; made.className = 'act'; made.textContent = words; made.addEventListener('click', press);
+  return made;
+};
+
+// The opening
+const names = [...document.querySelectorAll('#names a')], canvas = document.querySelector('#sky');
+const sky = canvas && hang(canvas, names, { calm });
+if (sky) {
+  names.forEach((name, k) => {
+    for (const on of ['pointerenter', 'focus']) name.addEventListener(on, () => sky.show(k));
+    for (const off of ['pointerleave', 'blur']) name.addEventListener(off, () => sky.show(null));
+  });
+  const still = document.querySelector('#still');
+  still.hidden = calm;
+  still.addEventListener('click', () => {
+    const on = still.getAttribute('aria-pressed') !== 'true';
+    still.setAttribute('aria-pressed', String(on)); sky.hold(on);
+  });
+} else document.querySelector('.opening')?.classList.add('flat');
+
+// Something to play with: the real page opens in place, only when asked for.
+for (const piece of document.querySelectorAll('[data-play]')) {
+  const start = piece.querySelector('.act');
+  const close = button('Close', () => {
+    piece.querySelector('iframe')?.remove(); piece.classList.remove('open'); close.remove(); start.hidden = false; start.focus();
+  });
+  close.classList.add('quiet'); close.setAttribute('aria-label', `Close ${piece.dataset.name}`);
+  start.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = piece.dataset.play; frame.title = piece.dataset.name; frame.allow = 'autoplay; fullscreen';
+    frame.addEventListener('load', () => { piece.classList.add('ready'); frame.focus(); });
+    piece.classList.remove('ready'); piece.classList.add('open'); piece.append(frame);
+    start.hidden = true; start.parentElement.append(close); close.focus({ preventScroll: true });
+    piece.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  });
+}
+
+// Before and after: one line of light to push across.
+for (const piece of document.querySelectorAll('[data-compare]')) {
+  const wipe = document.createElement('input');
+  Object.assign(wipe, { type: 'range', min: 0, max: 100, step: 1, value: 50, className: 'wipe' });
+  const [before, after] = [...piece.querySelectorAll('figcaption')].map(words => words.textContent);
+  wipe.setAttribute('aria-label', `${before}, then ${after}`);
+  const set = () => {
+    piece.style.setProperty('--at', `${wipe.value}%`);
+    wipe.setAttribute('aria-valuetext', `${100 - wipe.value}% ${after}`);
+  };
+  wipe.addEventListener('input', set); set();
+  piece.append(wipe); piece.classList.add('wiping');
+}
+
+// One number: guess it, then wait for the light to get there. Each unit takes as long as the one before.
+const PER_UNIT = 420;
+for (const piece of document.querySelectorAll('[data-number]')) {
+  const { known, answer, reach, unit } = piece.dataset, beam = piece.querySelector('.answer'), said = beam.querySelector('span');
+  const first = piece.querySelector('.beam:not(.answer)'), acts = piece.querySelector('.acts'), full = said.innerHTML;
+  const guess = document.createElement('input');
+  Object.assign(guess, { type: 'range', min: 0, max: reach, step: .1, value: known, className: 'guess' });
+  guess.setAttribute('aria-labelledby', piece.querySelector('.question').id);
+  const tell = () => {
+    guess.setAttribute('aria-valuetext', `${guess.value} ${unit}`); piece.style.setProperty('--guess', guess.value);
+    said.innerHTML = `<strong>${guess.value}</strong> is your guess`;
+  };
+  const result = document.createElement('p'); result.className = 'result'; result.setAttribute('role', 'status');
+  const run = async () => {
+    guess.disabled = true; piece.classList.replace('asking', 'running'); go.remove();
+    said.innerHTML = '';
+    if (!calm) {
+      const lit = [first, beam].map(b => b.querySelector('i').animate({ clipPath: ['inset(-40px 100% -40px -40px)', 'inset(-40px -40px -40px -40px)'] }, { duration: PER_UNIT * parseFloat(b.style.getPropertyValue('--value')), fill: 'backwards' }));
+      await lit[1].finished.catch(() => {});
+    }
+    piece.classList.replace('running', 'told'); said.innerHTML = full;
+    const off = Math.abs(guess.value - answer).toFixed(1);
+    result.textContent = +off === 0 ? `You said ${guess.value}. Exactly right.` : `You said ${guess.value}, which is ${off} too ${+guess.value > +answer ? 'high' : 'low'}.`;
+    acts.append(again);
+  };
+  const ask = () => { guess.disabled = false; piece.classList.remove('told'); piece.classList.add('asking'); result.textContent = ''; again.remove(); acts.append(go); tell(); };
+  const go = button('See the answer', run), again = button('Guess again', () => { ask(); guess.focus(); });
+  guess.addEventListener('input', tell);
+  beam.append(guess); piece.append(result); ask();
+}
+
+// A short film: it runs once when you reach it, and rests on its last picture.
+for (const piece of document.querySelectorAll('[data-film]')) {
+  const film = piece.querySelector('video'), acts = piece.querySelector('.acts');
+  const play = () => { film.currentTime = 0; go.hidden = true; film.play().catch(() => { film.controls = true; }); };
+  film.addEventListener('ended', () => { go.textContent = 'Play it again'; go.hidden = false; });
+  const go = button(calm ? `Play the film, ${piece.dataset.seconds} seconds` : 'Play it', play);
+  film.controls = false; acts.append(go);
+  if (calm) continue;
+  const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { watch.disconnect(); play(); } }, { threshold: .7 });
+  watch.observe(film);
+}

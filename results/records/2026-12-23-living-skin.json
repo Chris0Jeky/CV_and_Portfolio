@@ -1,0 +1,23 @@
+{
+  "title": "Living skin",
+  "project": "SwarmingLilMen",
+  "repo": "Chris0Jeky/SwarmingLilMen",
+  "date": "2026-12-23",
+  "state": "live",
+  "what": "Rub the stripes off a reef fish and they grow back, never quite the same.",
+  "proof": {
+    "fact": "A rubbed patch is back within ten seconds of the model’s time, and a test holds it to that.",
+    "source": "https://github.com/Chris0Jeky/SwarmingLilMen/blob/f63ab68/js-demos/living-skin/tests/model.test.mjs",
+    "read": "2026-12-23"
+  },
+  "open": { "url": "https://chris0jeky.github.io/SwarmingLilMen/living-skin/", "label": "Open Living skin" },
+  "shape": "play",
+  "play": {
+    "label": "Rub its stripes off",
+    "url": "https://chris0jeky.github.io/SwarmingLilMen/living-skin/"
+  },
+  "picture": {
+    "file": "living-skin.webp",
+    "alt": "A blue and yellow striped reef fish in a beam of light above dark coral."
+  }
+}

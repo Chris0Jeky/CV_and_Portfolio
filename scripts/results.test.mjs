@@ -1,0 +1,76 @@
+// The results page: its records, its builder, and the angles its opening is drawn with.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { ROOMS, faults, load, page, reach } from './build-results.mjs';
+import { CAPTURE, table, turn } from '../results/bend.js';
+
+const TODAY = '2026-12-23';
+const good = () => ({
+  title: 'A thing', project: 'A project', repo: 'Chris0Jeky/thing', date: '2026-12-20', state: 'live', what: 'It does one thing at 3.5 times the speed.',
+  proof: { fact: 'It was measured.', source: 'https://example.org/proof', read: '2026-12-21' },
+  open: { url: 'https://example.org/', label: 'Open it' },
+  shape: 'number', number: { question: 'How many?', unit: 'years', known: { label: 'Then', value: 2 }, answer: { label: 'Now', value: 5 } },
+});
+const picture = { file: 'a.webp', alt: 'A picture of the thing.' };
+const wrong = change => { const record = good(); change(record); return faults(record, { today: TODAY }); };
+
+test('every record can be shown, and the page is built from them', () => {
+  const { records, wrong: found } = load();
+  assert.deepEqual(found, []);
+  assert.ok(records.length >= 3);
+  assert.equal(readFileSync(new URL('../results/index.html', import.meta.url), 'utf8').replaceAll('\r\n', '\n'), page(records), 'run npm run results');
+});
+
+test('a good record has no faults, in every shape', () => {
+  assert.deepEqual(wrong(() => {}), []);
+  assert.deepEqual(wrong(r => { r.shape = 'play'; r.play = { url: '../gate/index.html', label: 'Play' }; r.picture = picture; }), []);
+  assert.deepEqual(wrong(r => { r.shape = 'film'; r.film = { file: 'a.mp4', seconds: 4 }; r.picture = picture; }), []);
+  assert.deepEqual(wrong(r => { r.shape = 'compare'; r.compare = { before: { ...picture, label: 'Before' }, after: { ...picture, label: 'After' } }; }), []);
+});
+
+test('a private result needs the owner’s day and carries no link', () => {
+  const hide = r => { r.state = 'private'; delete r.open; };
+  assert.match(wrong(hide).join(), /ownerSaidYes/);
+  assert.deepEqual(wrong(r => { hide(r); r.ownerSaidYes = '2026-12-22'; }), []);
+  assert.match(wrong(r => { r.state = 'private'; r.ownerSaidYes = '2026-12-22'; }).join(), /no link/);
+});
+
+test('each mistake is named', () => {
+  for (const [change, words] of [
+    [r => { delete r.open; }, /needs open/], [r => { r.what = 'One. Two.'; }, /one sentence/], [r => { r.date = '2026-12-24'; }, /future/],
+    [r => { r.date = '2026-02-30'; }, /real day/], [r => { delete r.proof.read; }, /proof\.read/], [r => { r.proof.source = 'a colleague'; }, /proof\.source/],
+    [r => { r.open.url = 'javascript:alert(1)'; }, /open\.url/], [r => { r.state = 'shipped'; }, /state must/], [r => { r.shape = 'card'; }, /shape must/],
+    [r => { r.number.answer.value = 28710; }, /at most 40/], [r => { r.title = 'x'.repeat(40); }, /at most 32/], [r => { r.what = 'A thing — done.'; }, /long dash/],
+    [r => { r.users = 500; }, /users is not a field/], [r => { r.repo = 'thing'; }, /owner\/name/],
+  ]) assert.match(wrong(change).join('\n'), words);
+  const record = { ...good(), shape: 'film', film: { file: 'a.mp4', seconds: 4 }, picture };
+  assert.match(faults(record, { today: TODAY, files: () => null }).join(), /films\/a\.mp4 does not exist/);
+  assert.match(faults(record, { today: TODAY, files: () => 9e6 }).join(), /9000 KB, at most 2500/);
+});
+
+test('words from a record cannot become markup', () => {
+  const html = page([{ ...good(), id: 'x', title: '<img src=x onerror=a()>', project: '"><u>' }]);
+  assert.ok(!html.includes('<img src=x') && !html.includes('"><u>'));
+});
+
+test('the newest get a room and older ones a line, so the page does not grow without end', () => {
+  const html = page(Array.from({ length: ROOMS + 3 }, (_, k) => ({ ...good(), id: `r${k}`, title: `Result ${k}` })));
+  assert.equal(html.match(/<section class="room/g).length, ROOMS);
+  assert.equal(html.match(/<li id="r\d+">/g).length, 3);
+  assert.ok(html.includes('id="older"'));
+});
+
+test('a guess can always be too high', () => {
+  for (const value of [.4, 7.6, 40]) assert.ok(reach({ known: { value: 1 }, answer: { value } }) > value);
+});
+
+test('light turns as Schwarzschild’s solution says', () => {
+  // Far away: 2/b + 15 pi / (16 b^2), the first two terms of the known series, with the hole's radius as the unit.
+  for (const b of [50, 200, 1000]) assert.ok(Math.abs(turn(b) / (2 / b + 15 * Math.PI / (16 * b * b)) - 1) < .003, `b = ${b}`);
+  // Close in: the angle grows like -ln(b / CAPTURE - 1) + ln(216 (7 - 4 sqrt 3)) - pi.
+  for (const near of [1e-3, 1e-4]) assert.ok(Math.abs(turn(CAPTURE * (1 + near), 4000) - (-Math.log(near) + Math.log(216 * (7 - 4 * Math.sqrt(3))) - Math.PI)) < .01);
+  assert.equal(turn(CAPTURE), Infinity);
+  const all = table();
+  assert.ok(all.every((angle, k) => Number.isFinite(angle) && (k === 0 || angle < all[k - 1])), 'the table falls away from the hole and stays finite');
+});
