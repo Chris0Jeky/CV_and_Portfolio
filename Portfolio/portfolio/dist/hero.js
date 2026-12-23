@@ -281,6 +281,7 @@ function ProposalCard(_ref2) {
     style: {
       padding: '6px 12px',
       fontSize: 11,
+      '--tint': 'color-mix(in srgb, var(--rouge) 80%, var(--ink))',
       background: state === 'accepted' ? 'var(--rouge)' : undefined,
       color: state === 'accepted' ? 'var(--paper)' : undefined
     },

@@ -156,7 +156,7 @@ function ProposalCard({ state, setState }) {
             ✗ Reject
           </button>
           <button className="btn btn-rouge" style={{
-            padding: '6px 12px', fontSize: 11,
+            padding: '6px 12px', fontSize: 11, '--tint': 'color-mix(in srgb, var(--rouge) 80%, var(--ink))',
             background: state === 'accepted' ? 'var(--rouge)' : undefined,
             color: state === 'accepted' ? 'var(--paper)' : undefined,
           }} onClick={() => setState('accepted')} disabled={state === 'accepted'}>

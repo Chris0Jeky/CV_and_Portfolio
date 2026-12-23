@@ -37,7 +37,7 @@
     --ink-dim: #5a554d;
     --ink-mute: #8a847a;
     --rule: #1a1817;
-    --rouge: #cc3a2e;
+    --rouge: #c9392c; /* the lightest red that still reads at 4.5 to 1 on --paper */
     --forest: #1a4d3a;
     --gold: #b08a2e;
     --teal: #2a6b78;
@@ -127,22 +127,25 @@
   }
   .arrow { font-family: var(--hand); font-size: 26px; color: var(--rouge); }
   .ascii { white-space: pre; font-family: var(--mono); }
+  /* A coloured button sets --tint, and --on-tint where paper is too light to read on it. */
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
+    position: relative; display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--sans); font-size: 12px; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 10px 18px; border: 1.5px solid var(--ink); background: transparent;
-    color: var(--ink); cursor: pointer; text-decoration: none;
+    padding: 10px 18px; border: 1.5px solid var(--tint, var(--ink)); background: transparent;
+    color: var(--tint, var(--ink)); cursor: pointer; text-decoration: none;
   }
   /* effects.js pulls these towards the mouse with transform, so a press uses translate and the two add up. */
   .btn, .navbar a {
     transition: transform var(--pull, 0.4s) cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.12s ease-out,
       box-shadow 0.12s ease-out, background-color 0.16s, color 0.16s;
   }
-  .btn:hover { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--rouge); }
-  .btn-rouge { border-color: var(--rouge); color: var(--rouge); }
-  .btn-rouge:hover { background: var(--rouge); color: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+  .btn:hover { background: var(--tint, var(--ink)); color: var(--on-tint, var(--paper)); box-shadow: 3px 3px 0 var(--rouge); }
+  .btn-rouge { --tint: var(--rouge); }
+  .btn-rouge:hover { box-shadow: 3px 3px 0 var(--ink); }
   .btn:active { translate: 3px 3px; box-shadow: none; }
+  /* A pressed button moves, so this keeps the pointer on it at the edge and the click still counts. */
+  .btn:active::before { content: ''; position: absolute; inset: -6px; }
   .btn:disabled { cursor: default; translate: none; box-shadow: none; }
   @media (prefers-reduced-motion: reduce) { .btn, .navbar a { transition: none; } .btn:active { translate: none; } }
   input[type="range"] {

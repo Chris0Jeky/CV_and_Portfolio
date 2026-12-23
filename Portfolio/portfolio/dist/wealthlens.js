@@ -95,8 +95,7 @@ window.WealthLensFeature = function WealthLensFeature() {
     "data-pb-project": "wealthlens",
     "data-pb-link": "site",
     style: {
-      borderColor: 'var(--teal)',
-      color: 'var(--teal)'
+      '--tint': 'var(--teal)'
     }
   }, "\u25B7 One question: where do you live?"), /*#__PURE__*/React.createElement("a", {
     className: "btn",
@@ -106,8 +105,7 @@ window.WealthLensFeature = function WealthLensFeature() {
     "data-pb-project": "wealthlens",
     "data-pb-link": "site",
     style: {
-      borderColor: 'var(--teal)',
-      color: 'var(--teal)'
+      '--tint': 'var(--teal)'
     }
   }, "\u25B7 Live site"), /*#__PURE__*/React.createElement("a", {
     className: "btn",
@@ -117,8 +115,7 @@ window.WealthLensFeature = function WealthLensFeature() {
     "data-pb-project": "wealthlens",
     "data-pb-link": "repo",
     style: {
-      borderColor: 'var(--teal)',
-      color: 'var(--teal)'
+      '--tint': 'var(--teal)'
     }
   }, "\u2197 Repo")), /*#__PURE__*/React.createElement("div", {
     style: {

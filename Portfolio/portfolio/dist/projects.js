@@ -837,8 +837,7 @@ function TaskdeckFeature() {
     "data-pb-project": "taskdeck",
     "data-pb-link": "site",
     style: {
-      borderColor: 'var(--forest)',
-      color: 'var(--forest)'
+      '--tint': 'var(--forest)'
     }
   }, "\u2197 Download for Windows"), /*#__PURE__*/React.createElement("a", {
     className: "btn",
@@ -1384,8 +1383,7 @@ function IPDFeature() {
     "data-pb-project": "npdl",
     "data-pb-link": "repo",
     style: {
-      borderColor: 'var(--gold)',
-      color: 'var(--gold)'
+      '--tint': 'color-mix(in srgb, var(--gold) 65%, var(--ink))'
     }
   }, "\u2197 NPDL repo"))), /*#__PURE__*/React.createElement("div", {
     "data-tilt": true,
@@ -1500,9 +1498,8 @@ function IPDFeature() {
     className: "btn",
     style: {
       marginTop: 12,
-      background: 'transparent',
-      borderColor: 'var(--term-amber)',
-      color: 'var(--term-amber)',
+      '--tint': 'var(--term-amber)',
+      '--on-tint': 'var(--ink)',
       fontSize: 10,
       padding: '6px 12px'
     },
@@ -1516,9 +1513,8 @@ function IPDFeature() {
     style: {
       marginTop: 12,
       marginLeft: 8,
-      background: 'transparent',
-      borderColor: 'var(--term-dim)',
-      color: 'var(--term-dim)',
+      '--tint': 'var(--term-dim)',
+      '--on-tint': 'var(--ink)',
       fontSize: 10,
       padding: '6px 12px'
     },

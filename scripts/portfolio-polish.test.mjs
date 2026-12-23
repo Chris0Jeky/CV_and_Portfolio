@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 
@@ -32,6 +32,7 @@ test('the counter names the section being read, however tall it is', () => {
   // Top and bottom margins that add up to the whole window leave a line, which a section of any height can cross.
   const [top, , bottom] = options.rootMargin.split(' ').map(parseFloat);
   assert.equal(top + bottom, -100);
+  assert.equal(options.threshold ?? 0, 0);
   const reading = (id, ratio) => report([
     { target: sections[1], isIntersecting: false, intersectionRatio: 0 },
     { target: sections.find(s => s.id === id), isIntersecting: true, intersectionRatio: ratio },
@@ -69,4 +70,16 @@ test('on a phone a contact address and its arrow share a line', () => {
   // Without data-keep-grid the page stacks every inline grid into one column.
   assert.match(read('portfolio/contact.jsx'), /className="contact-row" data-keep-grid=""/);
   assert.match(read('portfolio.html'), /\.contact-row \{ grid-template-columns: minmax\(0, 1fr\) 30px !important;/);
+});
+
+test('no button fixes its colours inline, where hovering could not change them', () => {
+  const folder = new URL('../Portfolio/portfolio/', import.meta.url);
+  let seen = 0;
+  for (const file of readdirSync(folder).filter(name => name.endsWith('.jsx'))) {
+    for (const [tag] of readFileSync(new URL(file, folder), 'utf8').matchAll(/<(?:a|button)\b[^>]*className="btn[^>]*>/g)) {
+      seen += 1;
+      assert.doesNotMatch(tag, /[{,]\s*(?:color|background|borderColor): '/, `${file}: ${tag}`);
+    }
+  }
+  assert.ok(seen >= 15, `${seen} buttons`);
 });
