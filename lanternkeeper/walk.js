@@ -18,3 +18,11 @@ export function step(at, target, push, dt) {
 export const reach = (at, lit) => LAMPS.findIndex((p, i) => !lit[i] && Math.hypot(p.x - at.x, p.y - at.y) < CATCH);
 /** Where a tap leads: to the lamp under the finger if one is unlit there, otherwise to the spot itself. */
 export const aim = (tap, lit) => ({...(LAMPS.find((p, i) => !lit[i] && Math.hypot(p.x - tap.x, p.y - tap.y) < 60) ?? tap)});
+/** In words, where the nearest unlit lamp is. The walk is heard this way by someone who cannot see it. */
+export function hint(at, lit) {
+  const [near] = LAMPS.filter((p, i) => !lit[i]).sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y));
+  if (!near) return "";
+  const dx = near.x - at.x, dy = near.y - at.y, far = d => Math.abs(d) > 260 ? "far " : Math.abs(d) < 100 ? "a little " : "";
+  const parts = [Math.abs(dx) > 25 && far(dx) + (dx < 0 ? "left" : "right"), Math.abs(dy) > 25 && far(dy) + (dy < 0 ? "up" : "down")].filter(Boolean);
+  return `The nearest unlit lantern is ${parts.join(" and ") || "right here"}.`;
+}

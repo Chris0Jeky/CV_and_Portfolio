@@ -1,5 +1,5 @@
 // A dark wood, a lantern to carry, and six lamps to light. All sizes are in picture units, 1200 by 628.
-import { LAMPS, START, WORLD, aim, step, reach } from "./walk.js";
+import { LAMPS, START, WORLD, aim, hint, step, reach } from "./walk.js";
 
 const $ = id => document.getElementById(id), canvas = $("wood"), g = canvas.getContext("2d"), dark = document.createElement("canvas"), d = dark.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -51,8 +51,9 @@ function draw(t) {
     if (lit[i]) return lamp(x, y, 58 * zoom, 1, phase, 1);
     lamp(x, y, 58 * zoom, 1, 0, .1 + .55 * near);
     g.fillStyle = `rgba(242,180,92,${still.matches ? .8 : .55 + .35 * Math.sin(t / 500 + i * 2)})`; g.beginPath(); // an ember, so that each can be found; past the edge of a small screen it becomes an arrow
-    if (x > 0 && x < W) g.arc(x, y + 4 * zoom, 3.2, 0, 7);
-    else { const e = x < 0 ? 8 : W - 8, s = x < 0 ? 9 : -9; g.moveTo(e, y); g.lineTo(e + s, y - 8); g.lineTo(e + s, y + 8); }
+    const ex = Math.max(14, Math.min(W - 14, x)), ey = Math.max(14, Math.min(H - 14, y)), turn = Math.atan2(y - ey, x - ex);
+    if (ex === x && ey === y) g.arc(x, y + 4 * zoom, 3.2, 0, 7);
+    else for (const [far, to] of [[8, 0], [8, 2.3], [8, -2.3]]) g.lineTo(ex + far * Math.cos(turn + to), ey + far * Math.sin(turn + to));
     g.fill();
   });
   if (target) { g.strokeStyle = "rgba(242,180,92,.7)"; g.lineWidth = 1.5; g.beginPath(); g.ellipse(X(target.x), Y(target.y) + 30 * zoom, 13, 5, 0, 0, 7); g.stroke(); }
@@ -73,7 +74,8 @@ function wake() { if (!frame && wood && seen) { last = performance.now(); frame 
 
 canvas.addEventListener("click", e => { const r = canvas.getBoundingClientRect(); target = aim({x: (e.clientX - r.left) / zoom + cam.x, y: (e.clientY - r.top) / zoom + cam.y}, lit); wake(); });
 canvas.addEventListener("keydown", e => { if (KEYS[e.key] && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); held.add(e.key); target = null; wake(); } });
-addEventListener("keyup", e => held.delete(e.key)); canvas.addEventListener("blur", () => held.clear());
+addEventListener("keyup", e => { if (held.delete(e.key) && !held.size) $("say").textContent = hint(at, lit); });
+canvas.addEventListener("focus", () => { $("say").textContent = hint(at, lit); }); canvas.addEventListener("blur", () => held.clear());
 $("again").addEventListener("click", () => { restart(); canvas.focus({preventScroll: true}); wake(); });
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(canvas);
 new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) fit(); }).observe(canvas);

@@ -77,7 +77,7 @@ function lost(){const r=[],have=holds();let safe=0;
  if(anyCamOut()){const top=Math.max(...P.map((p,i)=>out.has(i)&&p.cam||0));
   safe=Math.min(have,top); // each picture once, however many of the folders held it
   for(const kept of [false,true]){const ids=[];for(let f=have;f<top;f++)if(stickCam.has(f)===kept)ids.push(f);if(!ids.length)continue;
-   const n=ids.length;r.push({k:kept?'cam-kept':'cam',n,mb:n*CAM,t:n===420?'All 420 pictures of 2019':n+' pictures of 2019',d:(ids[0]>=360?'Only in '+P[0].n+': ':'')+`IMG_${4000+ids[0]}.JPG to IMG_${4000+ids[n-1]}.JPG`,kept,ids})}}
+   const n=ids.length;r.push({k:kept?'cam-kept':'cam',n,mb:n*CAM,t:n===420?'All 420 pictures of 2019':n+' pictures of 2019',d:(ids[0]>=360?'Only in '+P[0].n+': ':'')+(ids[n-1]-ids[0]===n-1?'':'Among ')+`IMG_${4000+ids[0]}.JPG to IMG_${4000+ids[n-1]}.JPG`,kept,ids})}}
  return{r:r.sort((a,b)=>a.mb-b.mb),safe}}
 function change(){settle();say()}
 function say(){btn.forEach((b,i)=>b.setAttribute('aria-pressed',out.has(i)));

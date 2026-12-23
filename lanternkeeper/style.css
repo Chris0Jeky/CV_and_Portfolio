@@ -13,6 +13,7 @@ h1, h2, p, dl, dd { margin: 0; }
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.018em; line-height: 1.06; text-wrap: balance; }
 a { color: var(--lamp); text-underline-offset: .18em; }
 :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 9; padding: 10px 16px; background: var(--lamp); color: var(--lamp-ink); }
 .skip:focus { top: 12px; }
 .top { padding: 4px var(--gap); }

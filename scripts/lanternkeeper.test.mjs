@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { LAMPS, START, WORLD, aim, reach, step } from '../lanternkeeper/walk.js';
+import { LAMPS, START, WORLD, aim, hint, reach, step } from '../lanternkeeper/walk.js';
 
 const walk = (at, target, push, seconds, each = () => {}) => {
   for (let t = 0; t < seconds; t += 1 / 60) { const m = step(at, target, push, 1 / 60); at = m.at; if (!push) target = m.target; each(at); if (!push && !target) break; }
@@ -47,4 +47,14 @@ test('the lantern picture holds every side the walk can face', () => {
   assert.deepEqual([...sides].sort(), [0, 1, 2, 3, 4, 5, 6, 7]);
   const last = 7 * 4 + 3;
   assert.ok(2 + 68 * (last % 8) + 64 <= width && 2 + 68 * Math.floor(last / 8) + 64 <= height, `${width} by ${height}`);
+});
+
+test('following the spoken directions alone lights all six', () => {
+  const lit = LAMPS.map(() => 0), way = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
+  let at = { ...START }, presses = 0;
+  while (hint(at, lit) && presses++ < 200) {
+    const words = hint(at, lit).match(/left|right|up|down/);
+    if (words) at = walk(at, null, way[words[0]], .1, now => { const n = reach(now, lit); if (n >= 0) lit[n] = 1; });
+  }
+  assert.ok(lit.every(Boolean), `${lit.filter(Boolean).length} lit after ${presses} presses`);
 });

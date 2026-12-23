@@ -78,7 +78,9 @@ test('every project card has something to open in one press, and what it opens o
   for (const card of cards) {
     const name = card.match(/<h3><a[^>]*>([^<]+)/)[1], go = card.match(/<p class="go">(.*?)<\/p>/)?.[1];
     assert.ok(go, `${name} has nothing to try`);
-    for (const [, href, rest] of go.matchAll(/<a href="([^"]+)"([^>]*)>[^<]+<\/a>/g)) {
+    const found = [...go.matchAll(/<a href="([^"]+)"([^>]*)>[^<]+<\/a>/g)];
+    assert.ok(found.length > 0, `${name} has no link to press`);
+    for (const [, href, rest] of found) {
       if (href.startsWith('https://')) assert.match(rest, /target="_blank" rel="noopener noreferrer"/, name);
       else assert.ok(existsSync(new URL(`../${href}index.html`, import.meta.url)), `${name}: ${href}`);
     }
