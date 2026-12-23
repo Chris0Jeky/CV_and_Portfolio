@@ -136,3 +136,25 @@ test('a folded block opens before the page is printed', () => {
   print();
   assert.equal(block.open, true);
 });
+
+test('the words painted before the scripts are the words of the hero', () => {
+  const html = read('portfolio.html'), hero = section('hero').window.Hero;
+  const plain = text => text.replace(/\s+/g, ' ').trim();
+  const first = plain(html.match(/<main class="first-words[\s\S]*?<p>([\s\S]*?)<\/p>/)[1]);
+  const nodes = render({ type: hero, props: {}, children: [] });
+  assert.ok(plain(nodes.filter(n => typeof n === 'string').join('')).includes(first), first);
+  assert.doesNotMatch(html, /<script src="https:\/\/unpkg/, 'React must not hold up the first paint');
+});
+
+test('the cover art is not played on a phone or on the way to a linked section', () => {
+  const boot = read('portfolio/effects.js').match(/ {2}function initBoot\(\) \{[\s\S]*?\n {2}\}/)[0];
+  for (const [phone, hash, shown] of [[true, '', false], [false, '#projects', false], [false, '', true]]) {
+    let played = false;
+    const element = () => ({ style: {}, addEventListener() {} });
+    vm.runInNewContext(`${boot}\ninitBoot()`, {
+      window: { matchMedia: () => ({ matches: phone }) }, location: { hash }, sessionStorage: { getItem: () => null, setItem() {} },
+      document: { createElement: element, body: { appendChild() { played = true; } } }, setTimeout() {},
+    });
+    assert.equal(played, shown, `phone ${phone}, hash "${hash}"`);
+  }
+});

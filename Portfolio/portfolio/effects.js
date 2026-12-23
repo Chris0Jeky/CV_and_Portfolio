@@ -494,6 +494,8 @@
      ⑨ "PRESS RUN" BOOT (once per tab)
      ─────────────────────────────────────────────── */
   function initBoot() {
+    // Three seconds of cover art is too long to wait on a phone, or on the way to a linked section.
+    if (window.matchMedia('(max-width: 719px)').matches || location.hash.length > 1) return;
     if (sessionStorage.getItem('tcaci_boot_seen')) return;
     sessionStorage.setItem('tcaci_boot_seen', '1');
 
