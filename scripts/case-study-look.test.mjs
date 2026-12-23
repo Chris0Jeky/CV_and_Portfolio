@@ -33,9 +33,10 @@ test('links that open a new tab do not hand over this one', () => {
   for (const page of pages) for (const [tag] of read(page).matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(tag, /rel="noopener/, `${page}: ${tag}`);
 });
 
-test('the filled button in the top bar keeps its white label when it is pointed at', () => {
+test('a filled button keeps its white label when it is pointed at, in the top bar and below', () => {
   const rule = css.match(/([^{}]*)\{\s*background: var\(--gradient-1\);\s*color: white;/)[1];
   assert.match(rule, /\.nav-container \.btn-primary:hover/);
+  assert.match(rule, /(?:^|,)\s*\.btn-primary:hover/);
 });
 
 test('no grid asks for a column wider than a small phone', () => {

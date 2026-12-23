@@ -172,7 +172,7 @@ h1, h2, h3, h4, h5 {
     letter-spacing: 1px;
 }
 
-.btn-primary, .nav-container .btn-primary, .nav-container .btn-primary:hover {
+.btn-primary, .btn-primary:hover, .nav-container .btn-primary, .nav-container .btn-primary:hover {
     background: var(--gradient-1);
     color: white;
     border: none;
@@ -574,7 +574,7 @@ h1, h2, h3, h4, h5 {
         margin: 0;
     }
 
-    .content-section .flow-step > h4 {
+    .content-section .flow-step h4 {
         margin-top: 8px;
     }
 }
