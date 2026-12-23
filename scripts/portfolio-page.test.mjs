@@ -83,6 +83,25 @@ test('every catalogue row but Historical Stats Tools leads somewhere', () => {
   }
 });
 
+test('every harbour on the front page chart is on the portfolio too', () => {
+  const front = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const ports = [...front.matchAll(/data-port="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(ports.length > 5);
+  const page = ['projects', 'story', 'navsentinel', 'wealthlens'].map(name => read(`portfolio/${name}.jsx`)).join('\n');
+  for (const port of ports) assert.ok(page.includes(`github.com/Chris0Jeky/${port}'`) || page.includes(`github.com/Chris0Jeky/${port}"`), port);
+});
+
+test('a live link opens something a visitor can use', () => {
+  const { CATALOG } = section('projects');
+  // The desk is empty without a token; its sample data is not.
+  const desk = [...read('portfolio/projects.jsx').matchAll(/https:\/\/pulseboard-observatory[^']*/g)].map(m => m[0]);
+  assert.deepEqual(desk, ['https://pulseboard-observatory.commit-atlas.workers.dev/?demo=release']);
+  // The row names its number of simulations twice, and the two agree.
+  const swarm = CATALOG.find(row => row.name === 'SwarmingLilMen');
+  const [, count] = swarm.desc.match(/(\w+) simulations/);
+  assert.ok(swarm.links.some(link => link.label === `all ${count.toLowerCase()}`), count);
+});
+
 test('no catalogue row shows a hover state that reads as a project status', () => {
   for (const hover of [false, true]) {
     const { CATALOG, CatalogRow } = section('projects', { state: hover });

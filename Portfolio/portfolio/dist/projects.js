@@ -132,17 +132,56 @@ var CATALOG = [{
   num: '030',
   name: 'SwarmingLilMen',
   cat: 'simulation · in your browser · live',
-  stack: 'C# · .NET 8 · Raylib · SIMD',
+  stack: 'JavaScript · C# · .NET 8 · Raylib',
   desc: 'How does a crowd with no leader move as one? Fourteen simulations that run in the browser: circle a shoal of sardines as the dolphin, find the lowest valley under the fog, watch ants work a night market, let roads grow at night. Alongside them, a C# engine built on a Structure-of-Arrays layout, seeded and reproducible.',
   links: [{
     label: 'be the dolphin',
     href: 'https://chris0jeky.github.io/SwarmingLilMen/bait-ball/index.html'
   }, {
-    label: 'all twelve',
+    label: 'all fourteen',
     href: 'https://chris0jeky.github.io/SwarmingLilMen/'
   }, {
     label: 'repo',
     href: 'https://github.com/Chris0Jeky/SwarmingLilMen'
+  }]
+}, {
+  num: '047',
+  name: 'Developer Lens',
+  cat: 'devtool · runs on your machine · live demo',
+  stack: 'TypeScript · React · Node',
+  desc: 'Where did the attention go? Replays months of commits, pull requests and reviews week by week, each repository drifting towards the centre as it takes more of the work. Every reading lists its evidence and what it cannot show, and it is not a productivity score. The demo runs on invented projects; your own history is read on your own computer.',
+  links: [{
+    label: 'play the replay',
+    href: 'https://chris0jeky.github.io/developer-lens/'
+  }, {
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/developer-lens'
+  }]
+}, {
+  num: '046',
+  name: 'MDviewer',
+  cat: 'reader · in your browser · live',
+  stack: 'TypeScript · Shiki · KaTeX',
+  desc: 'A Markdown reader and editor whose PDFs keep tables, figures and code blocks whole when they fit on a page. The document never leaves the browser. There is a Windows app too, still a preview.',
+  links: [{
+    label: 'try a sample document',
+    href: 'https://mdviewer-c9r.pages.dev/'
+  }, {
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/MDviewer'
+  }]
+}, {
+  num: '044',
+  name: 'IdleHarbor',
+  cat: 'utility · Windows · v0.2.0',
+  stack: 'C++20 · Win32',
+  desc: 'Keeps a Windows PC awake while you wait for something long, and always shows its status and a way to stop it. It opens stopped, and the app has no network code and no telemetry.',
+  links: [{
+    label: 'project site',
+    href: 'https://chris0jeky.github.io/IdleHarbor/'
+  }, {
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/IdleHarbor'
   }]
 }, {
   num: '038',
@@ -272,8 +311,8 @@ var WORKSHOP_TOOLS = [{
   role: 'the pulse',
   line: 'Product signals, synthetic probes and release context in one desk, producing an evidence-backed next check instead of a score. Runs on Cloudflare Workers and D1.',
   links: [{
-    label: 'desk',
-    href: 'https://pulseboard-observatory.commit-atlas.workers.dev'
+    label: 'try the desk on sample data',
+    href: 'https://pulseboard-observatory.commit-atlas.workers.dev/?demo=release'
   }, {
     label: 'repo',
     href: 'https://github.com/Chris0Jeky/Pulseboard'
