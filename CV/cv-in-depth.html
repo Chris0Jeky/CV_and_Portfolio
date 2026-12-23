@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristian Tcaci, CV in depth</title>
+<meta name="description" content="The longer CV of Cristian Tcaci, software engineer in London, with diagrams of how the systems work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="in-depth.css">
+</head>
+<body>
+<nav aria-label="Site"><a href="cv.html">Short CV, two pages</a> <a href="../Portfolio/portfolio.html">Portfolio</a></nav>
+<main>
+<div class="page" style="--tab:var(--yellow)">
+<p class="side"><span>// EXPERIENCE</span></p>
+<header><div><p class="kick"><b>▾//</b> Curriculum vitae 2026</p><h1>Cristian Tcaci<b>//</b></h1><p class="role">Software engineer · data pipelines, platforms, developer tooling</p>
+</div><address><span>London, UK</span><a href="mailto:Jeky.tck@gmail.com">Jeky.tck@gmail.com</a><a href="https://www.linkedin.com/in/cristian-tcaci/">linkedin.com/in/cristian-tcaci</a><a href="https://github.com/Chris0Jeky">github.com/Chris0Jeky</a><a href="https://chris0jeky.github.io/CV_and_Portfolio/">chris0jeky.github.io/CV_and_Portfolio</a></address></header>
+<h2 style="--dot:var(--magenta)"><i>01</i> <b>//</b> Profile</h2><p class="profile">Software engineer in London. At Metricalgo, an options analytics platform, I built the AI research assistant for the closed beta and work on the backtest engine and its data path. At Middlesex University I built the outreach team’s reporting and data pipelines, and at DeliveraSoft I work directly with small-business clients. Outside work I build my own systems most evenings and weekends. First Class Honours in Computer Science, lead author of a Springer conference paper, software engineering placement at GE Digital.</p>
+<ul class="nums">
+<li style="--dot:var(--magenta)"><strong>44 → 86</strong>schema migrations applied in the Taskdeck v0.3.0 upgrade with existing data intact</li>
+<li style="--dot:var(--cyan)"><strong>641,327 states</strong>checked in an executable model of my merge process; 23 seeded defects all caught</li>
+<li style="--dot:var(--yellow)"><strong>3.7 → 0.2 GB</strong>GPU memory spill when decoding SDXL images, before and after a fix, September 2026</li>
+<li style="--dot:var(--green)"><strong>72 products</strong>given automatic Nmap port checks on AWS deployments at GE Digital</li>
+</ul>
+<h2 style="--dot:var(--cyan)"><i>02</i> <b>//</b> Experience</h2>
+<article><div class="jh"><h3>Metricalgo <span>/ Software Engineer, options analytics platform (closed beta)</span></h3><p class="mono">Jul 2025 – present</p>
+</div>
+<ul>
+<li><strong>AI research assistant.</strong> Built the closed-beta assistant. The model sees only a summary of backtests the user can see, tied to a content hash so a changed result returns a conflict. Each tool call’s arguments are schema-checked and every call is recorded by a policy layer, and admin tools re-check the user’s role in the database at execution time. Credit is reserved before any provider call and released even if the client drops the stream.</li>
+<li><strong>Backtest data path.</strong> Profiling showed row loading dominated, so I built an indexed in-memory options store with normalised strikes, an optional Parquet and DuckDB reader that produces identical state, and an atomic warm cache, all over a legacy MySQL store kept read-only.</li>
+<li><strong>Correctness.</strong> A written calculation spec is the authority for P&amp;L and fees, checked by an independent Decimal reference calculator, plus golden cases, QuantLib cross-checks and mutation tests. Every run is stamped with the engine version and input hashes.</li>
+</ul></article>
+<article><div class="jh"><h3>Middlesex University <span>/ UK Recruitment &amp; Outreach Coordinator</span></h3><p class="mono">Jun 2025 – present · London</p>
+</div><p class="note">Full-time since April 2026; joined June 2025 as Outreach Contractor and Workshop Lead.</p>
+<ul>
+<li>Built the reporting chain behind the team’s regular reporting pack. Raw exports are found by config, every data problem gets a finding code that appears in the pack, and one set of canonical tables feeds the deck, offline dashboard, staging workbook and quarterly Word draft. Each bundle carries a manifest of input, output and code hashes, and a doctor command names any file changed since the build.</li>
+<li>Replacing the hand-typed activity workbook with a SharePoint List and a Python sync engine over Microsoft Graph. It writes computed fields back under a per-item ETag, so a colleague’s newer edit is skipped and reported, and exports the old workbook format exactly, so the reporting chain and the rota dashboard keep running.</li>
+<li>CI compares a synthetic golden build cell by cell, and a mutation script re-inserts real past bugs and expects a red test. I also plan and deliver talks, workshops and campus events.</li>
+</ul></article>
+<article><div class="jh"><h3>Independent R&amp;D <span>/ Development pipeline and personal tooling</span></h3><p class="mono">Nov 2025 – present</p>
+</div><p class="note">Evenings and weekends. The systems on page 2 come from this work too.</p>
+<ul>
+<li>A pipeline that takes a task from an issue, a review finding or my phone to a merged pull request. Each task runs in its own git worktree, test results are tied to the commit SHA, and a merge gate written in plain Python checks the exact commit before it merges.</li>
+<li>Wrote an executable Python model of the merge process and an exhaustive checker that walks all 641,327 reachable states, checking that the model permits no illegal merge.</li>
+</ul></article>
+<footer><span class="sq"><i></i><i></i><i></i></span><span>CRISTIAN TCACI · CV/2026</span><span>1 / 3</span></footer>
+</div>
+<div class="page" style="--tab:var(--green)">
+<p class="side"><span>// EXPERIENCE · SYSTEMS</span></p>
+<h2 style="--dot:var(--cyan)"><i>02</i> <b>//</b> Experience, continued</h2>
+<article><div class="jh"><h3>DeliveraSoft <span>/ DevOps Engineer &amp; Full-Stack Developer (Freelance)</span></h3><p class="mono">Mar 2025 – present · remote</p>
+</div>
+<ul>
+<li>Two-person team. I work directly with small-business clients on automation, data cleaning, landing pages and fixes, usually starting from a loose brief.</li>
+</ul></article>
+<article><div class="jh"><h3>GE Digital <span>/ Software Engineer Intern</span></h3><p class="mono">Jun 2023 – Sep 2024 · Cambridge</p>
+</div>
+<ul>
+<li>Started on the Smallworld product: fixed hard-to-reproduce bugs in a large legacy Magik codebase, improved database access to make upgrades smoother, added MUnit tests and wrote up known pitfalls for new developers. Received a GE Spotlight Award, “Deliver with Focus”, for my part in the team’s December 2023 release.</li>
+<li>Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines, using Nmap, Bash and Groovy, over months of research, trials, implementation and adjustment. Each fresh deployment’s open ports are checked against a per-product allow-list, and an unexpected port fails the build. Telling ephemeral-port noise from real exposure was most of the work, done with DevOps engineers and security architects.</li>
+</ul></article>
+<h2 style="--dot:var(--green)"><i>03</i> <b>//</b> Selected systems</h2>
+<article class="sys"><p class="tag" style="--dot:var(--cyan)">Product / local-first work platform</p><h3>Taskdeck</h3><p class="mono">.NET 8 · Vue 3 · SQLite · MCP · v0.3.1 beta · the hub my other tools plug into</p><p>Notes from the app, the editor extension and MCP clients all enter through one intake service; an architecture test fails if any other code builds a capture. A client can send an operation id with a capture, stored with a digest of the request, so a retried call from my phone lands once and the same id with a different body is rejected. In-app chat runs on my own tool-calling loop, and anything it wants to change becomes a proposal. Approving one pins its revision and applying it runs under an idempotency key. Built since v0.3.1 and not released yet: a key that lets an agent change a board without a proposal. Those changes are recorded, and most can be undone until a later change touches the same fields.</p></article><div class="two">
+<article class="sys"><p class="tag" style="--dot:var(--magenta)">Security / browser extension</p><h3>Heedline</h3><p class="mono">TypeScript · Chrome MV3 · pre-alpha</p><p>First called NavSentinel. Scores clicks for signs of deception before they navigate. A main-world script patches window.open and form submission; an isolated-world controller weighs about a dozen signals, such as viewport coverage, invisible-but-clickable layers and retargeting between pointerdown and click. A script in the page cannot replace location.assign, so the service worker rolls back cross-site script redirects after commit, under eight explicit conditions. A May 2026 test raised one false alarm across the 138 Tranco top-200 sites that loaded.</p></article>
+<article class="sys"><p class="tag" style="--dot:var(--yellow)">Creative / local GPU pipeline</p><h3>Local Asset Studio</h3><p class="mono">Python · ComfyUI · Windows on ROCm · 16 GB GPU</p><p>Image, video and 3D generation on one GPU shared with a local LLM. Large jobs were failing, and GPU memory was not the cause: Windows refuses allocations once committed memory reaches RAM plus page file. With the memory check switched on, a large job is refused unless 32 GiB of that is free. Two launcher flags took one route from 17.7 s to about 1 s per step. In September 2026 a fix cut the memory spill when decoding SDXL images from 3.7 GB to under 0.2 GB. Results go to Krita and Godot, and Blender scripts build some of the props.</p></article>
+</div>
+<article class="sys"><p class="tag" style="--dot:var(--green)">Research / simulated trading</p><h3>Open Trading Lab</h3><p class="mono">Python · runs offline · private code</p><p>My own independent research into one question: which decisions improve when a trader gets a better tool, a different model or more practice? Rules and language models trade on invented prices. Cheap rules are tested first, and every choice can be replayed. Simulation only: no broker, no real orders, and no claim about future performance. I plan to use it for my work at Metricalgo; so far it stands alone.</p></article><p class="line"><b>Also shipped</b> developer-lens (GitHub history review under a written data charter) · Alibi (offline puzzle app; a solver checks for one answer where the puzzle family allows it) · WealthLens (sourced charts on UK wealth inequality) · estate-atlas (architecture kept as data and checked against git) · charter-replay (compares two versions of a safety rule).</p><p class="line"><b>Main tools</b> C# and .NET, Python, TypeScript, JavaScript, Vue, React, SQL, SQLite, MySQL, Git, GitHub Actions; Windows and Linux.</p><div class="two last"><div>
+<h2 style="--dot:var(--magenta)"><i>04</i> <b>//</b> Education &amp; research</h2><p><strong>Middlesex University</strong>: BSc (Hons) Computer Science with Industrial Placement, <strong>First Class Honours</strong>, 2025.</p><p><strong class="u">“Navigating the N-Person Prisoners’ Dilemma: From the Tragic Valley to the Collaborative Hill”</strong>, Tcaci and Huyck, <em>Artificial Intelligence XLII</em> (SGAI-AI 2025), Springer. Lead author; I presented it at the conference.</p>
+</div><div>
+<h2 style="--dot:var(--cyan)"><i>05</i> <b>//</b> Also</h2>
+<ul>
+<li>GE Spotlight Award, “Deliver with Focus” (2023)</li>
+<li>Public Speaking Diploma, Level 1 (SPEAKup)</li>
+<li>Student Voice Leader and Ambassador (Nov 2023 – Jun 2025)</li>
+<li>English and Italian (fluent), Romanian (native)</li>
+</ul>
+</div>
+</div>
+<footer><span class="sq"><i></i><i></i><i></i></span><span>CRISTIAN TCACI · CV/2026</span><span>2 / 3</span></footer>
+</div>
+<div class="page" style="--tab:var(--cyan)">
+<p class="side"><span>// SYSTEMS IN DEPTH</span></p>
+<h2 style="--dot:var(--yellow)"><i>06</i> <b>//</b> Systems in depth</h2><p>How data moves through the systems above, end to end. Dashed boxes are stores; magenta marks the step that enforces a rule, with the failure it stops.</p>
+<section class="flow"><h3 class="tag" style="--dot:var(--yellow)">Metricalgo · assistant question</h3>
+<ol class="">
+<li class="box "><strong>Request</strong><span>React assistant, research desk</span></li>
+<li class="edge"><span>opt-in</span></li>
+<li class="box rule"><strong>Rollout gate</strong><span>denies before any model call</span></li>
+<li class="edge"><span>summary</span></li>
+<li class="box "><strong>Chat lifecycle</strong><span>credit reserved, SSE stream</span></li>
+<li class="edge"><span>per call</span></li>
+<li class="box rule"><strong>Tool loop</strong><span>rejects bad arguments; wraps tool output</span></li>
+<li class="edge"><span>scoped</span></li>
+<li class="box store"><strong>Data</strong><span>platform DB; only results the user can see</span></li>
+</ol><p class="cap">Tool output is stripped of provider role markers, escaped and wrapped before it re-enters the model, and admin tools re-check the role against the database at execution time.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--green)">Middlesex · activity data to reporting pack</h3>
+<ol class="">
+<li class="box store"><strong>SharePoint List</strong><span>entered by the team</span></li>
+<li class="edge"><span>Graph</span></li>
+<li class="box rule"><strong>Sync engine</strong><span>skips a row a person edited since the pull</span></li>
+<li class="edge"><span>exact</span></li>
+<li class="box store"><strong>Workbook + snapshot</strong><span>old format, parquet journal</span></li>
+<li class="edge"><span>findings</span></li>
+<li class="box "><strong>Canonical tables</strong><span>one source for every output</span></li>
+<li class="edge"><span>rendered</span></li>
+<li class="box "><strong>Bundle + manifest</strong><span>deck, dashboard, Word; hashes</span></li>
+</ol><p class="cap">Other exports join at the findings step. A doctor command names any file changed since the build.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--cyan)">Taskdeck · capture to applied change</h3>
+<ol class="">
+<li class="box "><strong>Sources</strong><span>web, VS Code, MCP clients</span></li>
+<li class="edge"><span>op id</span></li>
+<li class="box rule"><strong>Intake service</strong><span>refuses a reused key with a different body</span></li>
+<li class="edge"><span>queued</span></li>
+<li class="box store"><strong>Capture</strong><span>three separate state axes</span></li>
+<li class="edge"><span>text</span></li>
+<li class="box "><strong>Triage + chat</strong><span>tool loop; quota and kill switch</span></li>
+</ol>
+<ol class="cont">
+<li class="edge"><span>tool calls</span></li>
+<li class="box "><strong>Proposal</strong><span>keyed operations, source quotes</span></li>
+<li class="edge"><span>pinned</span></li>
+<li class="box rule"><strong>Approve, apply</strong><span>409 if the proposal changed after review</span></li>
+<li class="edge"><span>same txn</span></li>
+<li class="box store"><strong>Audit + feed</strong><span>actor via key; rowid order</span></li>
+<li class="edge"><span>events</span></li>
+<li class="box "><strong>Consumers</strong><span>signed webhooks; my console checks the signature</span></li>
+</ol><p class="cap">A capture keeps three states apart: what I decided about it, how processing went, and what was done with it.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--magenta)">Development pipeline · issue to merge</h3>
+<ol class="">
+<li class="box "><strong>Intake</strong><span>issues, review findings, phone requests</span></li>
+<li class="edge"><span>routed</span></li>
+<li class="box "><strong>Worktree</strong><span>one isolated copy per task</span></li>
+<li class="edge"><span>SHA</span></li>
+<li class="box "><strong>Proof</strong><span>status bound to the exact commit</span></li>
+<li class="edge"><span>ready</span></li>
+<li class="box rule"><strong>Merge gate</strong><span>refuses a red check or a stale SHA</span></li>
+<li class="edge"><span>merged</span></li>
+<li class="box "><strong>Main</strong><span>only what passed</span></li>
+</ol><p class="cap">A separate executable model of the merge process: all 641,327 reachable states checked, 23 of 23 seeded defects caught.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--magenta)">Heedline · one click</h3>
+<ol class="">
+<li class="box "><strong>Page</strong><span>trusted click or page script</span></li>
+<li class="edge"><span>capture</span></li>
+<li class="box "><strong>Main-world guard</strong><span>window.open, submit, clipboard</span></li>
+<li class="edge"><span>port</span></li>
+<li class="box "><strong>Controller</strong><span>isolated world, click context</span></li>
+<li class="edge"><span>signals</span></li>
+<li class="box rule"><strong>Scoring</strong><span>blocks a covered or retargeted click</span></li>
+<li class="edge"><span>verdict</span></li>
+<li class="box "><strong>Service worker</strong><span>rollback, state in session storage</span></li>
+</ol><p class="cap">Signals are scored on gradients and escalate when several combine. On one test page, an overlay tuned to sit just under a threshold still scored.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--cyan)">Local Asset Studio · one generation job</h3>
+<ol class="">
+<li class="box "><strong>UI or MCP</strong><span>prepare, approve ticket, run</span></li>
+<li class="edge"><span>graph</span></li>
+<li class="box rule"><strong>Admission</strong><span>when switched on, refuses a large job if Windows memory is short</span></li>
+<li class="edge"><span>intent</span></li>
+<li class="box store"><strong>Job record</strong><span>uncertain if reply is lost</span></li>
+<li class="edge"><span>/prompt</span></li>
+<li class="box "><strong>ComfyUI backend</strong><span>separate checkout for Qwen-Image 2.1 and MOSS-Image</span></li>
+<li class="edge"><span>history</span></li>
+<li class="box "><strong>Outputs</strong><span>receipts; files for Krita and Godot</span></li>
+</ol><p class="cap">The local LLM loader takes the GPU through a lease; the studio stops its own idle backend and waits until the lease ends.</p></section>
+<section class="flow"><h3 class="tag" style="--dot:var(--green)">Open Trading Lab · one simulated decision</h3>
+<ol class="">
+<li class="box "><strong>Market</strong><span>invented prices</span></li>
+<li class="edge"><span>quote</span></li>
+<li class="box "><strong>Decision</strong><span>a rule or a language model</span></li>
+<li class="edge"><span>order</span></li>
+<li class="box "><strong>Fill</strong><span>at the next price, minus a fee</span></li>
+<li class="edge"><span>episode</span></li>
+<li class="box store"><strong>Record</strong><span>every choice, one episode per line</span></li>
+<li class="edge"><span>replay</span></li>
+<li class="box rule"><strong>Verifier</strong><span>rebuilds fills and scores; names the first bad step</span></li>
+</ol><p class="cap">The verifier needs only the record, never the rule or the model that made it.</p></section>
+<footer><span class="sq"><i></i><i></i><i></i></span><span>CRISTIAN TCACI · CV/2026</span><span>3 / 3</span></footer>
+</div>
+</main>
+</body></html>
