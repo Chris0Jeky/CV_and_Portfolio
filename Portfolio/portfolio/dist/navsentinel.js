@@ -81,27 +81,19 @@ window.NavSentinelFeature = function NavSentinelFeature() {
       gap: 10
     }
   }, /*#__PURE__*/React.createElement("a", {
-    className: "btn",
+    className: "btn btn-rouge",
     href: "https://chris0jeky.github.io/NavSentinel/",
     target: "_blank",
     rel: "noopener noreferrer",
     "data-pb-project": "navsentinel",
-    "data-pb-link": "site",
-    style: {
-      borderColor: 'var(--rouge)',
-      color: 'var(--rouge)'
-    }
+    "data-pb-link": "site"
   }, "\u25B7 See it catch a fake CAPTCHA"), /*#__PURE__*/React.createElement("a", {
-    className: "btn",
+    className: "btn btn-rouge",
     href: "https://github.com/Chris0Jeky/NavSentinel",
     target: "_blank",
     rel: "noopener noreferrer",
     "data-pb-project": "navsentinel",
-    "data-pb-link": "repo",
-    style: {
-      borderColor: 'var(--rouge)',
-      color: 'var(--rouge)'
-    }
+    "data-pb-link": "repo"
   }, "\u2197 Repo"))), /*#__PURE__*/React.createElement(CDSDemo, null)), /*#__PURE__*/React.createElement(Fold, {
     title: "Heedline, in six notes"
   }, /*#__PURE__*/React.createElement("div", {

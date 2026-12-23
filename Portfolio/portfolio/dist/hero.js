@@ -242,6 +242,8 @@ function ProposalCard(_ref2) {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: '10px 12px',
       background: 'var(--paper-3)'
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -261,7 +263,8 @@ function ProposalCard(_ref2) {
   }, "\u2717 withdrawn \xB7 try again?")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
-      gap: 8
+      gap: 8,
+      whiteSpace: 'nowrap'
     }
   }, /*#__PURE__*/React.createElement("button", {
     className: "btn",
@@ -278,8 +281,9 @@ function ProposalCard(_ref2) {
     style: {
       padding: '6px 12px',
       fontSize: 11,
-      background: state === 'accepted' ? 'var(--rouge)' : 'transparent',
-      color: state === 'accepted' ? 'var(--paper)' : 'var(--rouge)'
+      '--tint': 'color-mix(in srgb, var(--rouge) 80%, var(--ink))',
+      background: state === 'accepted' ? 'var(--rouge)' : undefined,
+      color: state === 'accepted' ? 'var(--paper)' : undefined
     },
     onClick: function onClick() {
       return setState('accepted');

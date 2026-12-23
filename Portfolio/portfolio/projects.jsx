@@ -396,7 +396,7 @@ function TaskdeckFeature() {
           </div>
           <div style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <a className="btn" href="https://github.com/Chris0Jeky/Taskdeck-Releases/releases/latest" target="_blank" rel="noopener" data-pb-project="taskdeck" data-pb-link="site"
-            style={{ borderColor: 'var(--forest)', color: 'var(--forest)' }}>↗ Download for Windows</a>
+            style={{ '--tint': 'var(--forest)' }}>↗ Download for Windows</a>
             <a className="btn" href="#contact">▷ Beta interest</a>
           </div>
         </div>
@@ -707,7 +707,7 @@ function IPDFeature() {
           </div>
           <div style={{ marginTop: 16 }}>
             <a className="btn" href="https://github.com/Chris0Jeky/N-person-prisoners-dilemma-simulation" target="_blank" rel="noopener" data-pb-project="npdl" data-pb-link="repo"
-            style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}>↗ NPDL repo</a>
+            style={{ '--tint': 'color-mix(in srgb, var(--gold) 65%, var(--ink))' }}>↗ NPDL repo</a>
           </div>
         </div>
 
@@ -751,15 +751,13 @@ function IPDFeature() {
             <div style={{ margin: '10px 0 6px', color: 'var(--term-dim)' }}>Initial defectors {(defectorRatio * 100).toFixed(0)}%</div>
             <input type="range" aria-label="Initial defectors" aria-valuetext={`${(defectorRatio * 100).toFixed(0)}%`} min="0" max="100" value={defectorRatio * 100} onChange={(e) => setDefectorRatio(+e.target.value / 100)} />
             <button className="btn" style={{
-              marginTop: 12, background: 'transparent',
-              borderColor: 'var(--term-amber)', color: 'var(--term-amber)',
+              marginTop: 12, '--tint': 'var(--term-amber)', '--on-tint': 'var(--ink)',
               fontSize: 10, padding: '6px 12px'
             }} onClick={() => setRunning((r) => !r)}>
               {running ? '⏸ pause' : '▷ run'}
             </button>
             <button className="btn" style={{
-              marginTop: 12, marginLeft: 8, background: 'transparent',
-              borderColor: 'var(--term-dim)', color: 'var(--term-dim)',
+              marginTop: 12, marginLeft: 8, '--tint': 'var(--term-dim)', '--on-tint': 'var(--ink)',
               fontSize: 10, padding: '6px 12px'
             }} onClick={() => {setGrid(initAgents(n, defectorRatio));setRound(0);}}>
               ↺ reset
