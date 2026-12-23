@@ -14,3 +14,12 @@ test('no portfolio component links to the Taskdeck source repository', () => {
     assert.doesNotMatch(code, /github\.com\/Chris0Jeky\/Taskdeck(?![\w-])/, name);
   }
 });
+
+test('each contact row links to the address it shows', () => {
+  const code = readFileSync(new URL('contact.jsx', dir), 'utf8');
+  const rows = [...code.matchAll(/<ContactRow label="([^"]+)" value="([^"]+)" href="([^"]+)"/g)];
+  assert.equal(rows.length, code.match(/<ContactRow /g).length);
+  assert.ok(rows.some(([, label]) => label === 'LinkedIn'));
+  for (const [, label, value, href] of rows) assert.ok(`${href}/`.startsWith(`https://${value}/`), `${label}: ${href}`);
+  assert.match(code, /<a href=\{href\} target="_blank" rel="noopener noreferrer"/);
+});
