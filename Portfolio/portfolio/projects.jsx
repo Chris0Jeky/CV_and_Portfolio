@@ -76,8 +76,8 @@ const CATALOG = [
   desc: 'A 2D swarm simulation built on a Structure-of-Arrays data layout and an allocation-free hot path. The target is 50k–100k interactive agents at 60 FPS, and it is not there yet. Deterministic, seeded, reproducible. Ships with ten browser demos, from Boids, ant colonies and Vicsek phase transitions to fireflies, Turing patterns and phantom traffic jams. The bridge between NPDL theory and watching it happen.' },
 { num: '029', name: 'EduHub', cat: 'edtech · fullstack · coursework', stack: 'Vue · Node · MongoDB',
   desc: 'University coursework: an after-school lessons shop with a Vue 2 frontend and a Node/Express API over MongoDB. The frontend is still online; the API behind it is switched off.' },
-{ num: '028', name: 'AI Data Analytics Suite', cat: 'ml · dual model', stack: 'Python · LSTM · Random Forest',
-  desc: 'Dual-model: student performance prediction (Random Forest, 98% R²) and fake-news detection (LSTM, 99.9% accuracy). The percentages are real. My faith in the second number, in production, is calibrated accordingly.' },
+{ num: '028', name: 'AI Data Analytics Suite', cat: 'ml · dual model', stack: 'Python · PyTorch · scikit-learn',
+  desc: 'Team coursework, two models. A random forest predicts exam scores from messy data (R² 0.68), and an LSTM tells fake news from real: 99.99% accurate in its best recorded run, 97.4% in another. Nearly every real article in that dataset names Reuters in its first line, so my faith in the second model is calibrated accordingly.' },
 { num: '027', name: 'Java ML Classifiers (from scratch)', cat: 'ml · educational', stack: 'Java · no libraries',
   desc: '15+ machine-learning classifiers — k-NN, SVM, MLP, the lot — implemented from scratch in pure Java for digit recognition. The kind of project you do once so you never wonder how it works again.' },
 { num: '026', name: 'Celestial Siege', cat: 'game · realtime · multiplayer', stack: 'C++17 · HTML5 Canvas · WebSocket',
@@ -325,8 +325,9 @@ function TaskdeckFeature() {
             <strong>Capture → Triage → Review → Apply</strong>:{' '}
             you paste anything (an email, a voice-note transcript, a checklist dump),
             it generates a structured <em>proposal diff</em> of what would change on
-            your board, and <strong>nothing actually changes</strong> until you click
-            "apply." No silent mutations, no surprise cards, no autopilot.
+            your board, and <strong>the change waits</strong> until you click
+            "apply." The one exception is yours to make: give an agent a key that changes
+            boards directly, and each of its changes is recorded and can be undone.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             Backend is .NET 8 ASP.NET Core + EF Core + SQLite, structured as a strict
@@ -675,7 +676,7 @@ function IPDFeature() {
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <span className="stamp" style={{ color: 'var(--gold)' }}>Springer 2025</span>
-            {['Python', 'NumPy', 'NetworkX', 'Plotly Dash', 'Game Theory', 'MARL'].map((s) =>
+            {['Python', 'NumPy', 'Pandas', 'Matplotlib', 'Plotly Dash', 'NetworkX', 'Game Theory', 'MARL'].map((s) =>
             <span key={s} style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px', border: '1px solid var(--rule)' }}>{s}</span>
             )}
           </div>

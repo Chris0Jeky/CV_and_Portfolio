@@ -8,9 +8,9 @@ const LEDGER = [
     yours: 'Moving, renaming or deleting any of those files. It does none of that.' },
   { name: 'Taskdeck', kind: 'task board · beta', href: '#feature-taskdeck',
     does: 'Turns a pasted email or a loose note into a drafted change to your board.',
-    yours: 'Pressing apply. Until then the draft changes nothing.' },
+    yours: 'Approving it. Drafts wait for you, unless you give an agent a key to change boards directly.' },
   { name: 'Heedline', kind: 'browser guard · pre-alpha', href: '#tool-heedline',
-    does: 'Scores clicks and password forms as they happen, and can stop a risky one with its reasons shown.',
+    does: 'Scores clicks and password forms as they happen. It can stop a risky click, usually asks about a risky password form, and shows its reasons.',
     yours: 'What happens next, when it asks: cancel, go on once, or trust the site.' },
   { name: 'Local Asset Studio', kind: 'pictures and 3D · personal', href: '#tool-studio',
     does: 'Makes pictures on my own GPU and keeps the recipe beside each one.',
@@ -83,7 +83,7 @@ window.CommonThread = function CommonThread() {
             </p>
             <p>
               Measuring helped too. Two launcher settings took one route from 17.7 s to about 1 s
-              per step, and SDXL decode spill fell from 3.7 GB to under 0.2 GB.
+              per step, and SDXL decode spill fell from 3.7 GB to under 0.2 GB in September 2026.
             </p>
           </Plate>
 

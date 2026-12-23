@@ -81,6 +81,20 @@ async function chart() {
     }
     place(card, m.x, m.y, m.r);
   }
+  /** Where a harbour leads: the live page if it has one, its source, and its entry under "What the fleet built". */
+  function ways(p) {
+    const entry = document.querySelector(`#ports [data-port="${p.id}"]`), page = entry?.querySelector("h3 a").href, list = make("ul");
+    const way = (text, href) => {
+      const li = make("li"), a = make("a", text); a.href = href;
+      if (!href.startsWith("#")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      li.append(a); list.append(li);
+    };
+    if (page && new URL(page).hostname !== "github.com") way(`Open ${p.name}`, page);
+    if (PLACES[p.id]) way("Source on GitHub", "https://github.com/Chris0Jeky/" + p.id);
+    if (entry) way("More about it below", "#" + entry.id);
+    else if (!PLACES[p.id]) way("See what the fleet built", "#harbours");
+    return list;
+  }
   function port(id, button, keyed) {
     const was = button.getAttribute("aria-expanded") === "true";
     shut(); art.pick(-1);
@@ -88,8 +102,7 @@ async function chart() {
     const p = fleet.ports[id], q = art.ports[id];
     pinned = "port"; opener = button; button.setAttribute("aria-expanded", "true");
     card.replaceChildren(make("b", p.name), make("span", PLACES[p.id] || "Every other public repository, from research code to this site."), make("span", `${number(counts[id])} merged by ${date(Math.min(at, art.last))}`));
-    if (PLACES[p.id]) { const a = make("a", "Open it on GitHub"); a.target = "_blank"; a.rel = "noopener noreferrer"; a.href = "https://github.com/Chris0Jeky/" + p.id; card.append(a); }
-    card.append(closer()); card.classList.add("pinned"); card.hidden = false;
+    card.append(ways(p), closer()); card.classList.add("pinned"); card.hidden = false;
     speak(); place(card, q.tx, q.ty, q.R);
     if (keyed) card.querySelector("a, button").focus({preventScroll: true});
   }
