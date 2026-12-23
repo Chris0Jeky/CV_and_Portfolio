@@ -842,7 +842,10 @@ function TaskdeckFeature() {
   }, "\u2197 Download for Windows"), /*#__PURE__*/React.createElement("a", {
     className: "btn",
     href: "#contact"
-  }, "\u25B7 Beta interest"))), /*#__PURE__*/React.createElement(TaskdeckMock, null)), /*#__PURE__*/React.createElement("div", {
+  }, "\u25B7 Beta interest"))), /*#__PURE__*/React.createElement("div", {
+    id: "taskdeck-board",
+    className: "feature-anchor"
+  }, /*#__PURE__*/React.createElement(TaskdeckMock, null))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32
     }

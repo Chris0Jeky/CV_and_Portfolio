@@ -1,29 +1,34 @@
 /* global React, SectionHeader */
 
-// One rule, seven tools: a ledger of who does what, then a closer look at four of them.
+// One rule, seven tools: a line of proof for each and something to open, then a closer look at four things.
 // The layout lives in portfolio.html (.ledger and .plate), because it changes shape on a phone.
+// Each line is backed by the project's public README, source or live page; Taskdeck's by its section of this page.
+// Check it there before changing a word.
 const LEDGER = [
-  { name: 'Loomward', kind: 'file memory · prototype', href: '#tool-loomward',
-    does: 'Maps the folders you grant it: what a file seems to belong to, where it lives, and what it could not read.',
-    yours: 'Moving, renaming or deleting any of those files. It does none of that.' },
+  { name: 'Loomward', kind: 'file map · prototype', href: '#tool-loomward',
+    proof: 'Maps the folders you pick and marks what it could not read, instead of guessing. It does not move, rename or delete your files.',
+    open: { label: 'Try a sketch of it', href: '../loomward/' } },
   { name: 'Taskdeck', kind: 'task board · beta', href: '#feature-taskdeck',
-    does: 'Turns a pasted email or a loose note into a drafted change to your board.',
-    yours: 'Approving it. The draft waits for you.' },
+    proof: 'Turns a pasted email or a loose note into a drafted change to your board. The draft waits until you click apply.',
+    open: { label: 'See a sample board', href: '#taskdeck-board' } },
   { name: 'Heedline', kind: 'browser guard · pre-alpha', href: '#tool-heedline',
-    does: 'Scores clicks and password forms as they happen. It can stop a risky click, usually asks about a risky password form, and shows its reasons.',
-    yours: 'What happens next, when it asks: cancel, go on once, or trust the site.' },
+    proof: 'Can stop a risky click, usually asks about a risky password form, and gives its reasons. It makes no network calls.',
+    open: { label: 'See its fake CAPTCHA warning', href: 'https://chris0jeky.github.io/NavSentinel/', pb: 'navsentinel' } },
   { name: 'Local Asset Studio', kind: 'pictures and 3D · personal', href: '#tool-studio',
-    does: 'Makes pictures on my own GPU and keeps the recipe beside each one.',
-    yours: 'Whether a picture is any good. An agent’s opinion does not count as a yes.' },
-  { name: 'Alibi', kind: 'puzzle cabinet · live', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/', external: true,
-    does: 'Sets the puzzle and, if you ask for a hint, explains the deduction.',
-    yours: 'The move.' },
-  { name: 'Focus', kind: 'daily screen · private',
-    does: 'Shows me one task I have already chosen.',
-    yours: 'What comes next. It reorders nothing by itself.' },
-  { name: 'The console', kind: 'agent watch · private',
-    does: 'Shows what my coding agents are doing, and can stop them.',
-    yours: 'Merging, deleting and deploying. It has no button for any of them.' },
+    proof: 'Saves the recipe behind each picture it makes. An agent can inspect a picture, but only a person can accept it.',
+    open: { label: 'See a picture and its recipe', href: '../lanternkeeper/' } },
+  { name: 'Alibi', kind: 'puzzle cabinet · live',
+    proof: 'Hints never read the stored answer. Only a separate reveal does, and it places nothing until you confirm.',
+    open: { label: 'Play a case', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/' } },
+];
+
+const AGENT_LEDGER = [
+  { name: 'agent-harness', kind: 'the rules · open source', href: '#feature-workshop',
+    proof: 'Sets how much checking a change needs before it goes in. The more a mistake could cost, the more it asks for.',
+    open: { label: 'Try to beat its merge rules', href: '../gate/' } },
+  { name: 'estate-atlas', kind: 'the map · open source', href: '#feature-workshop',
+    proof: 'Checks an architecture map against the code in git. If a file or passage the map points to is gone, the check fails.',
+    open: { label: 'Open an example map', href: 'https://chris0jeky.github.io/estate-atlas/example/shop-atlas.html' } },
 ];
 
 window.CommonThread = function CommonThread() {
@@ -35,22 +40,20 @@ window.CommonThread = function CommonThread() {
         <div className="thread-lead">
           <p className="pull-quote">Show the evidence. Leave the decision to a person.</p>
           <p>
-            I build tools for very different jobs: files, task boards, browsers, pictures, puzzles.
-            They share that one rule. Heedline bends it: a hijacked click cannot wait for an answer,
-            so it may stop one first and then say why.
+            Files, task boards, browsers, pictures, puzzles: five different jobs, one rule. These tools
+            run locally, show their working and leave the last word to a person. Heedline bends
+            it: a hijacked click cannot wait, so it may stop one first and then say why.
           </p>
         </div>
 
-        <Fold title="What each tool does, and what it leaves to you">
         <div className="ledger">
-          <div className="ledger-head" aria-hidden="true">
-            <span className="label">The tool</span>
-            <span className="label">does this by itself</span>
-            <span className="label">leaves this to you</span>
-          </div>
           {LEDGER.map((t) => <LedgerRow key={t.name} {...t} />)}
+          <p className="ledger-turn">
+            Two more are for the work itself. Coding agents do much of the typing, and can merge many
+            changes without asking me, so a change goes in on checks that ran, not on an agent’s word.
+          </p>
+          {AGENT_LEDGER.map((t) => <LedgerRow key={t.name} {...t} />)}
         </div>
-        </Fold>
         <p className="label thread-sub">Three of them up close, and the agents that help build them</p>
 
         <Plate id="tool-loomward" shape="wide" num="050" name="Loomward" tone="var(--teal)"
@@ -100,7 +103,7 @@ window.CommonThread = function CommonThread() {
               phone: 'images/tools/heedline-prompt-phone.webp', pw: 684, ph: 1088,
               alt: 'Heedline’s prompt, “Credential submit blocked”: risk score 100, six reasons such as “Form submits to a different host than the page”, and buttons to cancel, proceed once or trust the site.' }}
             caption="A made-up login page from its own test gym."
-            links={[{ label: 'See it catch a fake CAPTCHA', href: 'https://chris0jeky.github.io/NavSentinel/', pb: 'navsentinel', kind: 'site' },
+            links={[{ label: 'See its fake CAPTCHA warning', href: 'https://chris0jeky.github.io/NavSentinel/', pb: 'navsentinel', kind: 'site' },
               { label: 'How the scoring works', href: '#feature-heedline' },
               { label: 'Repo', href: 'https://github.com/Chris0Jeky/NavSentinel', pb: 'navsentinel' }]}>
             <p>
@@ -133,22 +136,19 @@ window.CommonThread = function CommonThread() {
   );
 };
 
-function LedgerRow({ name, kind, href, external, does, yours }) {
+function LedgerRow({ name, kind, href, proof, open }) {
+  const away = open.href.startsWith('https:');
   return (
     <div className="ledger-row">
       <div className="ledger-tool">
-        <h3>
-          {href ? (
-            <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer',
-              'aria-label': `${name} (opens in a new tab)` } : {})}>{name}</a>
-          ) : name}
-        </h3>
+        <h3>{href ? <a href={href}>{name}</a> : name}</h3>
         <div className="label">{kind}</div>
       </div>
-      <dl>
-        <div><dt className="label">By itself</dt><dd>{does}</dd></div>
-        <div className="ledger-yours"><dt className="label">Yours</dt><dd>{yours}</dd></div>
-      </dl>
+      <p>{proof}</p>
+      <a className="ledger-open" href={open.href}
+        {...(away ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${name}: ${open.label} (opens in a new tab)` } : {})}
+        {...(open.pb ? { 'data-pb-project': open.pb, 'data-pb-link': 'site' } : {})}>
+        {away ? '↗' : '→'} {open.label}</a>
     </div>
   );
 }
