@@ -39,7 +39,8 @@ CV (professional resume):
   CV/cv.html                        ← Standard CV; jobs on both CVs keep the same words
   CV/cv-tabloid.html                ← Retired: sends the reader to cv.html
   CV/cv-academic.html               ← Academic variant
-  CV/style.css                      ← Both CVs: phone, desk and two A4 pages
+  CV/cv-in-depth.html, in-depth.css ← Longer CV with diagrams, three A4 pages, its own look
+  CV/style.css                      ← Standard and academic CV: phone, desk and two A4 pages
 
 ENTRY:
   index.html                        ← Front page: one person, a fleet of agents (sea chart of pull requests)
@@ -116,12 +117,15 @@ The portfolio uses a dark premium aesthetic. Preserve these principles:
 The front page (`index.html`, `fleet/`) is the exception: an engraved sea chart with its own day and night
 palettes in `fleet/style.css`, set in Newsreader and IBM Plex Sans. Keep it as it is when applying the rules above.
 
+The longer CV (`CV/cv-in-depth.html`, `CV/in-depth.css`) is the second exception: four print colours on paper, set in
+Archivo and IBM Plex Mono.
+
 When adding new visual elements, derive colors and spacing from existing custom properties. Never introduce a new color palette.
 
 ## CDN dependency rules
 
 Current CDN dependencies (do not remove without replacement):
-- Google Fonts (Inter, Space Grotesk, Lato, Montserrat, Newsreader, IBM Plex Sans)
+- Google Fonts (Inter, Space Grotesk, Lato, Montserrat, Newsreader, IBM Plex Sans, IBM Plex Mono, Archivo)
 - Font Awesome 6.5.1
 - tsparticles
 - AOS (Animate On Scroll)
