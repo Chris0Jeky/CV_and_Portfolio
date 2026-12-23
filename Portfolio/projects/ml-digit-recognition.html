@@ -93,8 +93,8 @@
             <ul>
                 <li><strong>The vote barely wins.</strong> It beats a single nearest neighbour by about a tenth of a point, five or six digits in 5,620, and it has to train a neural network to do it.</li>
                 <li><strong>The simplest idea is hard to beat.</strong> The four nearest neighbour versions take places two to five, ahead of the neural network.</li>
-                <li><strong>An extra feature made things worse.</strong> Giving the support vector machine the distance to the average of each digit took it from 92.81% to 90.52%.</li>
-                <li><strong>Ten trees are not a steady forest.</strong> Its result moved by almost three points between runs, and in two of the three it did worse than one decision tree.</li>
+                <li><strong>More features made things worse.</strong> Giving the support vector machine the distance to the average of each digit took it from 92.81% to 90.52%.</li>
+                <li><strong>Ten trees are not a steady forest.</strong> Its result moved by almost three points between runs, and in two of the three it did worse than one decision tree. Its trees are also shallower, five levels against ten.</li>
             </ul>
         </section>
 
@@ -111,11 +111,11 @@
         <section class="content-section cta-section">
             <h2>Run It Yourself</h2>
             <p>It needs a Java development kit and nothing else. The digits are in the repository.</p>
-            <pre class="run-it" tabindex="0"><code>git clone https://github.com/Chris0Jeky/Java-ML-Classifiers-From-Scratch.git
+            <pre class="run-it" tabindex="0" role="region" aria-label="Commands to run the comparison"><code>git clone https://github.com/Chris0Jeky/Java-ML-Classifiers-From-Scratch.git
 cd Java-ML-Classifiers-From-Scratch
 javac -d out src/*.java
 java -cp out Main</code></pre>
-            <p>It prints the same ranking at the end.</p>
+            <p>It ends with a ranking of all twelve. The ones that start from random numbers can swap places with a neighbour.</p>
             <div class="cta-buttons">
                 <a href="https://github.com/Chris0Jeky/Java-ML-Classifiers-From-Scratch" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> View on GitHub</a>
                 <a href="../portfolio.html#contact" class="btn btn-secondary">Get In Touch</a>
