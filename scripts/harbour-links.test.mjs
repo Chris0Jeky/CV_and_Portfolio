@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-const html = read('index.html'), page = read('fleet/page.js'), { ports } = JSON.parse(read('fleet/fleet.json'));
+const html = read('index.html'), page = read('fleet/page.js'), { ports, towns } = JSON.parse(read('fleet/fleet.json'));
 const entries = new Map([...html.matchAll(/<li id="([^"]+)" data-port="([^"]+)">.*?<h3><a href="([^"]+)".*?<p class="go"><a href="([^"]+)"[^>]*>([^<]+)</g)].map(([, id, port, href, go, text]) => [port, { id, href, go, text }]));
 
 /** The links the shipped card builds for one harbour, as [text, address] pairs. */
@@ -88,6 +88,6 @@ test('every project card has something to open in one press, and what it opens o
 });
 
 test('a town outside the nine harbours has its own count', () => {
-  const more = page.match(/const more = \{([^}]*)\}/)[1];
-  for (const id of entries.keys()) if (!port(id)) assert.match(more, new RegExp(`${id}: \\d+`), id);
+  for (const id of entries.keys()) if (!port(id)) assert.ok(towns[id] > 0, id);
+  assert.match(page, /fleet\.towns\[id\]/);
 });
