@@ -4,49 +4,74 @@
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 /* global React, SectionHeader */
 
-// One rule, seven tools: a ledger of who does what, then a closer look at four of them.
+// One rule, seven tools: a line of proof for each and something to open, then a closer look at four things.
 // The layout lives in portfolio.html (.ledger and .plate), because it changes shape on a phone.
+// Each line is backed by the project's public README, source or live page; Taskdeck's by its section of this page.
+// Check it there before changing a word.
 var LEDGER = [{
   name: 'Loomward',
-  kind: 'file memory · prototype',
+  kind: 'file map · prototype',
   href: '#tool-loomward',
-  does: 'Maps the folders you grant it: what a file seems to belong to, where it lives, and what it could not read.',
-  yours: 'Moving, renaming or deleting any of those files. It does none of that.'
+  proof: 'Maps the folders you pick and marks what it could not read, instead of guessing. It does not move, rename or delete your files.',
+  open: {
+    label: 'Try a sketch of it',
+    href: '../loomward/'
+  }
 }, {
   name: 'Taskdeck',
   kind: 'task board · beta',
   href: '#feature-taskdeck',
-  does: 'Turns a pasted email or a loose note into a drafted change to your board.',
-  yours: 'Approving it. The draft waits for you.'
+  proof: 'Turns a pasted email or a loose note into a drafted change to your board. The draft waits until you click apply.',
+  open: {
+    label: 'See a sample board',
+    href: '#taskdeck-board'
+  }
 }, {
   name: 'Heedline',
   kind: 'browser guard · pre-alpha',
   href: '#tool-heedline',
-  does: 'Scores clicks and password forms as they happen. It can stop a risky click, usually asks about a risky password form, and shows its reasons.',
-  yours: 'What happens next, when it asks: cancel, go on once, or trust the site.'
+  proof: 'Can stop a risky click, usually asks about a risky password form, and gives its reasons. It makes no network calls.',
+  open: {
+    label: 'See it catch a fake CAPTCHA',
+    href: 'https://chris0jeky.github.io/NavSentinel/',
+    pb: 'navsentinel'
+  }
 }, {
   name: 'Local Asset Studio',
   kind: 'pictures and 3D · personal',
   href: '#tool-studio',
-  does: 'Makes pictures on my own GPU and keeps the recipe beside each one.',
-  yours: 'Whether a picture is any good. An agent’s opinion does not count as a yes.'
+  proof: 'Saves the recipe behind each picture it makes. An agent can inspect a picture, but only a person can accept it.',
+  open: {
+    label: 'See a picture and its recipe',
+    href: '../lanternkeeper/'
+  }
 }, {
   name: 'Alibi',
   kind: 'puzzle cabinet · live',
-  href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/',
-  external: true,
-  does: 'Sets the puzzle and, if you ask for a hint, explains the deduction.',
-  yours: 'The move.'
+  proof: 'A hint reasons from the clues and your board. It uses the stored answer only when you ask for a step and confirm it.',
+  open: {
+    label: 'Play a case',
+    href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/'
+  }
+}];
+var AGENT_LEDGER = [{
+  name: 'agent-harness',
+  kind: 'the rules · open source',
+  href: '#feature-workshop',
+  proof: 'Sets how much checking a change needs before it goes in. The more a mistake could cost, the more it asks for.',
+  open: {
+    label: 'Try to beat its merge rules',
+    href: '../gate/'
+  }
 }, {
-  name: 'Focus',
-  kind: 'daily screen · private',
-  does: 'Shows me one task I have already chosen.',
-  yours: 'What comes next. It reorders nothing by itself.'
-}, {
-  name: 'The console',
-  kind: 'agent watch · private',
-  does: 'Shows what my coding agents are doing, and can stop them.',
-  yours: 'Merging, deleting and deploying. It has no button for any of them.'
+  name: 'estate-atlas',
+  kind: 'the map · open source',
+  href: '#feature-workshop',
+  proof: 'Checks an architecture map against the code in git. If a file or passage the map points to is gone, the check fails.',
+  open: {
+    label: 'Open an example map',
+    href: 'https://chris0jeky.github.io/estate-atlas/example/shop-atlas.html'
+  }
 }];
 window.CommonThread = function CommonThread() {
   return /*#__PURE__*/React.createElement("section", {
@@ -65,24 +90,19 @@ window.CommonThread = function CommonThread() {
     className: "thread-lead"
   }, /*#__PURE__*/React.createElement("p", {
     className: "pull-quote"
-  }, "Show the evidence. Leave the decision to a person."), /*#__PURE__*/React.createElement("p", null, "I build tools for very different jobs: files, task boards, browsers, pictures, puzzles. They share that one rule. Heedline bends it: a hijacked click cannot wait for an answer, so it may stop one first and then say why.")), /*#__PURE__*/React.createElement(Fold, {
-    title: "What each tool does, and what it leaves to you"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, "Show the evidence. Leave the decision to a person."), /*#__PURE__*/React.createElement("p", null, "Files, task boards, browsers, pictures, puzzles: five different jobs, one rule. These tools run locally, show their working and leave the last word to a person. Heedline bends it: a hijacked click cannot wait, so it may stop one first and then say why.")), /*#__PURE__*/React.createElement("div", {
     className: "ledger"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "ledger-head",
-    "aria-hidden": "true"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "label"
-  }, "The tool"), /*#__PURE__*/React.createElement("span", {
-    className: "label"
-  }, "does this by itself"), /*#__PURE__*/React.createElement("span", {
-    className: "label"
-  }, "leaves this to you")), LEDGER.map(function (t) {
+  }, LEDGER.map(function (t) {
     return /*#__PURE__*/React.createElement(LedgerRow, _extends({
       key: t.name
     }, t));
-  }))), /*#__PURE__*/React.createElement("p", {
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "ledger-turn"
+  }, "Two more hold the work itself to it. Coding agents do much of the typing, and can merge many changes without asking me. A change goes in on checks that ran, not on an agent\u2019s word."), AGENT_LEDGER.map(function (t) {
+    return /*#__PURE__*/React.createElement(LedgerRow, _extends({
+      key: t.name
+    }, t));
+  })), /*#__PURE__*/React.createElement("p", {
     className: "label thread-sub"
   }, "Three of them up close, and the agents that help build them"), /*#__PURE__*/React.createElement(Plate, {
     id: "tool-loomward",
@@ -188,28 +208,28 @@ function LedgerRow(_ref) {
   var name = _ref.name,
     kind = _ref.kind,
     href = _ref.href,
-    external = _ref.external,
-    does = _ref.does,
-    yours = _ref.yours;
+    proof = _ref.proof,
+    open = _ref.open;
+  var away = open.href.startsWith('https:');
   return /*#__PURE__*/React.createElement("div", {
     className: "ledger-row"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ledger-tool"
-  }, /*#__PURE__*/React.createElement("h3", null, href ? /*#__PURE__*/React.createElement("a", _extends({
+  }, /*#__PURE__*/React.createElement("h3", null, href ? /*#__PURE__*/React.createElement("a", {
     href: href
-  }, external ? {
+  }, name) : name), /*#__PURE__*/React.createElement("div", {
+    className: "label"
+  }, kind)), /*#__PURE__*/React.createElement("p", null, proof), /*#__PURE__*/React.createElement("a", _extends({
+    className: "ledger-open",
+    href: open.href
+  }, away ? {
     target: '_blank',
     rel: 'noopener noreferrer',
-    'aria-label': "".concat(name, " (opens in a new tab)")
-  } : {}), name) : name), /*#__PURE__*/React.createElement("div", {
-    className: "label"
-  }, kind)), /*#__PURE__*/React.createElement("dl", null, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", {
-    className: "label"
-  }, "By itself"), /*#__PURE__*/React.createElement("dd", null, does)), /*#__PURE__*/React.createElement("div", {
-    className: "ledger-yours"
-  }, /*#__PURE__*/React.createElement("dt", {
-    className: "label"
-  }, "Yours"), /*#__PURE__*/React.createElement("dd", null, yours))));
+    'aria-label': "".concat(name, ": ").concat(open.label, " (opens in a new tab)")
+  } : {}, open.pb ? {
+    'data-pb-project': open.pb,
+    'data-pb-link': 'site'
+  } : {}), away ? '↗' : '→', " ", open.label));
 }
 function Plate(_ref2) {
   var id = _ref2.id,

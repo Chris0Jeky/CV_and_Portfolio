@@ -43,6 +43,7 @@ test('the shared script still dismisses a loader where there is one', () => {
 function section(name, { state, wide = false } = {}) {
   const context = {
     window: { matchMedia: () => ({ matches: wide, addEventListener() {}, removeEventListener() {} }) },
+    SectionHeader: 'header',
     React: {
       createElement: (type, props, ...children) => ({ type, props: props || {}, children }),
       useState: initial => [state ?? (typeof initial === 'function' ? initial() : initial), () => {}],
@@ -119,8 +120,23 @@ test('Taskdeck says the key for direct changes is built but not released', () =>
   assert.ok(projects.includes('Built since v0.3.1 and not released yet: a key that lets an agent change a board '
     + 'directly. Those changes are recorded, and most can be undone until a later change touches the same fields.'));
   const story = flat('portfolio/story.jsx');
-  assert.ok(story.includes("yours: 'Approving it. The draft waits for you.'"));
+  assert.ok(story.includes('The draft waits until you click apply.'));
   for (const text of [projects, story]) assert.doesNotMatch(text, /give an agent a key/);
+});
+
+test('the shared story gives all seven tools a proof and something to open, on a phone too', () => {
+  const page = ['projects', 'story', 'navsentinel'].map(name => read(`portfolio/${name}.jsx`)).join('\n');
+  const nodes = render({ type: section('story').window.CommonThread, props: {}, children: [] });
+  const rows = nodes.filter(node => node.props?.className === 'ledger-row');
+  assert.equal(rows.length, 7);
+  const opens = nodes.filter(node => node.props?.className === 'ledger-open').map(node => node.props.href);
+  assert.equal(new Set(opens).size, 7);
+  // Every link inside the page lands on something that exists.
+  for (const [, id] of read('portfolio/story.jsx').matchAll(/href: '#([\w-]+)'/g)) {
+    assert.ok(page.includes(`id="${id}"`), id);
+  }
+  const words = nodes.filter(node => typeof node === 'string').join(' ');
+  assert.doesNotMatch(words, /never act without/i, 'agents merge changes, so the page must not say they never act alone');
 });
 
 test('a folded block starts closed on a phone and open from 720px up', () => {
@@ -134,7 +150,7 @@ test('a folded block starts closed on a phone and open from 720px up', () => {
   const count = Object.fromEntries(['projects', 'wealthlens', 'navsentinel', 'experience', 'story', 'skills']
     .map(name => [name, read(`portfolio/${name}.jsx`).split('<Fold ').length - 1]));
   // Unfolded, these blocks make the page about 10,000 px longer on a phone.
-  assert.deepEqual(count, { projects: 6, wealthlens: 3, navsentinel: 2, experience: 1, story: 1, skills: 2 });
+  assert.deepEqual(count, { projects: 6, wealthlens: 3, navsentinel: 2, experience: 1, story: 0, skills: 2 });
   assert.match(read('portfolio.html'), /@media \(min-width: 720px\) \{ \.fold > summary,/);
 });
 

@@ -402,7 +402,7 @@ function TaskdeckFeature() {
         </div>
 
         {/* Visual: a simulated Taskdeck UI */}
-        <TaskdeckMock />
+        <div id="taskdeck-board" className="feature-anchor"><TaskdeckMock /></div>
       </div>
 
       {/* Golden Principles — repo invariants */}
