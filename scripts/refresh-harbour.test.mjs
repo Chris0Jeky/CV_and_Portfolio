@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { build, facts, finder, leaks, refresh, repositories, rewrite } from './refresh-harbour.mjs';
+import { ask, build, facts, finder, leaks, refresh, replace, repositories, rewrite } from './refresh-harbour.mjs';
 
 const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 const fleet = JSON.parse(read('fleet/fleet.json')), titles = JSON.parse(read('fleet/titles.json')), html = read('index.html');
@@ -54,8 +54,9 @@ test('a title that names a private repository is blank, and one left blank befor
 
 test('a private name is found however it is written', () => {
   const hides = finder(['secret-dock', 'QuietBay', 'olive']);
-  for (const text of ['secret-dock', 'fix SecretDock', 'a Secret dock note', 'secret_dock#12', 'quiet-bay', 'QUIETBAY', 'feat(olive): x', 'wire SecretDockClient', 'sync secretdocks', 'two olives', 'an OliveClient']) assert.ok(hides(text), text);
+  for (const text of ['secret-dock', 'fix SecretDock', 'a Secret dock note', 'secret_dock#12', 'quiet-bay', 'QUIETBAY', 'feat(olive): x', 'wire SecretDockClient', 'sync secretdocks', 'two olives', 'an OliveClient', 'Fix HTTPOliveClient', 'URLSecretDock']) assert.ok(hides(text), text);
   for (const text of ['secret', 'dock', 'Oliver', 'quiet days', '']) assert.ok(!hides(text), text);
+  assert.ok(finder(['HQTools'])('update hq-tools'));
   assert.equal(finder(['', '--'])('anything'), false);
 });
 
@@ -68,17 +69,18 @@ test('the last search counts everything private that would show', () => {
   for (const html of ['github.com/Chris0Jeky/Gone', 'https://chris0jeky.github.io/Gone/', '<li data-port="Gone">', 'the secret dock']) assert.equal(count({ html }), 1, html);
   assert.equal(count({}, { hidden: ['the-tug'] }), 1, 'the name on a harbour');
   assert.equal(count({ html: 'Dory' }, { open: ['Quay', 'Tug', 'Dory-Releases'], hidden: ['Dory'] }), 0, 'a public repository already carries the name');
+  assert.equal(count({ html: 'the secret-dock' }, { open: ['Quay', 'Tug', 'SecretDocker'] }), 1, 'a public name that only looks alike');
 });
 
 /** GitHub as the command would find it: `seen` holds each repository's [visibility, id] at the first look and at the second. */
-function github(seen, { title = 'Paint the hull', login = 'Chris0Jeky' } = {}) {
+function github(seen, { title = 'Paint the hull', login = 'Chris0Jeky', during = {} } = {}) {
   let looks = 0;
   const list = look => Object.entries(seen).map(([name, at]) => ({ name, id: (at[look] ?? at[0])[1], visibility: (at[look] ?? at[0])[0], isFork: false, owner: { login: 'Chris0Jeky' } }));
   return (query, { name } = {}) => {
     const pageInfo = { hasNextPage: false };
     if (query.includes('viewer')) return { viewer: { login, repositories: { nodes: list(looks++), pageInfo } } };
-    const nodes = [{ number: 1, title, createdAt: '2026-05-02T00:00:00Z', closedAt: '2026-05-02T01:00:00Z', mergedAt: '2026-05-02T01:00:00Z', additions: 1, deletions: 1, author: { login } }];
-    return { repository: { id: seen[name][0][1], visibility: 'PUBLIC', pullRequests: { nodes, pageInfo } } };
+    const nodes = [{ number: 1, title, createdAt: '2026-05-02T00:00:00Z', closedAt: '2026-05-02T00:30:00Z', mergedAt: '2026-05-02T00:30:00Z', additions: 1, deletions: 1, author: { login } }];
+    return { repository: { id: seen[name][0][1], visibility: 'PUBLIC', ...(name === 'Quay' && during), pullRequests: { nodes, pageInfo } } };
   };
 }
 const files = {
@@ -101,13 +103,16 @@ test('the command refuses, and names nothing, when something private would show'
     assert.doesNotMatch(error.message, /tug|quay|dock/i);
     return true;
   });
-  refuses(github({ ...calm, Quay: [['PUBLIC', 'b'], ['PRIVATE', 'b']] }), /stopped being public/);
-  refuses(github({ ...calm, Quay: [['PUBLIC', 'b'], ['PUBLIC', 'z']] }), /stopped being public/);
+  for (const [at, why] of [[['PRIVATE', 'b'], 'made private'], [['PUBLIC', 'z'], 'replaced by another']]) refuses(github({ ...calm, Quay: [['PUBLIC', 'b'], at] }), /public repositories changed/, {}, why);
+  refuses(github({ ...calm, Hold: [['PRIVATE', 'd']], SecretDock: [['PRIVATE', 'c'], ['PUBLIC', 'c']] }), /public repositories changed/);
+  refuses(github(calm, { during: { visibility: 'PRIVATE' } }), /stopped being public/);
+  refuses(github(calm, { during: { id: 'z' } }), /stopped being public/);
+  refuses(github(calm), /does not know/, { read: name => files[name] + (name === 'index.html' ? '<b data-fact="SecretDock">0</b>' : '') });
   refuses(github({ ...calm, Tug: [['PRIVATE', 'a']] }), /Harbour 1 .*no public/);
   for (const extra of ['the secret dock', '<a href="https://github.com/Chris0Jeky/Dock9">', '<b data-port="Quay2">']) {
     refuses(github(calm), /not public, or contain|Project 1 .*no public/, { read: name => files[name] + (name === 'index.html' ? extra : '') });
   }
-  refuses(github(calm), /may not see every private/, { scopes: () => 'public_repo, gist' });
+  refuses(github(calm), /may not see every private/, { scopes: () => 'public_repo, repo:status' });
 });
 
 test('a title is checked against private names from both looks, and against this computer', () => {
@@ -118,12 +123,37 @@ test('a title is checked against private names from both looks, and against this
   const base = github(calm, { title: 'Follow SecretDock' });
   const gone = (query, v) => { const said = base(query, v); if (query.includes('viewer') && looks++) said.viewer.repositories.nodes.find(r => r.name === 'SecretDock').name = 'QuietBay'; return said; };
   assert.equal(JSON.parse(go(gone).files['fleet/titles.json'])[0][1], '', 'renamed during the reading');
+  const back = github(calm, { title: 'Follow QuietBay' });
+  looks = 0;
+  const later = (query, v) => { const said = back(query, v); if (query.includes('viewer') && looks++) said.viewer.repositories.nodes.find(r => r.name === 'SecretDock').name = 'QuietBay'; return said; };
+  assert.equal(JSON.parse(go(later).files['fleet/titles.json'])[0][1], '', 'the new name too');
 });
 
 test('what the page says in words about the figures is still so', () => {
-  const { waits, merged } = fleet.figures;
   assert.match(html, /More than half merged within the hour/);
-  assert.ok(waits[0] + waits[1] > merged / 2);
+  const slow = { ...fleet, figures: { ...fleet.figures, waits: [1, 1, 9, 0, 0, 0], merged: 11 } };
+  assert.throws(() => rewrite(html, slow), /no longer so/);
+});
+
+test('what GitHub says when it fails is not repeated, and a page that is too long is asked for again, shorter', () => {
+  const asked = [], fail = stderr => (_, args) => { asked.push(args.find(a => a.startsWith('first='))); throw Object.assign(new Error('gh SecretDock'), { stderr }); };
+  assert.throws(() => ask('q', { name: 'SecretDock' }, fail("Could not resolve to a Repository with the name 'Chris0Jeky/SecretDock'")), error => !/dock/i.test(error.message));
+  assert.equal(asked.splice(0).length, 1);
+  assert.throws(() => ask('q', {}, fail('SecretDock: HTTP 502')), error => /HTTP 502/.test(error.message) && !/dock/i.test(error.message));
+  assert.deepEqual(asked, ['first=100', 'first=50', 'first=25', 'first=13']);
+});
+
+test('the files are replaced together or not at all', () => {
+  const start = { a: '1', b: '2', c: '3' }, next = { a: '4', b: '5', c: '6' };
+  const run = locked => {
+    const disk = { ...start };
+    const go = () => replace(next, { read: name => disk[name], write: (name, text) => { disk[name] = text; }, remove: name => { delete disk[name]; },
+      rename: (from, to) => { if (to === locked) throw Object.assign(new Error(), { code: 'EPERM' }); disk[to] = disk[from]; delete disk[from]; } });
+    return [go, disk];
+  };
+  const [good, after] = run(); good();
+  assert.deepEqual(after, next);
+  for (const locked of ['a', 'b', 'c']) { const [go, disk] = run(locked); assert.throws(go, /EPERM/); assert.deepEqual(disk, start, locked); }
 });
 
 test('the command stops when it cannot see private names, or is signed in as someone else', () => {
@@ -137,5 +167,5 @@ test('the command stops when it cannot see private names, or is signed in as som
 
 test('a fact the page does not show, or does not know, stops the command', () => {
   assert.throws(() => rewrite(html.replace(' data-fact="week"', ''), fleet), /no place for: week/);
-  assert.throws(() => rewrite(html.replace('data-fact="week"', 'data-fact="tide"'), fleet), /unknown fact: tide/);
+  assert.throws(() => rewrite(html.replace('data-fact="week"', 'data-fact="tide"'), fleet), /does not know/);
 });

@@ -10,7 +10,7 @@
 // words about to be written are searched once more, and if a private name is still there nothing is written. No name
 // is ever printed, because the repository in question may just have been made private.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { hostname } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -20,11 +20,11 @@ const root = new URL('../', import.meta.url);
 // ---- Reading GitHub ------------------------------------------------------------------------------
 
 /** Asks GitHub once, or up to four times if it runs out of time, each time for a page half as long. */
-function ask(query, variables = {}) {
+export function ask(query, variables = {}, exec = execFileSync) {
   for (let tries = 1, first = 100; ; tries++, first = Math.ceil(first / 2)) {
     const args = ['api', 'graphql', '-f', `query=${query}`, '-F', `first=${first}`, ...Object.entries(variables).filter(([, v]) => v).flatMap(([k, v]) => ['-f', `${k}=${v}`])];
     try {
-      return JSON.parse(execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 120_000, stdio: ['ignore', 'pipe', 'pipe'] })).data;
+      return JSON.parse(exec('gh', args, { encoding: 'utf8', maxBuffer: 1 << 26, timeout: 120_000, stdio: ['ignore', 'pipe', 'pipe'] })).data;
     } catch (error) {
       const [said] = String(error.stderr).match(/rate limit|HTTP \d{3}|Could not resolve/i) ?? ['no answer'];   // the rest may hold a name
       if (/rate|HTTP 4|resolve/i.test(said) || tries === 4) throw new Error(`GitHub did not give the reading (${said})`);
@@ -75,11 +75,13 @@ export function pullRequests(repo, id, start, run = ask) {
 
 // ---- Private names ---------------------------------------------------------------------------------
 
+const split = text => text.replace(/([a-z\d])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
+const words = name => split(name).split(/[^A-Za-z\d]+/).filter(Boolean);
+
 /** Finds any of the names, whatever the case, and whether its parts are joined, dashed or spaced. A name of one word
  *  has to stand alone, be a plural, or be a part of a CamelCase word. A longer one is found inside other words too. */
 export function finder(names) {
-  const split = text => text.replace(/([a-z\d])([A-Z])/g, '$1 $2');
-  const any = names.map(name => split(name).split(/[^A-Za-z\d]+/).filter(Boolean)).filter(parts => parts.length)
+  const any = names.map(words).filter(parts => parts.length)
     .map(parts => (parts.length > 1 ? parts.join('[^A-Za-z\\d]*') : `(?<![A-Za-z\\d])${parts[0]}s?(?![A-Za-z\\d])`));
   if (!any.length) return () => false;
   const found = new RegExp(any.join('|'), 'i');
@@ -91,8 +93,9 @@ export function leaks({ fleet, titles, html }, { open, hidden }) {
   const known = new Set(open.map(name => name.toLowerCase())), named = fleet.ports.slice(0, -1);
   const links = [...html.matchAll(/(?:github\.com\/Chris0Jeky|chris0jeky\.github\.io)\/([\w-]+(?:\.[\w-]+)*)/gi), ...html.matchAll(/data-port="([^"]+)"/g)].map(m => m[1]);
   const repos = new Set([...named.map(p => p.id), ...Object.keys(fleet.towns), ...titles.flatMap(t => t.slice(2)), ...links]);
-  // A project may share its name with a private repository once a public one carries that name as well.
-  const secret = finder(hidden.filter(name => !open.some(finder([name])))), hides = finder(hidden);
+  // A project may share its name with a private repository once a public one starts with that name: Thing, Thing-Releases.
+  const starts = (long, short) => short.every((word, i) => word.toLowerCase() === long[i]?.toLowerCase());
+  const secret = finder(hidden.filter(name => !open.some(o => starts(words(o), words(name))))), hides = finder(hidden);
   return titles.filter(t => hides(t[1])).length + [...repos].filter(repo => !known.has(repo.toLowerCase())).length + [html, ...named.map(p => p.name)].filter(secret).length;
 }
 
@@ -150,7 +153,7 @@ export function facts({ taken, figures: f }) {
 export function rewrite(html, fleet) {
   const told = facts(fleet), seen = new Set();
   const text = html.replace(/(<(\w+)\b[^>]*\bdata-fact="([\w-]+)"[^>]*>)[^<]*(?=<)/g, (_, open, tag, name) => {
-    if (!(name in told)) throw new Error(`index.html asks for an unknown fact: ${name}`);
+    if (!(name in told)) throw new Error('index.html has a data-fact this command does not know');
     seen.add(name);
     return open + told[name];
   }).replace(/--n:\d+(?="[^>]*data-wait="(\d)")/g, (_, i) => `--n:${fleet.figures.waits[i]}`)
@@ -158,6 +161,8 @@ export function rewrite(html, fleet) {
   [...html.matchAll(/data-port="([^"]+)"/g)].forEach(([, id], i) => {
     if (!fleet.towns[id] && !fleet.ports.some(p => p.id === id)) throw new Error(`Project ${i + 1} on the page has no public merged pull request any more. Take it off the page first`);
   });
+  const [quick, soon] = fleet.figures.waits;
+  if (/More than half merged within the hour/.test(html) && quick + soon <= fleet.figures.merged / 2) throw new Error('index.html says more than half merged within the hour, and that is no longer so. Change that sentence first');
   const missing = Object.keys(told).filter(name => !seen.has(name));
   if (missing.length) throw new Error(`index.html has no place for: ${missing.join(', ')}`);
   return text;
@@ -167,7 +172,7 @@ export function rewrite(html, fleet) {
 
 /** One whole reading. It returns the three files to write, and throws, without a name, if they must not be written. */
 export function refresh({ read, run = ask, scopes = signedInScopes, now = () => new Date(), host = hostname(), tell = () => {} }) {
-  if (!/\brepo\b/.test(scopes())) throw new Error('This sign-in may not see every private repository, so their names cannot be checked for');
+  if (!scopes().split(',').some(scope => scope.trim() === 'repo')) throw new Error('This sign-in may not see every private repository, so their names cannot be checked for');
   const before = { fleet: JSON.parse(read('fleet/fleet.json')), titles: JSON.parse(read('fleet/titles.json')) };
   const first = repositories(run), taken = now().toISOString().slice(0, 19) + 'Z';
   const pulls = first.open.flatMap((repo, i) => {
@@ -176,7 +181,8 @@ export function refresh({ read, run = ask, scopes = signedInScopes, now = () => 
   }).filter(p => p.closed <= taken);
 
   const again = repositories(run);   // visibility, a second time
-  for (const { repo } of pulls) if (again.ids[repo] !== first.ids[repo]) throw new Error('A repository stopped being public during the reading');
+  const list = look => look.open.map(repo => `${repo} ${look.ids[repo]}`).join();
+  if (list(first) !== list(again)) throw new Error('The list of public repositories changed during the reading. Run it again');
   const see = { open: again.open, hidden: [...new Set([...first.hidden, ...again.hidden, host])] };
   const { fleet, titles } = build({ pulls, taken, before, hides: finder(see.hidden) });
   const html = rewrite(read('index.html'), fleet), slips = leaks({ fleet, titles, html }, see);
@@ -184,17 +190,30 @@ export function refresh({ read, run = ask, scopes = signedInScopes, now = () => 
   return { fleet, files: { 'fleet/fleet.json': JSON.stringify(fleet) + '\n', 'fleet/titles.json': JSON.stringify(titles) + '\n', 'index.html': html }, blank: titles.filter(t => !t[1]).length };
 }
 
+/** Puts all the files in place, or none: if one cannot be replaced, the old ones go back. */
+export function replace(files, { read, write, rename, remove }) {
+  const names = Object.keys(files), old = names.map(read), done = [];
+  try {
+    for (const name of names) write(`${name}.new`, files[name]);
+    for (const name of names) { rename(`${name}.new`, name); done.push(name); }
+  } catch (error) {
+    for (const name of done) write(name, old[names.indexOf(name)]);
+    throw new Error(`the files could not be replaced (${error.code})`);
+  } finally {
+    for (const name of names) remove(`${name}.new`);
+  }
+}
+
 function main() {
-  const file = name => new URL(name, root);
-  const { fleet, files, blank } = refresh({ read: name => readFileSync(file(name), 'utf8'), tell: (i, of) => process.stderr.write(`\rReading ${i} of ${of} public repositories `) });
+  const file = name => new URL(name, root), read = name => readFileSync(file(name), 'utf8');
+  const { fleet, files, blank } = refresh({ read, tell: (i, of) => process.stderr.write(`\rReading ${i} of ${of} public repositories `) });
   process.stderr.write('\n');
-  for (const [name, text] of Object.entries(files)) writeFileSync(file(`${name}.new`), text);   // all three fit before any is replaced
-  for (const name of Object.keys(files)) renameSync(file(`${name}.new`), file(name));
+  replace(files, { read, write: (name, text) => writeFileSync(file(name), text), rename: (from, to) => renameSync(file(from), file(to)), remove: name => rmSync(file(name), { force: true }) });
   const f = fleet.figures;
   console.log(`Read ${fleet.taken}. ${n(f.merged)} merged and ${n(f.closed)} closed in ${f.repos} public repositories, ${n(f.week)} of them merged in the last seven days.`);
   console.log(`${blank} titles are left blank. No private repository's name is in what was written.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  try { main(); } catch (error) { console.error(`\nRefused, and nothing was written: ${error.message}`); process.exitCode = 1; }
+  try { main(); } catch (error) { console.error(`\nRefused, and nothing was changed: ${error.message}`); process.exitCode = 1; }
 }
