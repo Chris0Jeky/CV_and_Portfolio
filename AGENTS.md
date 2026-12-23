@@ -39,7 +39,8 @@ CV (professional resume):
   CV/cv.html                        ← Standard CV; jobs on both CVs keep the same words
   CV/cv-tabloid.html                ← Retired: sends the reader to cv.html
   CV/cv-academic.html               ← Academic variant
-  CV/style.css                      ← Both CVs: phone, desk and two A4 pages
+  CV/cv-in-depth.html, in-depth.css ← Longer CV with diagrams, three A4 pages, its own look
+  CV/style.css                      ← Standard and academic CV: phone, desk and two A4 pages
 
 ENTRY:
   index.html                        ← Front page: one person, a fleet of agents (sea chart of pull requests)
@@ -49,6 +50,12 @@ ENTRY:
   fleet/fleet.json, titles.json     ← Snapshot of public pull requests, read from GitHub on 19 December 2026;
                                       the figures in index.html and the IdleHarbor count in
                                       fleet/page.js come from the same reading, so change them together
+
+TO TRY (one page for each project with nothing else to open on the web):
+  loomward/                         ← "What if it were gone?": a sketch of one Loomward screen with a made-up folder. It must
+                                      keep saying so, and claim nothing the app does not do
+  lanternkeeper/                    ← A scene from local-asset-studio examples/lanternkeeper, with the picture's real recipe;
+                                      walk.js holds the rules, page.js only draws
 
 GAME:
   gate/index.html                   ← "The Crate": get a bad change past the published merge rules
@@ -116,12 +123,17 @@ The portfolio uses a dark premium aesthetic. Preserve these principles:
 The front page (`index.html`, `fleet/`) is the exception: an engraved sea chart with its own day and night
 palettes in `fleet/style.css`, set in Newsreader and IBM Plex Sans. Keep it as it is when applying the rules above.
 
+The longer CV (`CV/cv-in-depth.html`, `CV/in-depth.css`) is the second exception: four print colours on paper, set in
+Archivo and IBM Plex Mono.
+
+`loomward/` and `lanternkeeper/` are dark pages with their own colours, one taken from the app and one from its picture.
+
 When adding new visual elements, derive colors and spacing from existing custom properties. Never introduce a new color palette.
 
 ## CDN dependency rules
 
 Current CDN dependencies (do not remove without replacement):
-- Google Fonts (Inter, Space Grotesk, Lato, Montserrat, Newsreader, IBM Plex Sans)
+- Google Fonts (Inter, Space Grotesk, Lato, Montserrat, Newsreader, IBM Plex Sans, IBM Plex Mono, Archivo)
 - Font Awesome 6.5.1
 - tsparticles
 - AOS (Animate On Scroll)

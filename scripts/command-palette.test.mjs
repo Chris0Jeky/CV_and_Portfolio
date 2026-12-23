@@ -35,8 +35,8 @@ function palette() {
   const window = {
     addEventListener: (type, fn) => { listeners[type] = fn; }, removeEventListener() {},
     open: url => events.push(`open ${url}`),
-    __launchDoom: () => events.push(`doom, focus on ${document.activeElement.name}`),
-    __launchSurvivors: () => events.push(`survivors, focus on ${document.activeElement.name}`),
+    __launchDoom: () => events.push('doom'),
+    __launchSurvivors: () => events.push('survivors'),
   };
   const alert = () => events.push('alert');
   runInNewContext(code, { React, alert, window, document, location, setTimeout: fn => fn(), KeyboardEvent: function (type, init) { Object.assign(this, init); } });
@@ -51,7 +51,7 @@ function palette() {
   }
   render();
   return {
-    dialog, document, events, launcher, list, find,
+    dialog, document, events, launcher, list, find, window,
     act(fn) { fn(); render(); },
     search: () => find((p, type) => type === 'input')[0].props,
     options: () => find(p => p.role === 'option').map(n => n.props),
@@ -137,10 +137,27 @@ test('a command closes the dialog first and then acts, with focus back on the la
 });
 
 test('a game gets the keyboard: Enter and Space must not press the launcher again', () => {
-  for (const [label, event] of [['play doom', 'doom, focus on body'], ['play yokai', 'survivors, focus on body']]) {
+  for (const [label, event] of [['play doom', 'doom'], ['play yokai', 'survivors']]) {
     const p = palette();
     p.shortcut(); p.type(label); p.press('Enter');
     assert.deepEqual(p.events, ['open', 'close', event]);
+    assert.equal(p.document.activeElement, p.document.body, label);
+  }
+});
+
+test('a game that cannot start leaves focus on the launcher', () => {
+  for (const [label, name] of [['play doom', '__launchDoom'], ['play yokai', '__launchSurvivors']]) {
+    const missing = palette();
+    delete missing.window[name];
+    missing.shortcut(); missing.type(label); missing.press('Enter');
+    assert.deepEqual(missing.events, ['open', 'close']);
+    assert.equal(missing.document.activeElement, missing.launcher, `${label}, missing`);
+
+    const broken = palette();
+    broken.window[name] = () => { throw new Error('no game'); };
+    broken.shortcut(); broken.type(label);
+    assert.throws(() => broken.press('Enter'), /no game/);
+    assert.equal(broken.document.activeElement, broken.launcher, `${label}, broken`);
   }
 });
 

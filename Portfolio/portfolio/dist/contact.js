@@ -241,7 +241,7 @@ function ContactRow(_ref) {
   return /*#__PURE__*/React.createElement("a", {
     href: href,
     target: "_blank",
-    rel: "noopener",
+    rel: "noopener noreferrer",
     "data-pb-contact": pb.contact,
     "data-pb-project": pb.project,
     "data-pb-link": pb.project ? pb.link || 'repo' : undefined,

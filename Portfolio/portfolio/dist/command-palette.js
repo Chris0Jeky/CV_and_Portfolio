@@ -195,18 +195,12 @@ window.CommandPalette = function CommandPalette() {
       kind: 'egg',
       label: 'play doom',
       hint: 'iddqd',
-      game: true,
-      action: function action() {
-        if (window.__launchDoom) window.__launchDoom();
-      }
+      game: '__launchDoom'
     }, {
       kind: 'egg',
       label: 'play yokai survivors',
       hint: '妖怪',
-      game: true,
-      action: function action() {
-        if (window.__launchSurvivors) window.__launchSurvivors();
-      }
+      game: '__launchSurvivors'
     },
     // ── Retro Arcade — type these anywhere ──
     {
@@ -622,9 +616,15 @@ window.CommandPalette = function CommandPalette() {
   function runCommand(c) {
     var _document$activeEleme;
     hide();
-    // These two are played with Enter and Space, which would press the launcher again if it kept focus.
-    if (c.game) (_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 || _document$activeEleme.blur();
-    c.action();
+    if (!c.game) {
+      c.action();
+      return;
+    }
+    var launch = window[c.game];
+    if (!launch) return; // Nothing starts, so focus stays where the palette was opened from.
+    launch();
+    // The games are played with Enter and Space, which would press the palette button again if it kept focus.
+    (_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 || _document$activeEleme.blur();
   }
   function moveTo(i) {
     var _document$getElementB;
