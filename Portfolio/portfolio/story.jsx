@@ -58,7 +58,8 @@ window.CommonThread = function CommonThread() {
             phone: 'images/tools/loomward-atlas-phone.webp', pw: 796, ph: 840,
             alt: 'Loomward’s atlas: folders drawn as woven blocks sized by how much they hold, with colours for what they belong to. Sizes that could not be read are marked unknown.' }}
           caption="The atlas, on invented folders."
-          links={[{ label: 'Windows preview', href: 'https://github.com/Chris0Jeky/Loomward/releases' },
+          links={[{ label: 'Try it on a made-up folder', href: '../loomward/' },
+            { label: 'Windows test builds', href: 'https://github.com/Chris0Jeky/Loomward/releases' },
             { label: 'Repo', href: 'https://github.com/Chris0Jeky/Loomward' }]}>
           <p>
             What is this file part of, where does it live, and may anything act on it? Most disk
@@ -66,10 +67,10 @@ window.CommonThread = function CommonThread() {
             so instead of showing a zero.
           </p>
           <p>
-            It does not move, rename or delete your files. The Windows preview is unsigned and early.
+            It does not move, rename or delete your files. The Windows builds are unsigned and early.
           </p>
           <p>
-            Newest: “If it were gone”. Take a folder away and it says what you would really lose,
+            Newest, in the nightly test builds: “If it were gone”. Take a folder away and it says what you would really lose,
             counting a file as safe only after comparing it with its copy byte by byte.
           </p>
         </Plate>

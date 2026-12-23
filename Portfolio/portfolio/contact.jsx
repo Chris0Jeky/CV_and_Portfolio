@@ -194,8 +194,8 @@ window.Colophon = function Colophon() {
             <div className="label" style={{ marginBottom: 12 }}>Colophon</div>
             <p style={{ fontSize: 14, lineHeight: 1.65, color: 'var(--ink-dim)', marginTop: 0 }}>
               Set in <em>Newsreader</em> for body and display, <em>IBM Plex Sans</em> for chrome
-              and labels, <em>IBM Plex Mono</em> for code and engineering inserts, and <em>Caveat</em>
-              for the marginalia. Printed in cream, struck through with editorial red. Designed,
+              and labels, <em>IBM Plex Mono</em> for code and engineering inserts, and <em>Caveat</em> for
+              the marginalia. Printed in cream, struck through with editorial red. Designed,
               written, and quietly second-guessed by the editor.
             </p>
             <p style={{ fontSize: 14, lineHeight: 1.65, color: 'var(--ink-dim)' }}>

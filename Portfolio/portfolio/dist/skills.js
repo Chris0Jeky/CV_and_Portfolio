@@ -105,7 +105,7 @@ function SkillRadar() {
     style: {
       marginBottom: 12
     }
-  }, "Fig. 5 \u2014 capability radar \xB7 click an axis"), /*#__PURE__*/React.createElement("svg", {
+  }, "Fig. 8 \u2014 capability radar \xB7 click an axis"), /*#__PURE__*/React.createElement("svg", {
     width: "100%",
     viewBox: "-56 0 ".concat(size + 112, " ").concat(size),
     style: {

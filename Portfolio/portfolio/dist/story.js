@@ -100,13 +100,16 @@ window.CommonThread = function CommonThread() {
     },
     caption: "The atlas, on invented folders.",
     links: [{
-      label: 'Windows preview',
+      label: 'Try it on a made-up folder',
+      href: '../loomward/'
+    }, {
+      label: 'Windows test builds',
       href: 'https://github.com/Chris0Jeky/Loomward/releases'
     }, {
       label: 'Repo',
       href: 'https://github.com/Chris0Jeky/Loomward'
     }]
-  }, /*#__PURE__*/React.createElement("p", null, "What is this file part of, where does it live, and may anything act on it? Most disk tools blur the three. Loomward keeps them apart, and where it could not look it says so instead of showing a zero."), /*#__PURE__*/React.createElement("p", null, "It does not move, rename or delete your files. The Windows preview is unsigned and early."), /*#__PURE__*/React.createElement("p", null, "Newest: \u201CIf it were gone\u201D. Take a folder away and it says what you would really lose, counting a file as safe only after comparing it with its copy byte by byte.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "What is this file part of, where does it live, and may anything act on it? Most disk tools blur the three. Loomward keeps them apart, and where it could not look it says so instead of showing a zero."), /*#__PURE__*/React.createElement("p", null, "It does not move, rename or delete your files. The Windows builds are unsigned and early."), /*#__PURE__*/React.createElement("p", null, "Newest, in the nightly test builds: \u201CIf it were gone\u201D. Take a folder away and it says what you would really lose, counting a file as safe only after comparing it with its copy byte by byte.")), /*#__PURE__*/React.createElement("div", {
     className: "plate-pair"
   }, /*#__PURE__*/React.createElement(Plate, {
     id: "tool-studio",
