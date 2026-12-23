@@ -197,8 +197,8 @@ export function replace(files, { read, write, rename, remove }) {
     for (const name of names) write(`${name}.new`, files[name]);
     for (const name of names) { rename(`${name}.new`, name); done.push(name); }
   } catch (error) {
-    for (const name of done) write(name, old[names.indexOf(name)]);
-    throw new Error(`the files could not be replaced (${error.code})`);
+    const stuck = done.filter(name => { try { write(name, old[names.indexOf(name)]); } catch { return true; } });
+    throw new Error(`The files could not be replaced (${error.code}). ${stuck.length ? `These hold the new reading and must be put back with git: ${stuck.join(', ')}` : 'The old ones are back'}`);
   } finally {
     for (const name of names) remove(`${name}.new`);
   }
@@ -215,5 +215,5 @@ function main() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  try { main(); } catch (error) { console.error(`\nRefused, and nothing was changed: ${error.message}`); process.exitCode = 1; }
+  try { main(); } catch (error) { console.error(`\nThe page was not refreshed. ${error.message}`); process.exitCode = 1; }
 }

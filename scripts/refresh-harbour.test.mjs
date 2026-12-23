@@ -154,6 +154,8 @@ test('the files are replaced together or not at all', () => {
   const [good, after] = run(); good();
   assert.deepEqual(after, next);
   for (const locked of ['a', 'b', 'c']) { const [go, disk] = run(locked); assert.throws(go, /EPERM/); assert.deepEqual(disk, start, locked); }
+  const lost = replace.bind(null, next, { read: name => start[name], remove() {}, write: (name, text) => { if (text === '1') throw new Error(); }, rename: (_, to) => { if (to === 'c') throw new Error(); } });
+  assert.throws(lost, /put back with git: a$/, 'and it says so when an old file cannot go back');
 });
 
 test('the command stops when it cannot see private names, or is signed in as someone else', () => {
