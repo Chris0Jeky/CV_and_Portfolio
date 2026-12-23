@@ -84,93 +84,93 @@
 <section class="flow"><h3 class="tag" style="--dot:var(--yellow)">Metricalgo · assistant question</h3>
 <ol class="">
 <li class="box "><strong>Request</strong><span>React assistant, research desk</span></li>
-<li class="edge" aria-hidden="true"><span>opt-in</span></li>
+<li class="edge"><span>opt-in</span></li>
 <li class="box rule"><strong>Rollout gate</strong><span>denies before any model call</span></li>
-<li class="edge" aria-hidden="true"><span>summary</span></li>
+<li class="edge"><span>summary</span></li>
 <li class="box "><strong>Chat lifecycle</strong><span>credit reserved, SSE stream</span></li>
-<li class="edge" aria-hidden="true"><span>per call</span></li>
+<li class="edge"><span>per call</span></li>
 <li class="box rule"><strong>Tool loop</strong><span>rejects bad arguments; wraps tool output</span></li>
-<li class="edge" aria-hidden="true"><span>scoped</span></li>
+<li class="edge"><span>scoped</span></li>
 <li class="box store"><strong>Data</strong><span>platform DB; only results the user can see</span></li>
 </ol><p class="cap">Tool output is stripped of provider role markers, escaped and wrapped before it re-enters the model, and admin tools re-check the role against the database at execution time.</p></section>
 <section class="flow"><h3 class="tag" style="--dot:var(--green)">Middlesex · activity data to reporting pack</h3>
 <ol class="">
 <li class="box store"><strong>SharePoint List</strong><span>entered by the team</span></li>
-<li class="edge" aria-hidden="true"><span>Graph</span></li>
+<li class="edge"><span>Graph</span></li>
 <li class="box rule"><strong>Sync engine</strong><span>skips a row a person edited since the pull</span></li>
-<li class="edge" aria-hidden="true"><span>exact</span></li>
+<li class="edge"><span>exact</span></li>
 <li class="box store"><strong>Workbook + snapshot</strong><span>old format, parquet journal</span></li>
-<li class="edge" aria-hidden="true"><span>findings</span></li>
+<li class="edge"><span>findings</span></li>
 <li class="box "><strong>Canonical tables</strong><span>one source for every output</span></li>
-<li class="edge" aria-hidden="true"><span>rendered</span></li>
+<li class="edge"><span>rendered</span></li>
 <li class="box "><strong>Bundle + manifest</strong><span>deck, dashboard, Word; hashes</span></li>
 </ol><p class="cap">Other exports join at the findings step. A doctor command names any file changed since the build.</p></section>
 <section class="flow"><h3 class="tag" style="--dot:var(--cyan)">Taskdeck · capture to applied change</h3>
 <ol class="">
 <li class="box "><strong>Sources</strong><span>web, VS Code, MCP clients</span></li>
-<li class="edge" aria-hidden="true"><span>op id</span></li>
+<li class="edge"><span>op id</span></li>
 <li class="box rule"><strong>Intake service</strong><span>refuses a reused key with a different body</span></li>
-<li class="edge" aria-hidden="true"><span>queued</span></li>
+<li class="edge"><span>queued</span></li>
 <li class="box store"><strong>Capture</strong><span>three separate state axes</span></li>
-<li class="edge" aria-hidden="true"><span>text</span></li>
+<li class="edge"><span>text</span></li>
 <li class="box "><strong>Triage + chat</strong><span>tool loop; quota and kill switch</span></li>
 </ol>
 <ol class="cont">
-<li class="edge" aria-hidden="true"><span>tool calls</span></li>
+<li class="edge"><span>tool calls</span></li>
 <li class="box "><strong>Proposal</strong><span>keyed operations, source quotes</span></li>
-<li class="edge" aria-hidden="true"><span>pinned</span></li>
+<li class="edge"><span>pinned</span></li>
 <li class="box rule"><strong>Approve, apply</strong><span>409 if the proposal changed after review</span></li>
-<li class="edge" aria-hidden="true"><span>same txn</span></li>
+<li class="edge"><span>same txn</span></li>
 <li class="box store"><strong>Audit + feed</strong><span>actor via key; rowid order</span></li>
-<li class="edge" aria-hidden="true"><span>events</span></li>
+<li class="edge"><span>events</span></li>
 <li class="box "><strong>Consumers</strong><span>signed webhooks; my console checks the signature</span></li>
 </ol><p class="cap">A capture keeps three states apart: what I decided about it, how processing went, and what was done with it.</p></section>
 <section class="flow"><h3 class="tag" style="--dot:var(--magenta)">Development pipeline · issue to merge</h3>
 <ol class="">
 <li class="box "><strong>Intake</strong><span>issues, review findings, phone requests</span></li>
-<li class="edge" aria-hidden="true"><span>routed</span></li>
+<li class="edge"><span>routed</span></li>
 <li class="box "><strong>Worktree</strong><span>one isolated copy per task</span></li>
-<li class="edge" aria-hidden="true"><span>SHA</span></li>
+<li class="edge"><span>SHA</span></li>
 <li class="box "><strong>Proof</strong><span>status bound to the exact commit</span></li>
-<li class="edge" aria-hidden="true"><span>ready</span></li>
+<li class="edge"><span>ready</span></li>
 <li class="box rule"><strong>Merge gate</strong><span>refuses a red check or a stale SHA</span></li>
-<li class="edge" aria-hidden="true"><span>merged</span></li>
+<li class="edge"><span>merged</span></li>
 <li class="box "><strong>Main</strong><span>only what passed</span></li>
 </ol><p class="cap">A separate executable model of the merge process: all 641,327 reachable states checked, 23 of 23 seeded defects caught.</p></section>
 <section class="flow"><h3 class="tag" style="--dot:var(--magenta)">Heedline · one click</h3>
 <ol class="">
 <li class="box "><strong>Page</strong><span>trusted click or page script</span></li>
-<li class="edge" aria-hidden="true"><span>capture</span></li>
+<li class="edge"><span>capture</span></li>
 <li class="box "><strong>Main-world guard</strong><span>window.open, submit, clipboard</span></li>
-<li class="edge" aria-hidden="true"><span>port</span></li>
+<li class="edge"><span>port</span></li>
 <li class="box "><strong>Controller</strong><span>isolated world, click context</span></li>
-<li class="edge" aria-hidden="true"><span>signals</span></li>
+<li class="edge"><span>signals</span></li>
 <li class="box rule"><strong>Scoring</strong><span>blocks a covered or retargeted click</span></li>
-<li class="edge" aria-hidden="true"><span>verdict</span></li>
+<li class="edge"><span>verdict</span></li>
 <li class="box "><strong>Service worker</strong><span>rollback, state in session storage</span></li>
 </ol><p class="cap">Signals are scored on gradients and escalate when several combine. On one test page, an overlay tuned to sit just under a threshold still scored.</p></section>
 <section class="flow"><h3 class="tag" style="--dot:var(--cyan)">Local Asset Studio · one generation job</h3>
 <ol class="">
 <li class="box "><strong>UI or MCP</strong><span>prepare, approve ticket, run</span></li>
-<li class="edge" aria-hidden="true"><span>graph</span></li>
+<li class="edge"><span>graph</span></li>
 <li class="box rule"><strong>Admission</strong><span>when switched on, refuses a large job if Windows memory is short</span></li>
-<li class="edge" aria-hidden="true"><span>intent</span></li>
+<li class="edge"><span>intent</span></li>
 <li class="box store"><strong>Job record</strong><span>uncertain if reply is lost</span></li>
-<li class="edge" aria-hidden="true"><span>/prompt</span></li>
+<li class="edge"><span>/prompt</span></li>
 <li class="box "><strong>ComfyUI backend</strong><span>separate checkout for Qwen-Image 2.1 and MOSS-Image</span></li>
-<li class="edge" aria-hidden="true"><span>history</span></li>
+<li class="edge"><span>history</span></li>
 <li class="box "><strong>Outputs</strong><span>receipts; files for Krita and Godot</span></li>
 </ol><p class="cap">The local LLM loader takes the GPU through a lease; the studio stops its own idle backend and waits until the lease ends.</p></section>
 <section class="flow"><h3 class="tag" style="--dot:var(--green)">Open Trading Lab · one simulated decision</h3>
 <ol class="">
 <li class="box "><strong>Market</strong><span>invented prices</span></li>
-<li class="edge" aria-hidden="true"><span>quote</span></li>
+<li class="edge"><span>quote</span></li>
 <li class="box "><strong>Decision</strong><span>a rule or a language model</span></li>
-<li class="edge" aria-hidden="true"><span>order</span></li>
+<li class="edge"><span>order</span></li>
 <li class="box "><strong>Fill</strong><span>at the next price, minus a fee</span></li>
-<li class="edge" aria-hidden="true"><span>episode</span></li>
+<li class="edge"><span>episode</span></li>
 <li class="box store"><strong>Record</strong><span>every choice, one episode per line</span></li>
-<li class="edge" aria-hidden="true"><span>replay</span></li>
+<li class="edge"><span>replay</span></li>
 <li class="box rule"><strong>Verifier</strong><span>rebuilds fills and scores; names the first bad step</span></li>
 </ol><p class="cap">The verifier needs only the record, never the rule or the model that made it.</p></section>
 <footer><span class="sq"><i></i><i></i><i></i></span><span>CRISTIAN TCACI · CV/2026</span><span>3 / 3</span></footer>

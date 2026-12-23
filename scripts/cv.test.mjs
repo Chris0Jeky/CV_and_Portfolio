@@ -56,9 +56,9 @@ test('the longer CV has its three pages, seven diagrams, stylesheet and links', 
   assert.match(html, /<link rel="stylesheet" href="in-depth\.css">/);
   assert.ok(existsSync(new URL('../CV/in-depth.css', import.meta.url)));
   const nav = html.match(/<nav[\s\S]*?<\/nav>/)[0];
-  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(link => link[1]), ['cv.html', '../Portfolio/portfolio.html']);
-  assert.match(read('cv.html'), /href="cv-in-depth\.html"/);
-  assert.match(read('../index.html'), /href="CV\/cv-in-depth\.html"/);
+  assert.deepEqual([...nav.matchAll(/<a href="([^"]+)">/g)].map(link => link[1]), ['cv.html', '../Portfolio/portfolio.html']);
+  assert.match(read('cv.html'), /<a href="cv-in-depth\.html">/);
+  assert.match(read('../index.html'), /<a href="CV\/cv-in-depth\.html">/);
 
   const pages = html.split('<div class="page"').slice(1);
   assert.deepEqual(pages.map(page => page.match(/<span>(\d \/ \d)<\/span><\/footer>/)?.[1]), ['1 / 3', '2 / 3', '3 / 3']);
@@ -66,9 +66,8 @@ test('the longer CV has its three pages, seven diagrams, stylesheet and links', 
   const diagrams = pages[2].match(/<section class="flow">[\s\S]*?<\/section>/g);
   assert.deepEqual(diagrams.map(diagram => text(diagram.match(/<h3[\s\S]*?<\/h3>/)[0]).split(' · ')[0]),
     ['Metricalgo', 'Middlesex', 'Taskdeck', 'Development pipeline', 'Heedline', 'Local Asset Studio', 'Open Trading Lab']);
+  assert.deepEqual(diagrams.map(diagram => diagram.match(/<li class="box/g).length), [5, 5, 8, 5, 5, 5, 5]);
   for (const diagram of diagrams) {
-    const boxes = diagram.match(/<li class="box/g).length;
-    assert.ok(boxes >= 5, `${boxes} boxes in ${text(diagram).slice(0, 40)}`);
     assert.match(diagram, /<li class="box rule">/); // the step that can refuse
   }
 });
