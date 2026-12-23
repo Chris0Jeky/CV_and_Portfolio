@@ -31,14 +31,43 @@ test('no page claims more about the GE port checks than was done', () => {
   }
 });
 
-test('the longer CV gives the same titles and dates as the short one', () => {
-  const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').toLowerCase();
-  const long = plain(read('cv-in-depth.html'));
-  for (const job of experience(read('cv.html'))) {
-    const title = plain(job.match(/<h3>([^<]+)/)[1]).trim(), when = plain(job.match(/class="when">([^<]+)/)[1]).trim();
-    if (/^(researcher|student ambassador|stock controller)/.test(title)) continue; // left out, or only named in a list
-    assert.ok(long.includes(title), title);
-    assert.ok(long.includes(when), `${title}: ${when}`);
+const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+test('each job on the longer CV has the employer, title and dates of the short one, in one article', () => {
+  const long = read('cv-in-depth.html').match(/<article>[\s\S]*?<\/article>/g).map(job => ({
+    heading: text(job.match(/<h3>([\s\S]*?)<\/h3>/)[1]).toLowerCase(),
+    when: text(job.match(/<p class="mono">([\s\S]*?)<\/p>/)[1]).split(' · ')[0].toLowerCase(),
+  }));
+  const short = experience(read('cv.html')).map(job => {
+    const [, title, employer] = job.match(/<h3>([^<]+)<span>· ([^<,]+)/);
+    return { title: text(title), employer: text(employer), when: text(job.match(/class="when">([^<]+)/)[1]) };
+  }).filter(job => !/^(Researcher|Student Ambassador|Stock Controller)/.test(job.title)); // left out, or only named in a list
+  assert.equal(short.length, 5);
+  assert.equal(long.length, short.length);
+  for (const { title, employer, when } of short) {
+    const found = long.filter(job => job.heading.includes(employer.toLowerCase()) && job.heading.includes(title.toLowerCase()));
+    assert.equal(found.length, 1, `${title}, ${employer}`);
+    assert.equal(found[0].when, when.toLowerCase(), `${title}, ${employer}`);
+  }
+});
+
+test('the longer CV has its three pages, seven diagrams, stylesheet and links', () => {
+  const html = read('cv-in-depth.html');
+  assert.match(html, /<link rel="stylesheet" href="in-depth\.css">/);
+  const nav = html.match(/<nav[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(link => link[1]), ['cv.html', '../Portfolio/portfolio.html']);
+  for (const page of ['../CV/cv.html', '../index.html']) assert.match(read(page), /href="(?:CV\/)?cv-in-depth\.html"/, page);
+
+  const pages = html.split('<div class="page"').slice(1);
+  assert.deepEqual(pages.map(page => page.match(/<span>(\d \/ \d)<\/span><\/footer>/)?.[1]), ['1 / 3', '2 / 3', '3 / 3']);
+
+  const diagrams = pages[2].match(/<section class="flow">[\s\S]*?<\/section>/g);
+  assert.deepEqual(diagrams.map(diagram => text(diagram.match(/<h3[\s\S]*?<\/h3>/)[0]).split(' · ')[0]),
+    ['Metricalgo', 'Middlesex', 'Taskdeck', 'Development pipeline', 'Heedline', 'Local Asset Studio', 'Open Trading Lab']);
+  for (const diagram of diagrams) {
+    const boxes = diagram.match(/<li class="box/g).length;
+    assert.ok(boxes >= 5, `${boxes} boxes in ${text(diagram).slice(0, 40)}`);
+    assert.match(diagram, /<li class="box rule">/); // the step that can refuse
   }
 });
 

@@ -1,7 +1,7 @@
 # CV & Portfolio
 
 Cristian Tcaci's static [portfolio](https://chris0jeky.github.io/CV_and_Portfolio/),
-with project case studies and two CV layouts.
+with project case studies and three CV layouts.
 
 - [Front page](index.html): how one person runs a fleet of agents, drawn from public pull requests.
 - [Portfolio](Portfolio/portfolio.html) and [project case studies](Portfolio/projects/).
