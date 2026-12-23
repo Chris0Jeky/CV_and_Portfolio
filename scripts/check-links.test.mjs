@@ -207,3 +207,55 @@ test('only real traversal escapes the root: names that merely start with two dot
     assert.match(broken[1], /"\.\.\/x\.html"/);
   });
 });
+
+test('a ">" or a "<!--" inside a quoted attribute does not hide the link after it', () => {
+  const html = page('<script title=">" src="missing.js"></script><a title="<!--" href="missing.html">x</a><a title=\'>\' href="gone.html">y</a>');
+  withSite(site({ 'index.html': html }), ({ broken }) => {
+    assert.deepEqual(broken.map(line => line.match(/"([^"]+)"/)[1]), ['missing.js', 'missing.html', 'gone.html']);
+  });
+});
+
+test('an element whose name only starts with "script" does not swallow the links inside it', () => {
+  const html = page('<script-widget><a href="missing.html">x</a></script-widget><script>const a = 1;</script>');
+  withSite(site({ 'index.html': html }), ({ broken }) => assert.equal(broken.length, 1));
+});
+
+test('a trailing slash asks for a directory, so it fails on a file', () => {
+  withSite(site({ 'index.html': page('<a href="a.html/">a</a><a href="a.html/.">b</a><a href="d/">c</a>'), 'a.html': '', 'd/index.html': '' }), ({ broken }) => {
+    assert.equal(broken.length, 2);
+    assert.match(broken[0], /"a\.html\/"/);
+  });
+});
+
+test('character references are decoded before the address is read', () => {
+  const html = page('<a href="&#80;age.html">a</a><a href="&#x50;age.html?a=1&amp;b=2">b</a><a href="Q&amp;A.html">c</a><a href="&#77;issing.html">d</a><a href="&#104;ttps://example.com/">e</a>');
+  withSite(site({ 'index.html': html, 'Page.html': '', 'Q&A.html': '' }), ({ broken, checked }) => {
+    assert.equal(checked, 4);
+    assert.equal(broken.length, 1);
+    assert.match(broken[0], /"Missing\.html"/);
+  });
+});
+
+test('an impossible character reference is reported as a broken link, not thrown', () => {
+  withSite(site({ 'index.html': page('<a href="a&#x110000;b.html">a</a>') }), ({ broken }) => assert.equal(broken.length, 1));
+});
+
+test('only whole attribute names count, and only inside a tag', () => {
+  const html = page('<img data-src="later.png" src="p.png"><a data-href=later.html>x</a><p>Write href="page.html" in the tag.</p>');
+  withSite(site({ 'index.html': html, 'p.png': '' }), ({ broken, checked }) => {
+    assert.deepEqual(broken, []);
+    assert.equal(checked, 1);
+  });
+});
+
+test('a directory called index.html is not an index', () => {
+  withSite(site({ 'index.html': page('<a href="d/">a</a>'), 'd/index.html/x.txt': '' }), ({ broken }) => assert.equal(broken.length, 1));
+});
+
+test('touchpoints: the bare address counts in the middle of a sentence', () => {
+  const lines = ['It lives at chris0jeky.github.io for now.', 'See https://chris0jeky.github.io/ first.', 'The host is chris0jeky.github.io.', '(chris0jeky.github.io)',
+    'Not chris0jeky.github.io.example.com', 'Not https://chris0jeky.github.io/estate-atlas/ either'];
+  withSite(site({ 'index.html': page(''), 'NOTES.md': lines.join('\n') }), ({ touchpoints }) => {
+    assert.deepEqual(touchpoints, ['NOTES.md:1', 'NOTES.md:2', 'NOTES.md:3', 'NOTES.md:4']);
+  });
+});

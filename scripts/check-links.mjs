@@ -11,20 +11,36 @@ const ORIGIN = 'chris0jeky.github.io';
 // This site's own address, or the bare origin (Pulseboard registers the origin alone). Links to the owner's other
 // GitHub Pages projects are not touchpoints: they keep working when this site moves. The repository name needs a
 // boundary after it, so a look-alike such as CV_and_Portfolio-old does not count.
-const SELF = /chris0jeky\.github\.io(?:\/CV_and_Portfolio(?![\w.-])|\/?["'`]|\/?$)/i;
+const SELF = /chris0jeky\.github\.io(?:\/CV_and_Portfolio(?![\w.-])|\/?(?=$|[\s"'`<>),;]|\.(?:\s|$)))/i;
 // Reference-only copies of earlier site versions; AGENTS.md says not to edit them, so they are not checked.
 const SKIP_DIRS = new Set(['.git', '.claude', 'node_modules', 'archive']);
 const SOURCE_EXT = /\.(html|jsx|js|mjs|json|md)$/;
 // These two name the origin on purpose (the regex above, its fixtures), so they are not touchpoints.
 const SELF_FILES = new Set(['scripts/check-links.mjs', 'scripts/check-links.test.mjs']);
-// A link is either a comment or live HTML. Scripts and styles are matched as whole blocks first, so a "<!--" inside
-// a script string cannot open a comment that swallows the live HTML after it. An unclosed comment runs to the end.
-const COMMENT_OR_RAW = /<!--[\s\S]*?(?:-->|$)|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi;
-const ATTRIBUTE = /\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
+// A page is read as comments, whole scripts and styles, and tags, whichever starts first, so a "<!--" inside a script
+// or a quoted attribute cannot open a comment that hides the live HTML after it. An unclosed comment runs to the end.
+const INSIDE_TAG = `(?:"[^"]*"|'[^']*'|[^"'>])*`;
+const MARKUP = new RegExp(`<!--[\\s\\S]*?(?:-->|$)|(<(script|style)(?=[\\s/>])${INSIDE_TAG}>)[\\s\\S]*?</\\2\\s*>|(<[a-z]${INSIDE_TAG}>)`, 'gi');
+const ATTRIBUTE = /([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 
-// Comments go; a script or style keeps only its opening tag (its own src is a real link) and loses its body, which is
-// code or CSS, where `const src = f()` or `a[href=x]` is not an attribute.
-const stripComments = text => text.replace(COMMENT_OR_RAW, (whole, tag) => (tag ? whole.match(/^<[^>]*>/)[0] : ''));
+const decodeReferences = text => text.replace(/&(?:#x([\da-f]+)|#(\d+)|(amp|lt|gt|quot|apos));/gi, (whole, hex, decimal, name) => {
+  if (name) return NAMED[name.toLowerCase()];
+  const code = hex ? parseInt(hex, 16) : Number(decimal);
+  return code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+});
+
+// Every href and src in the live tags of a page. A script or style gives only its opening tag (its own src is a real
+// link): its body is code or CSS, where `const src = f()` or `a[href=x]` is not an attribute.
+function* links(text) {
+  for (const [, raw, , tag] of text.matchAll(MARKUP)) {
+    if (!raw && !tag) continue;
+    for (const [, name, double, single, bare] of (raw ?? tag).slice(1, -1).matchAll(ATTRIBUTE)) {
+      const value = double ?? single ?? bare;
+      if (value !== undefined && /^(?:href|src)$/i.test(name)) yield decodeReferences(value).trim();
+    }
+  }
+}
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -56,8 +72,9 @@ function decodeComponents(path) {
 }
 
 // Pages serve from a case-sensitive file system, but Windows and macOS checkouts are not, so a mis-cased link works
-// locally and 404s live. Compare each component's spelling with its parent's listing; a directory needs an index.html.
-function resolvesExactly(root, resolved) {
+// locally and 404s live. Compare each component's spelling with its parent's listing; a directory needs an index.html,
+// and an address that ends in a slash needs a directory.
+function resolvesExactly(root, resolved, asDirectory) {
   const where = relative(root, resolved);
   if (where === '..' || where.startsWith(`..${sep}`) || isAbsolute(where)) return false;
   let current = root;
@@ -72,8 +89,8 @@ function resolvesExactly(root, resolved) {
     current = join(current, part);
   }
   if (!existsSync(current)) return false;
-  if (!statSync(current).isDirectory()) return true;
-  return readdirSync(current).includes('index.html');
+  if (!statSync(current).isDirectory()) return !asDirectory;
+  return readdirSync(current).includes('index.html') && statSync(join(current, 'index.html')).isFile();
 }
 
 export function checkSite(rootDir) {
@@ -85,9 +102,7 @@ export function checkSite(rootDir) {
   const broken = [];
   let checked = 0;
   for (const file of html) {
-    const text = stripComments(readFileSync(file, 'utf8'));
-    for (const match of text.matchAll(ATTRIBUTE)) {
-      const target = (match[1] ?? match[2] ?? match[3]).trim();
+    for (const target of links(readFileSync(file, 'utf8'))) {
       if (!target || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target)) continue;
       const path = target.split(/[?#]/)[0];
       if (!path) continue;
@@ -102,7 +117,7 @@ export function checkSite(rootDir) {
         broken.push(`${rel(file)}: "${target}" ${parts}`);
         continue;
       }
-      if (!resolvesExactly(root, resolve(dirname(file), ...parts))) {
+      if (!resolvesExactly(root, resolve(dirname(file), ...parts), /(?:^|\/)\.{0,2}$/.test(path))) {
         broken.push(`${rel(file)}: "${target}" does not resolve to a file in the repository (exact case, directory needs index.html)`);
       }
     }
