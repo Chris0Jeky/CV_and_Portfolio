@@ -3,10 +3,11 @@ const { useState, useEffect, useRef, useMemo } = React;
 
 // ⌘K / Ctrl+K command palette — fits the keyboard-first ethos.
 window.CommandPalette = function CommandPalette() {
-  const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const [idx, setIdx] = useState(0);
+  const dialogRef = useRef(null);
   const inputRef = useRef(null);
+  const listRef = useRef(null);
 
   function fireCode(name) {
     name.split('').forEach((ch, i) => {
@@ -43,8 +44,8 @@ window.CommandPalette = function CommandPalette() {
     { kind: 'cmd', label: 'reach-out --form',            hint: 'contact',         action: () => location.hash = '#contact' },
 
     // ── Mini-games ──
-    { kind: 'egg', label: 'play doom',              hint: 'iddqd',             action: () => { if (window.__launchDoom) window.__launchDoom(); } },
-    { kind: 'egg', label: 'play yokai survivors',   hint: '妖怪',              action: () => { if (window.__launchSurvivors) window.__launchSurvivors(); } },
+    { kind: 'egg', label: 'play doom',              hint: 'iddqd', game: true, action: () => { if (window.__launchDoom) window.__launchDoom(); } },
+    { kind: 'egg', label: 'play yokai survivors',   hint: '妖怪', game: true,  action: () => { if (window.__launchSurvivors) window.__launchSurvivors(); } },
 
     // ── Retro Arcade — type these anywhere ──
     { kind: 'egg', label: 'type: konami',     hint: '↑↑↓↓←→←→BA',    action: () => fireCode('konami') },
@@ -110,27 +111,32 @@ window.CommandPalette = function CommandPalette() {
     { kind: 'egg', label: 'sudo make me a sandwich', hint: 'xkcd #149', action: () => alert('xkcd #149 — but actually: you have to ask politely.') },
   ], []);
 
-  // Keyboard listener
+  // The first command is chosen again, so the list has to show it.
+  function restart(query) {
+    setQ(query); setIdx(0);
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }
+
+  // showModal() makes the page behind inert, and close() returns focus to whatever opened the palette.
+  function show() {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    restart('');
+    inputRef.current?.focus();
+  }
+  function hide() { dialogRef.current?.close(); }
+
   useEffect(() => {
     function onKey(e) {
-      const k = e.key.toLowerCase();
-      if ((e.metaKey || e.ctrlKey) && k === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setOpen(o => !o);
-        setQ(''); setIdx(0);
-      } else if (e.key === 'Escape' && open) {
-        e.preventDefault();
-        setOpen(false);
+        if (dialogRef.current?.open) hide(); else show();
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
-  // Focus input when opened
-  useEffect(() => {
-    if (open && inputRef.current) inputRef.current.focus();
-  }, [open]);
+  }, []);
 
   const filtered = useMemo(() => {
     if (!q.trim()) return COMMANDS;
@@ -139,13 +145,21 @@ window.CommandPalette = function CommandPalette() {
   }, [q, COMMANDS]);
 
   function runCommand(c) {
+    hide();
+    // These two are played with Enter and Space, which would press the launcher again if it kept focus.
+    if (c.game) document.activeElement?.blur();
     c.action();
-    setOpen(false);
+  }
+
+  function moveTo(i) {
+    const next = Math.max(0, Math.min(i, filtered.length - 1));
+    setIdx(next);
+    document.getElementById(`cp-option-${next}`)?.scrollIntoView({ block: 'nearest' });
   }
 
   function onInputKey(e) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); setIdx(i => Math.min(i + 1, filtered.length - 1)); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setIdx(i => Math.max(i - 1, 0)); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); moveTo(idx + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveTo(idx - 1); }
     else if (e.key === 'Enter') {
       e.preventDefault();
       const c = filtered[idx];
@@ -156,135 +170,125 @@ window.CommandPalette = function CommandPalette() {
   return (
     <>
       {/* Floating prompt-hint (subtle, above music player) */}
-      <div style={{
-        position: 'fixed', bottom: 50, right: 14, zIndex: 40,
-        fontFamily: 'var(--mono)', fontSize: 9, color: 'rgba(244,241,234,0.6)',
-        background: 'var(--ink, #161514)',
-        padding: '5px 10px', letterSpacing: '0.1em', textTransform: 'uppercase',
-        cursor: 'pointer', userSelect: 'none', borderRadius: 3,
-        boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
-        transition: 'color 0.15s',
-      }} onClick={() => setOpen(true)}
-         onMouseEnter={e => e.currentTarget.style.color = 'rgba(244,241,234,0.95)'}
-         onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.6)'}>
-        <span style={{ color: 'var(--rouge)' }}>⌘K</span> command palette
-      </div>
+      <button type="button" className="cp-launcher" onClick={show}
+        aria-haspopup="dialog" aria-controls="command-palette" aria-keyshortcuts="Control+K Meta+K">
+        <span aria-hidden="true" style={{ color: 'var(--rouge)' }}>⌘K</span> command palette
+      </button>
 
-      {open && (
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: 100,
-          background: 'rgba(10,10,10,0.45)',
-          display: 'flex', justifyContent: 'center', alignItems: 'flex-start',
-          paddingTop: '12vh',
-          animation: 'cp-in 0.18s ease-out',
-        }} onClick={() => setOpen(false)}>
-          <style>{`
-            @keyframes cp-in { from { opacity: 0; transform: translateY(-8px) } to { opacity: 1; transform: translateY(0) }}
-          `}</style>
-          <div onClick={e => e.stopPropagation()} style={{
-            width: 'min(620px, 92vw)',
-            background: 'var(--paper)',
-            border: '2px solid var(--rule)',
-            boxShadow: '8px 8px 0 var(--rouge)',
+      <dialog ref={dialogRef} id="command-palette" className="cp-dialog" aria-labelledby="cp-title"
+        onClick={e => { if (e.target === e.currentTarget) hide(); }}>
+        <div className="cp-panel">
+          {/* Header */}
+          <div style={{
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+            padding: '10px 16px', borderBottom: '1px solid var(--rule)',
+            background: 'var(--paper-3)',
+            fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-dim)',
+            letterSpacing: '0.12em', textTransform: 'uppercase',
           }}>
-            {/* Header */}
-            <div style={{
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              padding: '10px 16px', borderBottom: '1px solid var(--rule)',
-              background: 'var(--paper-3)',
-              fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-dim)',
-              letterSpacing: '0.12em', textTransform: 'uppercase',
-            }}>
-              <span><span style={{ color: 'var(--rouge)' }}>●</span> command palette · ⌘K</span>
-              <span>esc to close</span>
-            </div>
+            <span><span aria-hidden="true" style={{ color: 'var(--rouge)' }}>●</span> <span id="cp-title">command palette</span> · ⌘K</span>
+            <button type="button" className="cp-close" aria-label="Close command palette" onClick={hide}>esc to close</button>
+          </div>
 
-            {/* Input */}
-            <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--rule)',
-              display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 14, color: 'var(--rouge)' }}>$</span>
-              <input
-                ref={inputRef}
-                value={q}
-                onChange={e => { setQ(e.target.value); setIdx(0); }}
-                onKeyDown={onInputKey}
-                placeholder="type a section, command, or repo name…"
-                style={{
-                  width: '100%', border: 'none', outline: 'none', background: 'transparent',
-                  fontFamily: 'var(--mono)', fontSize: 14, color: 'var(--ink)',
-                }}
-              />
-            </div>
+          {/* Input */}
+          <div className="cp-search" style={{ padding: '14px 16px', borderBottom: '1px solid var(--rule)',
+            display: 'flex', alignItems: 'center', gap: 12 }}>
+            <span aria-hidden="true" style={{ fontFamily: 'var(--mono)', fontSize: 14, color: 'var(--rouge)' }}>$</span>
+            <input
+              ref={inputRef}
+              type="text"
+              role="combobox"
+              aria-label="Search commands"
+              aria-expanded="true"
+              aria-autocomplete="list"
+              aria-controls="cp-list"
+              aria-activedescendant={filtered[idx] ? `cp-option-${idx}` : undefined}
+              autoComplete="off"
+              value={q}
+              onChange={e => restart(e.target.value)}
+              onKeyDown={onInputKey}
+              placeholder="type a section, command, or repo name…"
+              style={{
+                width: '100%', border: 'none', outline: 'none', background: 'transparent',
+                fontFamily: 'var(--mono)', fontSize: 14, color: 'var(--ink)',
+              }}
+            />
+          </div>
 
-            {/* List */}
-            <div style={{ maxHeight: '52vh', overflow: 'auto' }}>
-              {filtered.length === 0 && (
-                <div style={{ padding: 24, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--ink-mute)' }}>
-                  no results. <span style={{ color: 'var(--ink-dim)' }}>// the editor regrets the inconvenience.</span>
-                </div>
-              )}
-              {(() => {
-                let lastKind = null;
-                const GROUP_LABELS = {
-                  nav: '— Navigation —', open: '— Projects —', cmd: '— Shell —', egg: '— Easter Eggs —',
-                };
-                return filtered.map((c, i) => {
-                  const active = i === idx;
-                  const kindColor = {
-                    nav: 'var(--rouge)', open: 'var(--teal)', cmd: 'var(--forest)', egg: 'var(--gold)',
-                  }[c.kind];
-                  const showHeader = !q.trim() && c.kind !== lastKind;
-                  lastKind = c.kind;
-                  return React.createElement(React.Fragment, { key: i },
-                    showHeader && React.createElement('div', {
-                      style: {
-                        padding: '6px 16px 4px', fontFamily: 'var(--mono)', fontSize: 9,
-                        letterSpacing: '0.2em', textTransform: 'uppercase',
-                        color: 'var(--ink-mute)', borderTop: i > 0 ? '1px solid var(--rule)' : 'none',
-                        marginTop: i > 0 ? 2 : 0,
-                      }
-                    }, GROUP_LABELS[c.kind] || ''),
-                    React.createElement('div', {
-                      onMouseEnter: () => setIdx(i),
-                      onClick: () => runCommand(c),
-                      style: {
-                        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                        padding: '8px 16px', cursor: 'pointer',
-                        background: active ? 'var(--paper-2)' : 'transparent',
-                        borderLeft: `3px solid ${active ? kindColor : 'transparent'}`,
-                        fontFamily: 'var(--mono)', fontSize: 12,
-                      },
+          {filtered.length === 0 && (
+            <div style={{ padding: 24, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--ink-mute)' }}>
+              no results. <span style={{ color: 'var(--ink-dim)' }}>// the editor regrets the inconvenience.</span>
+            </div>
+          )}
+
+          {/* List */}
+          <div ref={listRef} id="cp-list" role="listbox" aria-label="Commands" tabIndex={-1} style={{ maxHeight: '52vh', overflow: 'auto' }}>
+            {(() => {
+              let lastKind = null;
+              const GROUP_LABELS = {
+                nav: '— Navigation —', open: '— Projects —', cmd: '— Shell —', egg: '— Easter Eggs —',
+              };
+              return filtered.map((c, i) => {
+                const active = i === idx;
+                const kindColor = {
+                  nav: 'var(--rouge)', open: 'var(--teal)', cmd: 'var(--forest)', egg: 'var(--gold)',
+                }[c.kind];
+                const showHeader = !q.trim() && c.kind !== lastKind;
+                lastKind = c.kind;
+                return React.createElement(React.Fragment, { key: i },
+                  showHeader && React.createElement('div', {
+                    role: 'presentation',
+                    style: {
+                      padding: '6px 16px 4px', fontFamily: 'var(--mono)', fontSize: 9,
+                      letterSpacing: '0.2em', textTransform: 'uppercase',
+                      color: 'var(--ink-mute)', borderTop: i > 0 ? '1px solid var(--rule)' : 'none',
+                      marginTop: i > 0 ? 2 : 0,
+                    }
+                  }, GROUP_LABELS[c.kind] || ''),
+                  React.createElement('div', {
+                    id: `cp-option-${i}`,
+                    role: 'option',
+                    'aria-selected': active,
+                    onMouseEnter: () => setIdx(i),
+                    onClick: () => runCommand(c),
+                    style: {
+                      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                      padding: '8px 16px', cursor: 'pointer',
+                      background: active ? 'var(--paper-2)' : 'transparent',
+                      borderLeft: `3px solid ${active ? kindColor : 'transparent'}`,
+                      fontFamily: 'var(--mono)', fontSize: 12,
                     },
-                      React.createElement('span', null,
-                        React.createElement('span', {
-                          style: { color: kindColor, fontSize: 9, letterSpacing: '0.1em',
-                            textTransform: 'uppercase', marginRight: 10 }
-                        }, c.kind === 'nav' ? '▸' : c.kind === 'open' ? '↗' : c.kind === 'cmd' ? '$' : '✦'),
-                        React.createElement('span', { style: { color: 'var(--ink)' } }, c.label),
-                      ),
+                  },
+                    React.createElement('span', null,
                       React.createElement('span', {
-                        style: { fontSize: 9, color: 'var(--ink-mute)', letterSpacing: '0.05em' }
-                      }, c.hint),
+                        'aria-hidden': true,
+                        style: { color: kindColor, fontSize: 9, letterSpacing: '0.1em',
+                          textTransform: 'uppercase', marginRight: 10 }
+                      }, c.kind === 'nav' ? '▸' : c.kind === 'open' ? '↗' : c.kind === 'cmd' ? '$' : '✦'),
+                      React.createElement('span', { style: { color: 'var(--ink)' } }, c.label),
                     ),
-                  );
-                });
-              })()}
-            </div>
+                    React.createElement('span', {
+                      style: { fontSize: 9, color: 'var(--ink-mute)', letterSpacing: '0.05em' }
+                    }, c.hint),
+                  ),
+                );
+              });
+            })()}
+          </div>
 
-            {/* Footer */}
-            <div style={{
-              padding: '8px 16px', borderTop: '1px solid var(--rule)',
-              background: 'var(--paper-3)',
-              display: 'flex', justifyContent: 'space-between',
-              fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-mute)',
-              letterSpacing: '0.08em',
-            }}>
-              <span>↑↓ navigate · ↩ select · esc close</span>
-              <span>{filtered.length} command{filtered.length === 1 ? '' : 's'}</span>
-            </div>
+          {/* Footer */}
+          <div style={{
+            padding: '8px 16px', borderTop: '1px solid var(--rule)',
+            background: 'var(--paper-3)',
+            display: 'flex', justifyContent: 'space-between',
+            fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-mute)',
+            letterSpacing: '0.08em',
+          }}>
+            <span>↑↓ navigate · ↩ select · esc close</span>
+            <span role="status">{filtered.length} command{filtered.length === 1 ? '' : 's'}</span>
           </div>
         </div>
-      )}
+      </dialog>
     </>
   );
 };
