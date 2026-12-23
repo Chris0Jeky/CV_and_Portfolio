@@ -41,18 +41,36 @@ for (const piece of document.querySelectorAll('[data-play]')) {
   });
 }
 
-// Before and after: one line of light to push across.
+// Before and after: one line of light to push across. It shows the whole of before, then sweeps to rest with most of
+// after in view. A hand on it stops that.
+const REST = 18, SWEEP = 2600;
 for (const piece of document.querySelectorAll('[data-compare]')) {
   const wipe = document.createElement('input');
-  Object.assign(wipe, { type: 'range', min: 0, max: 100, step: 1, value: 50, className: 'wipe' });
+  Object.assign(wipe, { type: 'range', min: 0, max: 100, step: 1, value: REST, className: 'wipe' });
   const [before, after] = [...piece.querySelectorAll('figcaption')].map(words => words.textContent);
   wipe.setAttribute('aria-label', `${before}, then ${after}`);
   const set = () => {
     piece.style.setProperty('--at', `${wipe.value}%`);
     wipe.setAttribute('aria-valuetext', `${100 - wipe.value}% ${after}`);
   };
-  wipe.addEventListener('input', set); set();
-  piece.append(wipe); piece.classList.add('wiping');
+  let sweeping = !calm;
+  wipe.addEventListener('input', () => { sweeping = false; set(); });
+  if (sweeping) wipe.value = 100;
+  set(); piece.append(wipe); piece.classList.add('wiping');
+  if (calm) continue;
+  const watch = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    const from = performance.now() + 900;
+    const sweep = now => {
+      if (!sweeping) return;
+      const t = Math.min(1, Math.max(0, (now - from) / SWEEP)), eased = t * t * (3 - 2 * t);
+      wipe.value = 100 - (100 - REST) * eased; set();
+      if (t < 1) requestAnimationFrame(sweep);
+    };
+    requestAnimationFrame(sweep);
+  }, { threshold: .6 });
+  watch.observe(piece);
 }
 
 // One number: guess it, then wait for the light to get there. Each unit takes as long as the one before.

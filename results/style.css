@@ -115,12 +115,12 @@ html:not(.js) .number .acts { display: none; }
 .wiping { aspect-ratio: 16 / 10; }
 .wiping figure { position: absolute; inset: 0; }
 .wiping img { height: 100%; }
-.wiping .after { clip-path: inset(0 0 0 var(--at)); }
-.wiping figcaption { position: absolute; bottom: 14px; padding: 5px 14px; border-radius: 99px; background: rgb(4 4 6 / .82); color: var(--text); }
-.wiping .before figcaption { left: 14px; } .wiping .after figcaption { right: 14px; }
+.wiping .after { clip-path: inset(0 0 -60px var(--at)); }
+.wiping figcaption { position: absolute; top: 100%; }
+.wiping .after figcaption { right: 0; }
 .wiping::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 18px 2px var(--light); pointer-events: none; }
-.wipe { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; touch-action: pan-y; cursor: ew-resize; }
-.compare .words { max-width: 60ch; margin: 34px auto 0; }
+.wipe { position: absolute; z-index: 2; inset: 0 -20px; width: calc(100% + 40px); height: 100%; margin: 0; touch-action: pan-y; cursor: ew-resize; }
+.compare .words { max-width: 60ch; margin: 72px auto 0; }
 
 /* Both sliders draw their own handle. */
 .guess, .wipe { appearance: none; background: none; }
@@ -132,8 +132,11 @@ html:not(.js) .number .acts { display: none; }
 .guess:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--text); outline-offset: 4px; }
 .guess:focus-visible::-moz-range-thumb { outline: 3px solid var(--text); outline-offset: 4px; }
 .wipe::-webkit-slider-runnable-track { height: 100%; }
-.wipe::-webkit-slider-thumb { appearance: none; width: 44px; height: 44px; margin-top: calc(28cqw); border: 2px solid var(--text); border-radius: 50%; background: rgb(4 4 6 / .7); }
-.wipe::-moz-range-thumb { width: 44px; height: 44px; border: 2px solid var(--text); border-radius: 50%; background: rgb(4 4 6 / .7); }
+.wipe::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; margin-top: 0; border: 2px solid var(--text); border-radius: 50%; background: rgb(4 4 6 / .7); }
+.wipe:focus-visible { outline: none; }
+.wipe:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--light); outline-offset: 3px; }
+.wipe:focus-visible::-moz-range-thumb { outline: 3px solid var(--light); outline-offset: 3px; }
+.wipe::-moz-range-thumb { width: 36px; height: 36px; border: 2px solid var(--text); border-radius: 50%; background: rgb(4 4 6 / .7); }
 
 /* Older results, and the foot */
 .older { max-width: 1180px; margin: var(--rest) auto 0; padding: 0 var(--gap); }

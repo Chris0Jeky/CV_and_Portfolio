@@ -155,6 +155,7 @@ export function load() {
 async function online(records) {
   const wrong = [];
   for (const r of records) {
+    console.log(`asking about ${r.repo} and the links of ${r.id}`);
     const visible = execFileSync('gh', ['api', `repos/${r.repo}`, '--jq', '.visibility'], { encoding: 'utf8' }).trim();
     if (visible !== 'public' && r.state !== 'private') wrong.push(`${r.id}: ${r.repo} is ${visible}, but the record says ${r.state}`);
     for (const url of new Set([r.open?.url, r.play?.url, r.proof.source])) {
@@ -175,5 +176,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (!existsSync(target) || readFileSync(target, 'utf8').replaceAll('\r\n', '\n') !== page(records).replaceAll('\r\n', '\n')) {
       console.error('results/index.html is out of date: run npm run results'); process.exitCode = 1;
     } else console.log(`results: ${records.length} records, page up to date`);
-  } else { writeFileSync(target, page(records)); console.log(`results: wrote ${records.length} records`); }
+  } else { writeFileSync(target, page(records)); console.log(`results: wrote ${records.length} records${process.argv.includes('--online') ? '; every repository is public and every link opened' : ''}`); }
 }

@@ -4,6 +4,8 @@ One page for finished work, newest first: https://chris0jeky.github.io/CV_and_Po
 
 ## Add a result
 
+Run the commands from the top of the repository. The folders below are inside `results/`.
+
 1. Write one file, `records/<date>-<short-name>.json`. Copy the record below and change it.
 2. If its shape needs a picture or a film, put that in `pictures/` or `films/`.
 3. Run `npm run results`. It checks the record, says in words what is wrong, and writes `index.html`.
@@ -11,8 +13,9 @@ One page for finished work, newest first: https://chris0jeky.github.io/CV_and_Po
 5. Run `npm run results -- --online`. It asks GitHub whether the repository is public and opens every link.
 6. Commit the record, its picture and `index.html`. Every push to `main` is live, so work on a branch.
 
-There is no layout to do. The shape decides how the room looks, the date decides where it goes, and the picture also
-hangs behind the black hole at the top. The newest eight get a room; older ones become a line under "Earlier".
+There is no layout to do. The shape decides how the room looks, the date decides where it goes (within a day, the short
+name in the file name decides), and the picture also hangs behind the black hole at the top: for a `compare` that is
+`after`, and a `number` is drawn as its two beams. The newest eight get a room; older ones become a line under "Earlier".
 
 ## A record
 
@@ -38,7 +41,7 @@ hangs behind the black hole at the top. The newest eight get a room; older ones 
 
 - `what`: one plain sentence, at most 140 characters. What someone can do or see, not how it was made.
 - `proof`: the one fact that shows it is true, where you read it, and the day you read it. Open the source and read the
-  number there; do not copy it from a summary. No invented users, quotes or measurements.
+  fact there, with its number if it has one; do not copy it from a summary. No invented users, quotes or measurements.
 - `date`: the day it was finished, the same as in the file name.
 - `state`: `live` (anyone can open it now, so `open` is required), `sketch` (not finished, and the page says so) or
   `private`. A private result has no `open` and needs `"ownerSaidYes"` with the day the owner agreed to show it. This
@@ -49,13 +52,20 @@ hangs behind the black hole at the top. The newest eight get a room; older ones 
 | `shape` | For | Its own fields |
 | --- | --- | --- |
 | `play` | something you can put a hand in | `"play": { "url", "label" }` and `picture`. The page at `url` opens in place when pressed, so it must allow framing: pages on chris0jeky.github.io do, Alibi does not |
-| `compare` | the same thing before and after | `"compare": { "before": { "file", "alt", "label" }, "after": { ... } }`, two pictures of the same size, no `picture` |
+| `compare` | the same thing before and after | `"compare": { "before": { "file", "alt", "label" }, "after": { ... } }`, two pictures of the same size, no `picture`. They lie on top of each other with a line to drag across; it comes to rest showing the right four fifths of `after`. `label` is a caption on each side: its name, or "Before" and "After" |
 | `number` | one number people guess wrong | `"number": { "question", "unit", "known": { "label", "value" }, "answer": { "label", "value" } }`, values up to 40, no picture. `question` gives the known value and asks for the other; `what` must not give the answer away |
 | `film` | something that happens in a few seconds | `"film": { "file", "seconds" }` and `picture`, the first frame. Square, silent, dark at the edges, ending on the frame worth keeping |
 
 Pictures are WebP, 1600 by 1000, at most 350 KB, with the thing itself in the middle, no
-buttons or titles in them, and nothing that matters in the outer fifth: a phone cuts the sides off. Films are MP4
-(H.264), at most 2.5 MB. `alt` says what is in the picture.
+buttons or titles in them, and nothing that matters in the outer fifth: a phone cuts the sides off a `play`
+picture. A `compare` shows both pictures whole, and a screen full of controls is fine there if that is what it was. Films are MP4
+(H.264), at most 2.5 MB. `alt` says what is in the picture. To make them from a
+screenshot or a recording:
+
+```sh
+ffmpeg -i shot.png -vf "scale=1600:1000:force_original_aspect_ratio=increase,crop=1600:1000" -quality 84 name.webp
+ffmpeg -i recording.mp4 -an -vf "crop=ih:ih,scale=800:800" -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart name.mp4
+```
 
 ## How it is made
 
