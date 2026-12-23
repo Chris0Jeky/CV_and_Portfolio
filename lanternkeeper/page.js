@@ -13,6 +13,7 @@ function tell() {
   const n = lit.filter(Boolean).length;
   $("tally").textContent = n === LAMPS.length ? "All six are lit" : n ? `${n} of ${LAMPS.length} lit` : "None lit yet";
   $("again").hidden = n < LAMPS.length;
+  document.documentElement.classList.toggle("lit", n === LAMPS.length);
 }
 function fit() {
   const r = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight;
