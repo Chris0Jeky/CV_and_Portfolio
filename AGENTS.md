@@ -60,6 +60,10 @@ TO TRY (one page for each project with nothing else to open on the web):
   lanternkeeper/                    ← A scene from local-asset-studio examples/lanternkeeper, with the picture's real recipe;
                                       walk.js holds the rules, page.js only draws
 
+SHARED AND MISTYPED LINKS:
+  Portfolio/images/share.png        ← The picture a shared link shows, made from scripts/share-card.html
+  404.html                          ← Shown at any wrong address, so its links are whole and it loads no other file
+
 GAME:
   gate/index.html                   ← "The Crate": get a bad change past the published merge rules
   gate/model.js                     ← Port of agent-harness scripts/merge_gate_model.py (GPL-3.0); change it only to follow
