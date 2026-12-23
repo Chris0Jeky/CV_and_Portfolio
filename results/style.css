@@ -112,7 +112,7 @@ html:not(.js) .number .acts { display: none; }
 .compare figure { position: relative; }
 .compare img { height: auto; }
 .compare figcaption { padding: 10px 0 22px; color: var(--muted); }
-.wiping { aspect-ratio: 16 / 10; }
+.wiping { aspect-ratio: 16 / 10; container-type: size; }
 .wiping figure { position: absolute; inset: 0; }
 .wiping img { height: 100%; }
 .wiping .after { clip-path: inset(0 0 -60px var(--at)); }
@@ -132,7 +132,7 @@ html:not(.js) .number .acts { display: none; }
 .guess:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--text); outline-offset: 4px; }
 .guess:focus-visible::-moz-range-thumb { outline: 3px solid var(--text); outline-offset: 4px; }
 .wipe::-webkit-slider-runnable-track { height: 100%; }
-.wipe::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; margin-top: 0; border: 2px solid var(--text); border-radius: 50%; background: rgb(4 4 6 / .7); }
+.wipe::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; margin-top: calc(50cqh - 20px); border: 2px solid var(--text); border-radius: 50%; background: rgb(4 4 6 / .7); }
 .wipe:focus-visible { outline: none; }
 .wipe:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--light); outline-offset: 3px; }
 .wipe:focus-visible::-moz-range-thumb { outline: 3px solid var(--light); outline-offset: 3px; }
