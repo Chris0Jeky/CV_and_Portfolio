@@ -65,11 +65,17 @@ window.Projects = function Projects() {
     style: {
       marginBottom: 16
     }
-  }, "The rest of the catalogue"), CATALOG.map(function (p, i) {
+  }, "The rest of the catalogue"), CATALOG.slice(0, 5).map(function (p) {
     return /*#__PURE__*/React.createElement(CatalogRow, _extends({
-      key: i
+      key: p.num
     }, p));
-  }))));
+  }), /*#__PURE__*/React.createElement(Fold, {
+    title: "".concat(CATALOG.length - 5, " more, mostly older")
+  }, CATALOG.slice(5).map(function (p) {
+    return /*#__PURE__*/React.createElement(CatalogRow, _extends({
+      key: p.num
+    }, p));
+  })))));
 };
 var TASKDECK_GPS = [{
   id: 'GP-01',
@@ -132,17 +138,56 @@ var CATALOG = [{
   num: '030',
   name: 'SwarmingLilMen',
   cat: 'simulation · in your browser · live',
-  stack: 'C# · .NET 8 · Raylib · SIMD',
+  stack: 'JavaScript · C# · .NET 8 · Raylib',
   desc: 'How does a crowd with no leader move as one? Fourteen simulations that run in the browser: circle a shoal of sardines as the dolphin, find the lowest valley under the fog, watch ants work a night market, let roads grow at night. Alongside them, a C# engine built on a Structure-of-Arrays layout, seeded and reproducible.',
   links: [{
     label: 'be the dolphin',
     href: 'https://chris0jeky.github.io/SwarmingLilMen/bait-ball/index.html'
   }, {
-    label: 'all twelve',
+    label: 'all fourteen',
     href: 'https://chris0jeky.github.io/SwarmingLilMen/'
   }, {
     label: 'repo',
     href: 'https://github.com/Chris0Jeky/SwarmingLilMen'
+  }]
+}, {
+  num: '047',
+  name: 'Developer Lens',
+  cat: 'devtool · runs on your machine · live demo',
+  stack: 'TypeScript · React · Node',
+  desc: 'Where did the attention go? Replays months of commits, pull requests and reviews week by week, each repository drifting towards the centre as it takes more of the work. Every reading lists its evidence and what it cannot show, and it is not a productivity score. The demo runs on invented projects; your own history is read on your own computer.',
+  links: [{
+    label: 'play the replay',
+    href: 'https://chris0jeky.github.io/developer-lens/'
+  }, {
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/developer-lens'
+  }]
+}, {
+  num: '046',
+  name: 'MDviewer',
+  cat: 'reader · in your browser · live',
+  stack: 'TypeScript · Shiki · KaTeX',
+  desc: 'A Markdown reader and editor whose PDFs keep tables, figures and code blocks whole when they fit on a page. The document never leaves the browser. There is a Windows app too, still a preview.',
+  links: [{
+    label: 'try a sample document',
+    href: 'https://mdviewer-c9r.pages.dev/'
+  }, {
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/MDviewer'
+  }]
+}, {
+  num: '044',
+  name: 'IdleHarbor',
+  cat: 'utility · Windows · v0.2.0',
+  stack: 'C++20 · Win32',
+  desc: 'Keeps a Windows PC awake while you wait for something long, and always shows its status and a way to stop it. It opens stopped, and the app has no network code and no telemetry.',
+  links: [{
+    label: 'project site',
+    href: 'https://chris0jeky.github.io/IdleHarbor/'
+  }, {
+    label: 'repo',
+    href: 'https://github.com/Chris0Jeky/IdleHarbor'
   }]
 }, {
   num: '038',
@@ -234,7 +279,7 @@ var CATALOG = [{
   name: 'Thread-safe C++ Music Library',
   cat: 'systems · c++17',
   stack: 'C++17 · std::thread',
-  desc: 'High-performance, thread-safe music library with fuzzy and regex search, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.',
+  desc: 'Thread-safe music library with its own search engine and full metadata support. In one of its tests a writer changes a track 200 times while a reader checks that the copy it holds stays the same.',
   links: [{
     label: 'project page',
     href: 'https://chris0jeky.github.io/CPP-ThreadSafe-Music-Library/'
@@ -272,8 +317,8 @@ var WORKSHOP_TOOLS = [{
   role: 'the pulse',
   line: 'Product signals, synthetic probes and release context in one desk, producing an evidence-backed next check instead of a score. Runs on Cloudflare Workers and D1.',
   links: [{
-    label: 'desk',
-    href: 'https://pulseboard-observatory.commit-atlas.workers.dev'
+    label: 'try the desk on sample data',
+    href: 'https://pulseboard-observatory.commit-atlas.workers.dev/?demo=release'
   }, {
     label: 'repo',
     href: 'https://github.com/Chris0Jeky/Pulseboard'
@@ -429,7 +474,9 @@ function MetricalgoFeature() {
     style: {
       color: 'var(--rouge)'
     }
-  }, "Metricalgo"), " is an options analytics platform in closed beta, where I work as a software engineer. I built its ", /*#__PURE__*/React.createElement("strong", null, "AI research assistant"), ". The model sees only a summary of backtests the user can see, tied to a content hash, so a changed result returns a conflict instead of a stale answer. Tool output is stripped of provider role markers, escaped and wrapped before it re-enters the model."), /*#__PURE__*/React.createElement("p", {
+  }, "Metricalgo"), " is an options analytics platform in closed beta, where I work as a software engineer. I built its ", /*#__PURE__*/React.createElement("strong", null, "AI research assistant"), ". The model sees only a summary of backtests the user can see, tied to a content hash, so a changed result returns a conflict instead of a stale answer. Tool output is stripped of provider role markers, escaped and wrapped before it re-enters the model."), /*#__PURE__*/React.createElement(Fold, {
+    title: "How the assistant and the backtests work"
+  }, /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.7,
@@ -441,7 +488,7 @@ function MetricalgoFeature() {
       lineHeight: 1.7,
       color: 'var(--ink-2)'
     }
-  }, "On the backtest side, profiling showed row loading dominated, so I built an indexed in-memory options store with normalised strikes, an optional Parquet and DuckDB reader that produces identical state, and an atomic warm cache, over a legacy MySQL store kept read-only. Every run is stamped with the engine version and input hashes."), /*#__PURE__*/React.createElement("div", {
+  }, "On the backtest side, profiling showed row loading dominated, so I built an indexed in-memory options store with normalised strikes, an optional Parquet and DuckDB reader that produces identical state, and an atomic warm cache, over a legacy MySQL store kept read-only. Every run is stamped with the engine version and input hashes.")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20,
       display: 'flex',
@@ -459,7 +506,9 @@ function MetricalgoFeature() {
         color: 'var(--ink-2)'
       }
     }, s);
-  }))), /*#__PURE__*/React.createElement(BacktestDemo, null)), /*#__PURE__*/React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement(BacktestDemo, null)), /*#__PURE__*/React.createElement(Fold, {
+    title: "Metricalgo, in five notes"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "term",
     style: {
       marginTop: 32
@@ -482,7 +531,7 @@ function MetricalgoFeature() {
     className: "prompt"
   }, "\u25B8"), " a written calculation spec is the authority for P&L and fees, checked by an independent Decimal reference calculator."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
-  }, "\u25B8"), " golden cases, QuantLib cross-checks and mutation tests guard the engine.")));
+  }, "\u25B8"), " golden cases, QuantLib cross-checks and mutation tests guard the engine."))));
 }
 function BacktestDemo() {
   var _useState = useState(10),
@@ -695,7 +744,9 @@ function TaskdeckFeature() {
     style: {
       color: 'var(--forest)'
     }
-  }, "Taskdeck"), " exists because most \"AI productivity tools\" mutate your data first and apologise later. Taskdeck does the opposite. The loop is", ' ', /*#__PURE__*/React.createElement("strong", null, "Capture \u2192 Triage \u2192 Review \u2192 Apply"), ":", ' ', "you paste anything (an email, a voice-note transcript, a checklist dump), it generates a structured ", /*#__PURE__*/React.createElement("em", null, "proposal diff"), " of what would change on your board, and ", /*#__PURE__*/React.createElement("strong", null, "the change waits"), " until you click \"apply.\" Built since v0.3.1 and not released yet: a key that lets an agent change a board directly. Those changes are recorded, and most can be undone until a later change touches the same fields."), /*#__PURE__*/React.createElement("p", {
+  }, "Taskdeck"), " exists because most \"AI productivity tools\" mutate your data first and apologise later. Taskdeck does the opposite. The loop is", ' ', /*#__PURE__*/React.createElement("strong", null, "Capture \u2192 Triage \u2192 Review \u2192 Apply"), ":", ' ', "you paste anything (an email, a voice-note transcript, a checklist dump), it generates a structured ", /*#__PURE__*/React.createElement("em", null, "proposal diff"), " of what would change on your board, and ", /*#__PURE__*/React.createElement("strong", null, "the change waits"), " until you click \"apply.\" Built since v0.3.1 and not released yet: a key that lets an agent change a board directly. Those changes are recorded, and most can be undone until a later change touches the same fields."), /*#__PURE__*/React.createElement(Fold, {
+    title: "How Taskdeck is built and tested"
+  }, /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -720,7 +771,7 @@ function TaskdeckFeature() {
       lineHeight: 1.65,
       color: 'var(--ink-2)'
     }
-  }, "Three workspace modes (", /*#__PURE__*/React.createElement("em", null, "guided"), " / ", /*#__PURE__*/React.createElement("em", null, "workbench"), " / ", /*#__PURE__*/React.createElement("em", null, "agent"), "), partitioned rate limiting, full OWASP baseline (CSP, X-Frame-Options, HSTS), OpenTelemetry instrumentation, and an MCP server for tool extensibility. The kind of plumbing you usually have to apologise for shipping without."), /*#__PURE__*/React.createElement("div", {
+  }, "Three workspace modes (", /*#__PURE__*/React.createElement("em", null, "guided"), " / ", /*#__PURE__*/React.createElement("em", null, "workbench"), " / ", /*#__PURE__*/React.createElement("em", null, "agent"), "), partitioned rate limiting, full OWASP baseline (CSP, X-Frame-Options, HSTS), OpenTelemetry instrumentation, and an MCP server for tool extensibility. The kind of plumbing you usually have to apologise for shipping without.")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 16,
       padding: 14,
@@ -786,13 +837,15 @@ function TaskdeckFeature() {
     "data-pb-project": "taskdeck",
     "data-pb-link": "site",
     style: {
-      borderColor: 'var(--forest)',
-      color: 'var(--forest)'
+      '--tint': 'var(--forest)'
     }
   }, "\u2197 Download for Windows"), /*#__PURE__*/React.createElement("a", {
     className: "btn",
     href: "#contact"
-  }, "\u25B7 Beta interest"))), /*#__PURE__*/React.createElement(TaskdeckMock, null)), /*#__PURE__*/React.createElement("div", {
+  }, "\u25B7 Beta interest"))), /*#__PURE__*/React.createElement("div", {
+    id: "taskdeck-board",
+    className: "feature-anchor"
+  }, /*#__PURE__*/React.createElement(TaskdeckMock, null))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32
     }
@@ -1010,6 +1063,7 @@ function TaskdeckMock() {
       }, it);
     }));
   })), /*#__PURE__*/React.createElement("div", {
+    className: "desk-only",
     style: {
       borderTop: '1px solid #1a2329',
       padding: '10px 14px',
@@ -1071,6 +1125,7 @@ function TaskdeckMock() {
       }
     }, "\u258D") : null));
   }))), /*#__PURE__*/React.createElement("div", {
+    className: "desk-only",
     style: {
       borderTop: '1px solid #1a2329',
       padding: '10px 14px',
@@ -1272,7 +1327,9 @@ function IPDFeature() {
     style: {
       color: 'var(--gold)'
     }
-  }, "NPDL"), " \u2014 the N-Person Prisoner's Dilemma Learning framework \u2014 is a research codebase and accompanying paper exploring ", /*#__PURE__*/React.createElement("em", null, "cooperation emergence"), " in repeated multi-agent games. ", /*#__PURE__*/React.createElement("strong", null, "Published in Springer proceedings at SGAI-AI 2025"), ", lead author, presented at conference."), /*#__PURE__*/React.createElement("p", {
+  }, "NPDL"), " \u2014 the N-Person Prisoner's Dilemma Learning framework \u2014 is a research codebase and accompanying paper exploring ", /*#__PURE__*/React.createElement("em", null, "cooperation emergence"), " in repeated multi-agent games. ", /*#__PURE__*/React.createElement("strong", null, "Published in Springer proceedings at SGAI-AI 2025"), ", lead author, presented at conference."), /*#__PURE__*/React.createElement(Fold, {
+    title: "The strategies, the networks and the citation"
+  }, /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 16,
       lineHeight: 1.65,
@@ -1296,7 +1353,7 @@ function IPDFeature() {
       margin: '20px 0',
       overflow: 'auto'
     }
-  }, "@inproceedings{tcaci_nipd_2025,\n  title     = \"Navigating the N-Person Prisoners' Dilemma:\n               From the Tragic Valley to the Collaborative Hill\",\n  author    = \"Tcaci, C. and Huyck, C.\",\n  booktitle = \"Artificial Intelligence XLII (SGAI-AI 2025)\",\n  publisher = \"Springer\",\n  year      = 2025,\n  note      = \"lead author \xB7 presented at conference\"\n}"), /*#__PURE__*/React.createElement("div", {
+  }, "@inproceedings{tcaci_nipd_2025,\n  title     = \"Navigating the N-Person Prisoners' Dilemma:\n               From the Tragic Valley to the Collaborative Hill\",\n  author    = \"Tcaci, C. and Huyck, C.\",\n  booktitle = \"Artificial Intelligence XLII (SGAI-AI 2025)\",\n  publisher = \"Springer\",\n  year      = 2025,\n  note      = \"lead author \xB7 presented at conference\"\n}")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 10,
@@ -1329,8 +1386,7 @@ function IPDFeature() {
     "data-pb-project": "npdl",
     "data-pb-link": "repo",
     style: {
-      borderColor: 'var(--gold)',
-      color: 'var(--gold)'
+      '--tint': 'color-mix(in srgb, var(--gold) 65%, var(--ink))'
     }
   }, "\u2197 NPDL repo"))), /*#__PURE__*/React.createElement("div", {
     "data-tilt": true,
@@ -1445,9 +1501,8 @@ function IPDFeature() {
     className: "btn",
     style: {
       marginTop: 12,
-      background: 'transparent',
-      borderColor: 'var(--term-amber)',
-      color: 'var(--term-amber)',
+      '--tint': 'var(--term-amber)',
+      '--on-tint': 'var(--ink)',
       fontSize: 10,
       padding: '6px 12px'
     },
@@ -1461,9 +1516,8 @@ function IPDFeature() {
     style: {
       marginTop: 12,
       marginLeft: 8,
-      background: 'transparent',
-      borderColor: 'var(--term-dim)',
-      color: 'var(--term-dim)',
+      '--tint': 'var(--term-dim)',
+      '--on-tint': 'var(--ink)',
       fontSize: 10,
       padding: '6px 12px'
     },
@@ -1494,6 +1548,7 @@ function FeatureHeader(_ref2) {
     tone = _ref2.tone;
   var color = tone === 'rouge' ? 'var(--rouge)' : tone === 'forest' ? 'var(--forest)' : tone === 'gold' ? 'var(--gold)' : tone === 'teal' ? 'var(--teal)' : 'var(--ink)';
   return /*#__PURE__*/React.createElement("div", {
+    className: "feature-head",
     style: {
       display: 'grid',
       gridTemplateColumns: '90px 1fr auto',
@@ -1564,6 +1619,7 @@ function CatalogRow(_ref4) {
     hover = _useState20[0],
     setHover = _useState20[1];
   return /*#__PURE__*/React.createElement("div", {
+    className: "catalog-row",
     onMouseEnter: function onMouseEnter() {
       return setHover(true);
     },

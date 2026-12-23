@@ -270,7 +270,9 @@ function GEDigitalReport() {
       color: 'var(--ink-dim)',
       fontSize: 14
     }
-  }, "legacy codebase \xB7 security automation \xB7 CI/CD \xB7 cloud deployment"))), /*#__PURE__*/React.createElement("div", {
+  }, "legacy codebase \xB7 security automation \xB7 CI/CD \xB7 cloud deployment"))), /*#__PURE__*/React.createElement(Fold, {
+    title: "The port checks, drawn, and four lessons"
+  }, /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 40
     }
@@ -308,7 +310,7 @@ function GEDigitalReport() {
     className: "warn"
   }, "\u26A0")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "dim"
-  }, "# 4."), " a per-product allow-list beats one rule for everyone.")));
+  }, "# 4."), " a per-product allow-list beats one rule for everyone."))));
 }
 function PipelineVisualization(_ref) {
   var scanned = _ref.scanned;

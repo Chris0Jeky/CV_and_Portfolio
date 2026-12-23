@@ -346,21 +346,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .content-section {
-    margin-bottom: 60px;
-}
-
-.content-section {
     margin-bottom: 80px;
-    opacity: 0;
-    transform: translateY(30px);
-    animation: fadeInUp 0.8s ease forwards;
-}
-
-@keyframes fadeInUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .content-section h2 {
@@ -771,6 +757,7 @@ h1, h2, h3, h4, h5 {
     height: 200%;
     background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 50%);
     animation: rotate 20s linear infinite;
+    pointer-events: none;
 }
 
 @keyframes rotate {
@@ -1122,3 +1109,15 @@ strong {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* A table of results, and commands to copy */
+.result-table { overflow-x: auto; margin-bottom: 25px; }
+.result-table table { width: 100%; border-collapse: collapse; color: var(--text-light); }
+.result-table th, .result-table td { padding: 12px 14px; border-bottom: 1px solid var(--glass-border); text-align: left; font-weight: 400; }
+.result-table thead th { color: var(--text-muted); font-weight: 600; }
+.result-table td, .result-table thead th:not(:first-child) { text-align: right; }
+.result-table caption { caption-side: bottom; padding-top: 18px; text-align: left; line-height: 1.7; }
+.result-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.highlight-box + .result-table { margin-top: 25px; }
+.run-it { overflow-x: auto; margin: 0 0 20px; padding: 20px; border: 1px solid var(--glass-border); border-radius: 12px; background: var(--card-bg); color: var(--text-light); text-align: left; line-height: 1.7; }
+.result-table:focus-visible, .run-it:focus-visible { outline: 2px solid var(--text-muted); outline-offset: 2px; }

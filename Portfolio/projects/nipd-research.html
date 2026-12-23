@@ -5,7 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Cpath d='M6 6h20v6h-7v14h-6V12H6z' fill='%23cc3a2e'/%3E%3C/svg%3E">
     <title>N-Person Iterated Prisoner's Dilemma Research - Cristian Tcaci</title>
-    <meta name="description" content="Multi-Agent Reinforcement Learning research on cooperation emergence in N-Person Iterated Prisoner's Dilemma scenarios">
+    <meta name="description" content="When does a group cooperate? In these simulations it depends on the vote: agents that answer each other one by one cooperate, and agents with a single vote for the whole group cooperate less.">
+    <meta property="og:title" content="N-Person Iterated Prisoner's Dilemma Research - Cristian Tcaci">
+    <meta property="og:description" content="When does a group cooperate? In these simulations it depends on the vote: agents that answer each other one by one cooperate, and agents with a single vote for the whole group cooperate less.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chris0jeky.github.io/CV_and_Portfolio/Portfolio/projects/nipd-research.html">
+    <meta property="og:image" content="https://chris0jeky.github.io/CV_and_Portfolio/Portfolio/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cristian Tcaci, software engineer, London. Working on data pipelines, platforms and developer tooling.">
+    <meta name="twitter:card" content="summary_large_image">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="project-detail.css">
@@ -42,7 +51,7 @@
                 <a href="../portfolio.html">Portfolio</a> / <a href="../portfolio.html#projects">Projects</a> / Research
             </div>
             <h1>N-Person Iterated Prisoner's Dilemma</h1>
-            <p class="subtitle">Investigating Cooperation Emergence through Multi-Agent Reinforcement Learning</p>
+            <p class="subtitle">Why a group cooperates when its members can answer each other one by one, and struggles when they cannot</p>
             <div class="project-meta">
                 <span><i class="fas fa-university"></i> Middlesex University</span>
                 <span><i class="fas fa-graduation-cap"></i> Undergraduate Thesis</span>
@@ -57,17 +66,28 @@
 <main class="project-content">
     <div class="container">
         
-        <!-- Executive Summary -->
+        <!-- The finding -->
         <section class="content-section">
-            <h2>Research Overview</h2>
+            <h2>The Finding</h2>
             <div class="highlight-box">
-                <p>This research explores the emergence of cooperation in N-Person Iterated Prisoner's Dilemma (NIPD) scenarios using Multi-Agent Reinforcement Learning (MARL). Moving beyond traditional two-player game theory, this work investigates how cooperation can evolve in complex multi-agent environments where self-interest typically leads to mutual defection. The research combines theoretical game theory with practical AI implementation, offering insights into cooperation dynamics that have applications in autonomous systems, economics, and social policy.</p>
+                <p>Give each agent a separate choice towards every other agent, and the group climbs what the paper calls the <strong>Collaborative Hill</strong>. Give each agent one choice for the whole group, and it usually slides towards the <strong>Tragic Valley</strong>, where agents defect. In the three groups below, the larger the group, the wider the gap.</p>
+            </div>
+            <div class="result-table" tabindex="0" role="region" aria-label="How often the learning agent cooperates, by group size and kind of vote">
+                <table>
+                    <caption>How often one agent that learns (Q-learning) cooperates in a group where all the others play tit for tat, over the last 50 of 5,000 rounds. From Table 2 of the paper.</caption>
+                    <thead><tr><th scope="col">Group</th><th scope="col">A choice for each</th><th scope="col">One choice for all</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">5 agents</th><td>93%</td><td>68%</td></tr>
+                        <tr><th scope="row">7 agents</th><td>94%</td><td>48%</td></tr>
+                        <tr><th scope="row">25 agents</th><td>92%</td><td>12%</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
         <!-- Research Context -->
         <section class="content-section">
-            <h2>Research Context & Motivation</h2>
+            <h2>Research Context</h2>
             <div class="research-context">
                 <div class="context-grid">
                     <div class="context-item">
@@ -76,7 +96,7 @@
                     </div>
                     <div class="context-item">
                         <h3>The N-Person Challenge</h3>
-                        <p>Extending to N players dramatically increases complexity. With multiple agents, cooperation becomes harder to achieve as the temptation to defect while others cooperate grows stronger.</p>
+                        <p>With two players you can answer the one who let you down. In a group with one choice for everybody, answering one defector means turning on all the others too.</p>
                     </div>
                     <div class="context-item">
                         <h3>Real-World Relevance</h3>
@@ -137,7 +157,7 @@
                     <div class="component-card">
                         <i class="fas fa-robot"></i>
                         <h4>Agent Design</h4>
-                        <p>Each agent uses Q-learning to adapt strategies based on game history. Agents maintain Q-tables for state-action pairs and update policies based on rewards received.</p>
+                        <p>Some agents follow a fixed rule, such as tit for tat or always defecting. Others use Q-learning: they keep a table of what each choice has paid after the last few rounds, and update it as they play.</p>
                     </div>
                     
                     <div class="component-card">
@@ -190,48 +210,17 @@
 
         <!-- Key Findings -->
         <section class="content-section">
-            <h2>Key Findings & Contributions</h2>
-            
-            <div class="findings-grid">
-                <div class="finding-card">
-                    <i class="fas fa-handshake"></i>
-                    <h3>Cooperation Emergence</h3>
-                    <p>Demonstrated that cooperation can emerge even in large groups when agents use appropriate learning mechanisms and reward structures.</p>
-                </div>
-                
-                <div class="finding-card">
-                    <i class="fas fa-chart-area"></i>
-                    <h3>Critical Mass Effect</h3>
-                    <p>Identified a "critical mass" phenomenon where cooperation becomes stable once a threshold percentage of agents adopt cooperative strategies.</p>
-                </div>
-                
-                <div class="finding-card">
-                    <i class="fas fa-project-diagram"></i>
-                    <h3>Network Influence</h3>
-                    <p>Network topology significantly affects cooperation dynamics. Small-world networks promote cooperation more effectively than random networks.</p>
-                </div>
-                
-                <div class="finding-card">
-                    <i class="fas fa-dna"></i>
-                    <h3>Evolved Strategies</h3>
-                    <p>Agents developed sophisticated strategies beyond simple tit-for-tat, including reputation-based cooperation and conditional reciprocity.</p>
-                </div>
-            </div>
-
-            <div class="contributions">
-                <h3>Academic Contributions</h3>
-                <ul>
-                    <li><strong>Novel Framework:</strong> Created extensible simulation framework for studying N-person game dynamics with reinforcement learning</li>
-                    <li><strong>Empirical Evidence:</strong> Provided comprehensive empirical analysis of cooperation emergence in multi-agent scenarios</li>
-                    <li><strong>Theoretical Insights:</strong> Identified key factors that promote cooperation in N-person games</li>
-                    <li><strong>Practical Applications:</strong> Framework applicable to real-world multi-agent coordination problems</li>
-                </ul>
-            </div>
+            <h2>What the Paper Shows</h2>
+            <ul>
+                <li><strong>Why the vote matters.</strong> With a choice for each agent, you can punish the one who defected and reward the one who did not. With one choice for everybody you can only answer the group, so a free rider gets away with it.</li>
+                <li><strong>Learners show it too.</strong> Where two agents learn from their payoffs and a third plays tit for tat, cooperation holds up with a choice for each and sinks with one choice for all.</li>
+                <li><strong>There is a way out of the valley.</strong> Two learners that remembered three rounds in place of two, and gave more weight to later rewards, cooperated about 72% of the time with one vote each. That was in a group of three, with a tit for tat player as the third.</li>
+            </ul>
         </section>
 
         <!-- Thesis vs Paper -->
         <section class="content-section">
-            <h2>Thesis Work & Publication</h2>
+            <h2>Thesis and Paper</h2>
             <div class="thesis-paper-comparison">
                 <div class="comparison-grid">
                     <div class="comparison-item">
@@ -247,10 +236,9 @@
                     <div class="comparison-item">
                         <h3>Research Paper (Published)</h3>
                         <ul>
-                            <li>Condensed findings for academic publication</li>
-                            <li>Focus on novel contributions and key results</li>
-                            <li>Refined methodology section</li>
-                            <li>Enhanced statistical analysis</li>
+                            <li>One question: what the kind of vote does to cooperation</li>
+                            <li>Simulations with fixed strategies and with Q-learning</li>
+                            <li>Groups of 3, 5, 7 and 25 agents</li>
                             <li>Published in the peer-reviewed SGAI-AI 2025 conference proceedings</li>
                         </ul>
                     </div>
@@ -261,9 +249,9 @@
 
         <!-- Future Directions -->
         <section class="content-section">
-            <h2>Impact & Future Directions</h2>
+            <h2>Where It Could Go</h2>
             <div class="impact-section">
-                <h3>Potential Applications</h3>
+                <h3>Possible uses, not yet tried</h3>
                 <div class="application-cards">
                     <div class="app-card">
                         <i class="fas fa-car"></i>
@@ -303,7 +291,7 @@
             <p>I'm always excited to discuss game theory, multi-agent systems, and cooperation dynamics. Whether you're interested in the technical details or potential applications, let's connect!</p>
             <div class="cta-buttons">
                 <a href="../portfolio.html#contact" class="btn btn-primary">Get In Touch</a>
-                <a href="https://github.com/Chris0Jeky" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View on GitHub</a>
+                <a href="https://github.com/Chris0Jeky/N-person-prisoners-dilemma-simulation" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View on GitHub</a>
                 <a href="../resources/pdfs/NIPD_Prisoners_Dilemma_Research.pdf" download class="btn btn-secondary">
                     <i class="fas fa-file-pdf"></i> Download Research Paper
                 </a>

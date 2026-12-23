@@ -5,7 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Cpath d='M6 6h20v6h-7v14h-6V12H6z' fill='%23cc3a2e'/%3E%3C/svg%3E">
     <title>C++ Audio Library Management System - Cristian Tcaci</title>
-    <meta name="description" content="Modern C++17 music library management system with advanced search capabilities and thread-safe operations">
+    <meta name="description" content="A music catalogue in C++17 with its own search engine, safe to use from several threads, and tested on Linux, macOS and Windows">
+    <meta property="og:title" content="C++ Audio Library Management System - Cristian Tcaci">
+    <meta property="og:description" content="A music catalogue in C++17 with its own search engine, safe to use from several threads, and tested on Linux, macOS and Windows">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chris0jeky.github.io/CV_and_Portfolio/Portfolio/projects/cpp-audio-library.html">
+    <meta property="og:image" content="https://chris0jeky.github.io/CV_and_Portfolio/Portfolio/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cristian Tcaci, software engineer, London. Working on data pipelines, platforms and developer tooling.">
+    <meta name="twitter:card" content="summary_large_image">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="project-detail.css">
@@ -42,7 +51,7 @@
                 <a href="../portfolio.html">Portfolio</a> / <a href="../portfolio.html#projects">Projects</a> / C++ Project
             </div>
             <h1>Audio Library Management System</h1>
-            <p class="subtitle">High-Performance Music Catalog with Advanced Search Capabilities</p>
+            <p class="subtitle">A music catalogue in C++17, with its own search engine</p>
             <div class="project-meta">
                 <span><i class="fas fa-calendar"></i> 2023-2024</span>
                 <span><i class="fas fa-university"></i> Middlesex University</span>
@@ -56,209 +65,64 @@
 <!-- Main Content -->
 <main class="project-content">
     <div class="container">
-        
-        <!-- Executive Summary -->
+
         <section class="content-section">
-            <h2>Executive Summary</h2>
+            <h2>Project Overview</h2>
             <div class="highlight-box">
-                <p>The Audio Library Management System is a comprehensive C++17 application that transforms a simple music catalog requirement into a professional-grade system. Originally developed as a university project, it showcases modern C++ best practices through thread-safe architecture, sophisticated data structures, and exceptional performance. The system handles <strong>100,000+ tracks</strong> with <strong>O(1) lookup performance</strong> and features <strong>5 different search modes</strong> including fuzzy matching and regex support.</p>
+                <p>A music catalogue that began as coursework for CST2550 on one hash table, and was later rebuilt. Now it has a search engine that can match five ways, and several threads can share one catalogue without any of them seeing a half-changed track.</p>
             </div>
         </section>
 
-        <!-- Key Features -->
         <section class="content-section">
-            <h2>Key Features</h2>
-            <div class="challenge-grid">
-                <div class="challenge-card">
-                    <i class="fas fa-search"></i>
-                    <h3>Advanced Search Engine</h3>
-                    <p>5 search modes: exact, prefix, substring, fuzzy (with edit distance), and regex patterns</p>
-                </div>
-                <div class="challenge-card">
-                    <i class="fas fa-database"></i>
-                    <h3>Multi-Index Architecture</h3>
-                    <p>Four hash-based indexes enabling O(1) lookups by title, artist, album, or genre</p>
-                </div>
-                <div class="challenge-card">
-                    <i class="fas fa-lock"></i>
-                    <h3>Thread-Safe Operations</h3>
-                    <p>Reader-writer locks using std::shared_mutex for concurrent access</p>
-                </div>
-                <div class="challenge-card">
-                    <i class="fas fa-file-import"></i>
-                    <h3>File Format Support</h3>
-                    <p>Import/export capabilities for CSV and JSON with robust error handling</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Technical Implementation -->
-        <section class="content-section">
-            <h2>Technical Implementation</h2>
-            
-            <div class="tech-stack">
-                <h3>Technology Stack</h3>
-                <div class="tech-tags">
-                    <span class="tech-tag">C++17</span>
-                    <span class="tech-tag">STL Containers</span>
-                    <span class="tech-tag">Smart Pointers</span>
-                    <span class="tech-tag">Threading</span>
-                    <span class="tech-tag">RAII</span>
-                    <span class="tech-tag">Catch2</span>
-                </div>
-            </div>
-
-            <div class="implementation-details">
-                <h3>Architecture Highlights</h3>
-                <ul>
-                    <li><strong>Memory Management:</strong> Zero memory leaks using std::shared_ptr for all dynamic allocations</li>
-                    <li><strong>Data Structures:</strong> std::unordered_multimap for efficient multi-field indexing</li>
-                    <li><strong>Concurrency:</strong> std::shared_mutex enabling multiple concurrent readers</li>
-                    <li><strong>Search Algorithm:</strong> Levenshtein distance implementation for fuzzy matching</li>
-                    <li><strong>Error Handling:</strong> Exception-safe design with RAII patterns throughout</li>
-                    <li><strong>Testing:</strong> Comprehensive unit tests covering edge cases and thread safety</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Performance Metrics -->
-        <section class="content-section metrics-section">
-            <h2>Performance & Quality Metrics</h2>
+            <h2>What Is in It</h2>
             <div class="metrics-grid">
                 <div class="metric-card">
-                    <div class="metric-value">O(1)</div>
-                    <div class="metric-label">Average Lookup Time</div>
-                    <div class="metric-description">Hash-based indexing for instant searches</div>
+                    <div class="metric-value">4</div>
+                    <div class="metric-label">hash indexes</div>
+                    <div class="metric-description">title, artist, album and genre</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-value">100K+</div>
-                    <div class="metric-label">Track Capacity</div>
-                    <div class="metric-description">Tested with large-scale datasets</div>
+                    <div class="metric-value">5</div>
+                    <div class="metric-label">ways to match</div>
+                    <div class="metric-description">exact, prefix, substring, fuzzy and regex</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-value">0</div>
-                    <div class="metric-label">Memory Leaks</div>
-                    <div class="metric-description">Smart pointer management throughout</div>
+                    <div class="metric-value">61</div>
+                    <div class="metric-label">test cases</div>
+                    <div class="metric-description">with Catch2</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-value">100%</div>
-                    <div class="metric-label">Warning-Free</div>
-                    <div class="metric-description">Clean compilation with -Wall -Wextra -Wpedantic</div>
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">systems</div>
+                    <div class="metric-description">Linux, macOS and Windows, on every push to main</div>
                 </div>
             </div>
         </section>
 
-        <!-- Key Capabilities -->
         <section class="content-section">
-            <h2>System Capabilities</h2>
-            
-            <div class="capability-section">
-                <h3><i class="fas fa-search-plus"></i> Search Functionality</h3>
-                <div class="capability-grid">
-                    <div class="capability-item">
-                        <h4>Exact Matching</h4>
-                        <p>Direct hash table lookups for perfect string matches across all indexed fields</p>
-                    </div>
-                    <div class="capability-item">
-                        <h4>Fuzzy Search</h4>
-                        <p>Typo-tolerant searching using Levenshtein distance algorithm with configurable threshold</p>
-                    </div>
-                    <div class="capability-item">
-                        <h4>Regex Support</h4>
-                        <p>Full regular expression pattern matching for complex search queries</p>
-                    </div>
-                    <div class="capability-item">
-                        <h4>Multi-Field Search</h4>
-                        <p>Simultaneous searching across title, artist, album, and genre fields</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="capability-section">
-                <h3><i class="fas fa-cogs"></i> Core Features</h3>
-                <div class="capability-grid">
-                    <div class="capability-item">
-                        <h4>Track Management</h4>
-                        <p>Add, remove, and update tracks with comprehensive metadata including ratings and play counts</p>
-                    </div>
-                    <div class="capability-item">
-                        <h4>Statistics & Analytics</h4>
-                        <p>Track library statistics, most played songs, and rating distributions</p>
-                    </div>
-                    <div class="capability-item">
-                        <h4>Import/Export</h4>
-                        <p>CSV and JSON file support with robust parsing and error handling</p>
-                    </div>
-                    <div class="capability-item">
-                        <h4>CLI Interface</h4>
-                        <p>User-friendly command-line interface with clear menus and input validation</p>
-                    </div>
-                </div>
-            </div>
+            <h2>How It Works</h2>
+            <ul>
+                <li><strong>Looking up a name.</strong> Title, artist, album and genre each have their own hash index, so finding an exact one takes about as long in a large library as in a small one.</li>
+                <li><strong>Searching for part of a name.</strong> The catalogue searches for a piece of a word. The search engine under it can also match whole words, beginnings, near misses (Levenshtein distance) and regular expressions. All but whole words read every indexed word, so they slow down as the library grows.</li>
+                <li><strong>Many threads.</strong> A <code>std::shared_mutex</code> lets many readers in at once, or one writer. A search hands back read-only snapshots of tracks, so a later change never alters a result you already hold.</li>
+                <li><strong>Files.</strong> It reads and writes CSV and JSON.</li>
+            </ul>
         </section>
 
-        <!-- Development Process -->
         <section class="content-section">
-            <h2>Development Journey</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fas fa-lightbulb"></i></div>
-                    <div class="timeline-content">
-                        <h3>Initial Design</h3>
-                        <p>Started with basic requirements for a music library system. Identified the need for efficient searching and scalability.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fas fa-code"></i></div>
-                    <div class="timeline-content">
-                        <h3>Architecture Redesign</h3>
-                        <p>Completely restructured from original hash table to multi-index architecture with smart pointers and modern C++ features.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fas fa-shield-alt"></i></div>
-                    <div class="timeline-content">
-                        <h3>Thread Safety</h3>
-                        <p>Implemented reader-writer locks to enable concurrent access, crucial for real-world applications.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fas fa-check-circle"></i></div>
-                    <div class="timeline-content">
-                        <h3>Testing & Polish</h3>
-                        <p>Added comprehensive unit tests, fixed edge cases, and achieved 100% clean compilation.</p>
-                    </div>
-                </div>
-            </div>
+            <h2>How It Is Checked</h2>
+            <ul>
+                <li><strong>Warnings are errors.</strong> It builds with <code>-Wall -Wextra -Wpedantic -Werror</code>, and <code>/W4 /WX</code> on Windows, so one warning stops the build.</li>
+                <li><strong>Threads get their own tests.</strong> In one, a writer changes a track 200 times while a reader checks that the copy it holds never changes.</li>
+                <li><strong>What is not measured.</strong> The repository has no benchmark yet, so this page gives no figure for speed or size.</li>
+            </ul>
         </section>
 
-        <!-- Lessons Learned -->
-        <section class="content-section">
-            <h2>Technical Insights</h2>
-            <div class="lessons-grid">
-                <div class="lesson-card">
-                    <h3>Modern C++ Best Practices</h3>
-                    <p>Leveraged C++17 features like std::optional, structured bindings, and if-init statements for cleaner, safer code.</p>
-                </div>
-                <div class="lesson-card">
-                    <h3>Performance vs. Flexibility</h3>
-                    <p>Balanced the trade-offs between search performance and memory usage by maintaining multiple indexes.</p>
-                </div>
-                <div class="lesson-card">
-                    <h3>Error Handling Strategy</h3>
-                    <p>Implemented comprehensive input validation and graceful error recovery for a robust user experience.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Call to Action -->
         <section class="content-section cta-section">
             <h2>Explore the Code</h2>
-            <p>Interested in the implementation details? The full source code, documentation, and build instructions are available on GitHub.</p>
+            <p>The source, the tests and the build instructions are on GitHub.</p>
             <div class="cta-buttons">
-                <a href="https://github.com/Chris0Jeky/CPP-ThreadSafe-Music-Library" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                    <i class="fab fa-github"></i> View on GitHub
-                </a>
+                <a href="https://github.com/Chris0Jeky/CPP-ThreadSafe-Music-Library" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> View on GitHub</a>
                 <a href="../portfolio.html#contact" class="btn btn-secondary">Get In Touch</a>
             </div>
         </section>

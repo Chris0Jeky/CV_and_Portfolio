@@ -1,6 +1,6 @@
 # Pulseboard SDK v3
 
-The live portfolio (`Portfolio/portfolio.html`) loads `Portfolio/pulseboard.js`, the Pulseboard SDK 3.3.0
+The live portfolio (`Portfolio/portfolio.html`) loads `Portfolio/pulseboard.js`, the Pulseboard SDK 3.3.1
 built for project id `portfolio` by Pulseboard's `observatory/adapters/build-sdk.mjs` (Chris0Jeky/Pulseboard#105).
 Do not edit the artifact: rebuild it from a Pulseboard checkout and update the sha256 in `observatory.lock.json`.
 
@@ -39,7 +39,7 @@ is absent, blocked or inert:
 - `contact.requested` `{ channel }`: `email` (copy address), `github`, `linkedin`. A request is a click, not a
   confirmed message.
 
-There is no CV download on the live page, so `cv.downloaded` is not wired.
+The links to the CV and its PDF are not counted, so `cv.downloaded` is not wired.
 
 ## Origin
 

@@ -10,6 +10,11 @@
 <meta property="og:description" content="Software engineer · data pipelines, platforms, developer tooling · London">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chris0jeky.github.io/CV_and_Portfolio/Portfolio/portfolio.html">
+<meta property="og:image" content="https://chris0jeky.github.io/CV_and_Portfolio/Portfolio/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cristian Tcaci, software engineer, London. Working on data pipelines, platforms and developer tooling.">
+<meta name="twitter:card" content="summary_large_image">
 <script defer src="pulseboard.js"></script>
 <script defer src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
 <script defer src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
@@ -32,7 +37,7 @@
     --ink-dim: #5a554d;
     --ink-mute: #8a847a;
     --rule: #1a1817;
-    --rouge: #cc3a2e;
+    --rouge: #c9392c; /* the lightest red that still reads at 4.5 to 1 on --paper */
     --forest: #1a4d3a;
     --gold: #b08a2e;
     --teal: #2a6b78;
@@ -122,16 +127,27 @@
   }
   .arrow { font-family: var(--hand); font-size: 26px; color: var(--rouge); }
   .ascii { white-space: pre; font-family: var(--mono); }
+  /* A coloured button sets --tint, and --on-tint where paper is too light to read on it. */
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
+    position: relative; display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--sans); font-size: 12px; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 10px 18px; border: 1.5px solid var(--ink); background: transparent;
-    color: var(--ink); cursor: pointer; text-decoration: none;
+    padding: 10px 18px; border: 1.5px solid var(--tint, var(--ink)); background: transparent;
+    color: var(--tint, var(--ink)); cursor: pointer; text-decoration: none;
   }
-  .btn:hover { background: var(--ink); color: var(--paper); }
-  .btn-rouge { border-color: var(--rouge); color: var(--rouge); }
-  .btn-rouge:hover { background: var(--rouge); color: var(--paper); }
+  /* effects.js pulls these towards the mouse with transform, so a press uses translate and the two add up. */
+  .btn, .navbar a {
+    transition: transform var(--pull, 0.4s) cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.12s ease-out,
+      box-shadow 0.12s ease-out, background-color 0.16s, color 0.16s;
+  }
+  .btn:hover { background: var(--tint, var(--ink)); color: var(--on-tint, var(--paper)); box-shadow: 3px 3px 0 var(--rouge); }
+  .btn-rouge { --tint: var(--rouge); }
+  .btn-rouge:hover { box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { translate: 3px 3px; box-shadow: none; }
+  /* A pressed button moves, so this keeps the pointer on it at the edge and the click still counts. */
+  .btn:active::before { content: ''; position: absolute; inset: -6px; }
+  .btn:disabled { cursor: default; translate: none; box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { .btn, .navbar a { transition: none; } .btn:active { translate: none; } }
   input[type="range"] {
     -webkit-appearance: none; appearance: none; height: 4px;
     background: var(--rule); width: 100%;
@@ -225,20 +241,17 @@
   .thread a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
   .thread a:hover { color: var(--ink); text-decoration-thickness: 3px; }
   section[tabindex="-1"]:focus, [tabindex="-1"].plate:focus, .feature-anchor:focus { outline: none; }
-  .ledger { border-bottom: 2px solid var(--rule); }
-  .ledger-head, .ledger-row { display: grid; grid-template-columns: 1fr 2.4fr; }
-  .ledger-head { grid-template-columns: 1fr 1.4fr 1fr; border-bottom: 2px solid var(--rule); }
-  .ledger-head span { padding: 0 24px 10px 0; }
-  .ledger-head span:last-child { padding-left: 24px; padding-right: 0; border-left: 3px solid var(--rouge); }
+  .ledger { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
+  .ledger-row { display: grid; grid-template-columns: 1fr 1.9fr 1fr; align-items: baseline; padding: 14px 0; }
   .ledger-row + .ledger-row { border-top: 1px solid var(--paper-3); }
-  .ledger-tool { padding: 16px 24px 16px 0; }
-  .ledger-tool h3 { font-size: 26px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; margin: 0 0 6px; }
+  .ledger-tool { padding-right: 24px; }
+  .ledger-tool h3 { font-size: 26px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; margin: 0 0 4px; }
   .ledger-tool .label { font-size: 10px; letter-spacing: 0.12em; }
-  .ledger-row dl { display: grid; grid-template-columns: 1.4fr 1fr; margin: 0; }
-  .ledger-row dl > div { padding: 18px 24px 18px 0; }
-  .ledger-row dd { margin: 0; line-height: 1.45; }
-  .ledger-row .ledger-yours { padding-left: 24px; padding-right: 0; border-left: 3px solid var(--rouge); font-style: italic; }
-  .ledger-row dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ledger p { margin: 0; line-height: 1.45; }
+  .ledger-row p { padding-right: 32px; }
+  .ledger-open { padding: 6px 0 6px 20px; border-left: 3px solid var(--rouge); font-family: var(--mono); font-size: 13px; }
+  .ledger .ledger-turn { padding: 20px 0; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--paper-3);
+    font-style: italic; font-size: 20px; text-wrap: balance; }
   .thread-sub { margin: 72px 0 28px; font-weight: 400; }
   .plate, .feature-anchor { scroll-margin-top: 72px; }
   .plate { display: grid; gap: 20px; }
@@ -263,16 +276,12 @@
   @media (max-width: 900px) {
     .thread-lead, .ledger-row, .plate-pair { grid-template-columns: minmax(0, 1fr); }
     .thread-lead { gap: 20px; }
-    .ledger { border-top: 2px solid var(--rule); }
-    .ledger-head { display: none; }
-    .ledger-row { padding: 18px 0; }
+    .ledger-row { padding: 16px 0 10px; }
     .ledger-row + .ledger-row { border-top-color: var(--rule); }
-    .ledger-tool { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 14px; padding: 0 0 10px; }
+    .ledger-tool { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 14px; padding: 0 0 6px; }
     .ledger-tool h3 { margin: 0; }
-    .ledger-row dl { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .ledger-row dl > div { padding: 0; }
-    .ledger-row .ledger-yours { padding-left: 14px; }
-    .ledger-row dt { position: static; width: auto; height: auto; clip-path: none; font-style: normal; font-size: 10px; margin-bottom: 2px; }
+    .ledger-row p { padding: 0 0 4px; font-size: 16px; }
+    .ledger-open { display: flex; align-items: center; min-height: 44px; padding: 0 0 0 12px; }
     .plate-wide, .plate-fleet { grid-template: "head" auto "fig" auto "body" auto / minmax(0, 1fr); }
     .plate-pair { gap: 56px; margin-top: 56px; }
     .plate-low { margin-top: 0; }
@@ -324,6 +333,12 @@
   .first-words h1 { margin: 0 0 28px; font-family: var(--serif); font-size: clamp(48px, 7vw, 92px); font-weight: 400; letter-spacing: -0.04em; line-height: 0.95; }
   .first-words p { margin: 0 0 28px; max-width: 580px; font-family: var(--serif); font-size: 22px; line-height: 1.5; color: var(--ink-2); }
 
+  .masthead { padding-top: 32px; }
+  .masthead-sub { display: flex; }
+  .hero { padding: 56px 0 64px; }
+  .hero-kicker { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .hero-lede { font-family: var(--serif); font-size: 22px; line-height: 1.5; max-width: 580px; margin: 0 0 28px; color: var(--ink-2); }
+
   .nav-status { white-space: nowrap; }
   .radar-label { font-size: 15px; letter-spacing: 0.04em !important; }
 
@@ -337,10 +352,30 @@
     .nav-inner .mobile-menu-btn { min-width: 44px; min-height: 44px; }
   }
 
-  /* Phone */
+  /* Between a tablet and a desk the bar has room for the links, but not for the counter too. */
+  @media (max-width: 1240px) {
+    .nav-inner { gap: 16px; }
+    .nav-inner > a { white-space: nowrap; }
+    .nav-inner > a span, .nav-inner #tcaci-counter { display: none; }
+    .nav-links { gap: 22px; }
+  }
+  /* Phone. The name, what he does and the buttons fit on the first screen, so the newspaper's trimmings go. */
   @media (max-width: 359px) { .nav-inner .tcaci-toggle-label { display: none; } }
-  @media (max-width: 719px) {
+  @media screen and (max-width: 719px) {
     #tcaci-counter, .cp-launcher { display: none; }
+    #marquee, .masthead-sub, .desk-only { display: none !important; }
+    .first-words { padding-top: 157px; }
+    .first-words p, .hero-lede { font-size: 19px; line-height: 1.45; margin-bottom: 20px; }
+    .masthead { padding-top: 14px; }
+    .hero { padding: 18px 0 40px; }
+    .hero-kicker { margin-bottom: 18px; }
+    .btn { min-height: 44px; }
+    .fold { margin: 16px 0; }
+    .feature-head { gap: 8px !important; }
+    .feature-head > div { text-align: left !important; }
+    .catalog-row { gap: 10px !important; }
+    .contact-row { grid-template-columns: minmax(0, 1fr) 30px !important; gap: 4px 16px !important; }
+    .contact-row > :first-child { grid-column: 1 / -1; }
     .nav-inner > a span { display: none; }
     footer [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
     footer .container > div:last-child { flex-wrap: wrap; gap: 4px 16px; }
@@ -351,7 +386,7 @@
     #paper-shader, #tcaci-boot { display: none !important; }
     body { background: var(--paper) !important; background-image: none !important; }
     .ink-underline::after { display: none !important; }
-    .thread h2, .thread-sub { break-after: avoid; }
+    .thread h2, .thread-sub, .ledger-turn { break-after: avoid; }
     .plate, .plate-pair { display: block; }
     .thread-lead, .ledger-row, .plate { break-inside: avoid; }
     .plate figure { margin: 14px 0; }
@@ -376,6 +411,7 @@
   <a href="#experience">Experience</a>
   <a href="#projects">Projects</a>
   <a href="#skills">Skills</a>
+  <a href="../CV/cv.html">CV</a>
   <a href="#contact">Contact</a>
   <button type="button" class="btn mobile-nav-palette" id="mobile-nav-palette" aria-haspopup="dialog" aria-controls="command-palette">Command palette</button>
 </dialog>

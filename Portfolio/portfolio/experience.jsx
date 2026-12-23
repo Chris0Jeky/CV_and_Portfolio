@@ -165,6 +165,7 @@ function GEDigitalReport() {
         </aside>
       </div>
 
+      <Fold title="The port checks, drawn, and four lessons">
       {/* Pipeline visualization */}
       <div style={{ marginTop: 40 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
@@ -184,6 +185,7 @@ function GEDigitalReport() {
         <div><span className="dim"># 3.</span> most of the work is telling noise from real exposure <span className="warn">⚠</span></div>
         <div><span className="dim"># 4.</span> a per-product allow-list beats one rule for everyone.</div>
       </div>
+      </Fold>
     </article>
   );
 }

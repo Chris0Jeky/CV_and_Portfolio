@@ -48,6 +48,8 @@ function Nav() {
   }, "Projects"), /*#__PURE__*/React.createElement("a", {
     href: "#skills"
   }, "Skills"), /*#__PURE__*/React.createElement("a", {
+    href: "../CV/cv.html"
+  }, "CV"), /*#__PURE__*/React.createElement("a", {
     href: "#contact"
   }, "Contact")), /*#__PURE__*/React.createElement("span", {
     className: "nav-status",

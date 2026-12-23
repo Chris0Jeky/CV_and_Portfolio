@@ -19,6 +19,7 @@ window.WealthLensFeature = function WealthLensFeature() {
             household wealth in Great Britain is about <strong>£13.6 trillion</strong> (ONS,
             April 2020 to March 2022) and most people have no idea what that distribution looks like.
           </p>
+          <Fold title="What is in WealthLens, and how it is built">
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)' }}>
             Twelve datasets. Twelve chart articles. Every number cites its source URL and
             access date. Eleven of the twelve are reproducible from a Python script you
@@ -41,6 +42,7 @@ window.WealthLensFeature = function WealthLensFeature() {
             a CI matrix of ruff, mypy, bandit, vue-tsc and vitest. <em>The boring half
             of "open civic data" is exactly why most attempts at it stop after one chart.</em>
           </p>
+          </Fold>
           <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {['Python 3.11','FastAPI','Pydantic','Pandas','Vue 3','TypeScript','Pinia','ECharts','Tailwind','Vite','GitHub Actions'].map(s => (
               <span key={s} style={{
@@ -51,11 +53,11 @@ window.WealthLensFeature = function WealthLensFeature() {
           </div>
           <div style={{ marginTop: 24, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <a className="btn" href="https://chris0jeky.github.io/wealthlens-hq/tools/middle-household" target="_blank" rel="noopener noreferrer" data-pb-project="wealthlens" data-pb-link="site"
-              style={{ borderColor: 'var(--teal)', color: 'var(--teal)' }}>▷ One question: where do you live?</a>
+              style={{ '--tint': 'var(--teal)' }}>▷ One question: where do you live?</a>
             <a className="btn" href="https://chris0jeky.github.io/wealthlens-hq/" target="_blank" rel="noopener" data-pb-project="wealthlens" data-pb-link="site"
-              style={{ borderColor: 'var(--teal)', color: 'var(--teal)' }}>▷ Live site</a>
+              style={{ '--tint': 'var(--teal)' }}>▷ Live site</a>
             <a className="btn" href="https://github.com/Chris0Jeky/wealthlens-hq" target="_blank" rel="noopener" data-pb-project="wealthlens" data-pb-link="repo"
-              style={{ borderColor: 'var(--teal)', color: 'var(--teal)' }}>↗ Repo</a>
+              style={{ '--tint': 'var(--teal)' }}>↗ Repo</a>
           </div>
           <div style={{ marginTop: 16, fontFamily: 'var(--sans)', fontSize: 11,
             color: 'var(--ink-dim)', letterSpacing: '0.05em' }}>
@@ -82,6 +84,7 @@ window.WealthLensFeature = function WealthLensFeature() {
       </div>
 
       {/* Field note */}
+      <Fold title="WealthLens, in five notes">
       <div className="term" style={{ marginTop: 24 }}>
         <span className="term-label">$ tail -f architecture.notes</span>
         <div><span className="prompt">▸</span> every chart cites its source. <span className="cyan">no exceptions.</span> if a number can't link back to ons/hmrc/wid/boe/dwp, it doesn't ship.</div>
@@ -90,6 +93,7 @@ window.WealthLensFeature = function WealthLensFeature() {
         <div><span className="prompt">▸</span> values: <span className="cyan">data first, opinion second</span> · open source always · accessible by default · non-partisan.</div>
         <div><span className="prompt">▸</span> embed codes for journalists and share buttons: <span className="ok">shipped</span>.</div>
       </div>
+      </Fold>
     </article>
   );
 };

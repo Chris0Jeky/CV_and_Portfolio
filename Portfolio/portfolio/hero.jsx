@@ -16,14 +16,14 @@ window.Hero = function Hero({ onAccept }) {
   }, [state]);
 
   return (
-    <section style={{ paddingTop: 56, paddingBottom: 64, position: 'relative' }}>
+    <section className="hero" style={{ position: 'relative' }}>
       <div className="container">
         {/* Top kicker */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 40 }}>
+        <div className="hero-kicker">
           <div className="label" style={{ color: 'var(--rouge)' }}>
             ✦ SOFTWARE ENGINEER · LONDON
           </div>
-          <div className="label">PROPOSED CHANGE · pending review</div>
+          <div className="label desk-only">PROPOSED CHANGE · pending review</div>
         </div>
 
         {/* Hero grid */}
@@ -54,10 +54,7 @@ window.Hero = function Hero({ onAccept }) {
               </span>
             </div>
 
-            <p style={{
-              fontFamily: 'var(--serif)', fontSize: 22, lineHeight: 1.5, maxWidth: 580,
-              margin: '0 0 28px', color: 'var(--ink-2)',
-            }}>
+            <p className="hero-lede">
               Software engineer working on <em style={{ color: 'var(--rouge)' }}>data
               pipelines, platforms and developer tooling</em>. At{' '}
               <strong>Metricalgo</strong>, an options analytics platform, I built the{' '}
@@ -69,6 +66,7 @@ window.Hero = function Hero({ onAccept }) {
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }}>
               <a className="btn btn-rouge" href="#experience">▷ Experience</a>
               <a className="btn" href="#projects">▷ Selected work</a>
+              <a className="btn" href="../CV/cv.html">▷ CV</a>
               <a className="btn" href="#contact">✉ Get in touch</a>
             </div>
           </div>
@@ -117,34 +115,34 @@ function ProposalCard({ state, setState }) {
           <span style={{ color: 'var(--rouge)' }}>●</span> proposal #043
           <span style={{ marginLeft: 12, color: 'var(--ink-mute)' }}>main ← portfolio/v4</span>
         </span>
-        <span style={{ color: 'var(--ink-mute)' }}>+14 −1</span>
+        <span style={{ color: 'var(--ink-mute)' }}>+12 −1</span>
       </div>
 
       {/* Diff body */}
       <div style={{ fontFamily: 'var(--mono)', fontSize: 12.5, lineHeight: 1.7,
         padding: '14px 0', color: 'var(--ink-2)' }}>
         <DiffLine kind="meta">@@ identity.yml @@</DiffLine>
-        <DiffLine kind="del">- title: "Backend · Platform · Civic Data"</DiffLine>
-        <DiffLine kind="add">+ title: "Software Engineer"</DiffLine>
-        <DiffLine kind="add">+ education: "BSc CS · First Class · Middlesex 2025"</DiffLine>
-        <DiffLine kind="add">+ published: "Springer · SGAI-AI 2025 · lead author"</DiffLine>
-        <DiffLine kind="add">+ focus: "data pipelines · platforms · tooling"</DiffLine>
+        <DiffLine kind="del">title: "Backend · Platform · Civic Data"</DiffLine>
+        <DiffLine kind="add">title: "Software Engineer"</DiffLine>
+        <DiffLine kind="add">education: "BSc CS · First Class · Middlesex 2025"</DiffLine>
+        <DiffLine kind="add">published: "Springer · SGAI-AI 2025 · lead author"</DiffLine>
+        <DiffLine kind="add">focus: "data pipelines · platforms · tooling"</DiffLine>
         <DiffLine> </DiffLine>
         <DiffLine kind="meta">@@ now.yml @@</DiffLine>
-        <DiffLine kind="add">+ work:</DiffLine>
-        <DiffLine kind="add">+   - metricalgo   # AI research assistant</DiffLine>
-        <DiffLine kind="add">+   - middlesex    # reporting pipelines</DiffLine>
-        <DiffLine kind="add">+   - deliverasoft # contract work</DiffLine>
-        <DiffLine kind="add">+ building:</DiffLine>
-        <DiffLine kind="add">+   - taskdeck     # work platform · v0.3.1</DiffLine>
-        <DiffLine kind="add">+   - heedline     # browser security</DiffLine>
-        <DiffLine kind="add">+   - local-asset-studio</DiffLine>
+        <DiffLine kind="add">work:</DiffLine>
+        <DiffLine kind="add">  - metricalgo   # AI research assistant</DiffLine>
+        <DiffLine kind="add">  - middlesex    # reporting pipelines</DiffLine>
+        <DiffLine kind="add">  - deliverasoft # contract work</DiffLine>
+        <DiffLine kind="add">building:</DiffLine>
+        <DiffLine kind="add">  - taskdeck     # work platform · v0.3.1</DiffLine>
+        <DiffLine kind="add">  - heedline     # browser security</DiffLine>
+        <DiffLine kind="add">  - local-asset-studio</DiffLine>
       </div>
 
       {/* Action footer */}
       <div style={{
         borderTop: '1px solid var(--rule)', padding: '14px 16px',
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px 12px',
         background: 'var(--paper-3)',
       }}>
         <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-dim)' }}>
@@ -152,15 +150,15 @@ function ProposalCard({ state, setState }) {
           {state === 'accepted' && <span style={{color: 'var(--forest)'}}>✓ applied · merged into main</span>}
           {state === 'rejected' && <span style={{color: 'var(--rouge)'}}>✗ withdrawn · try again?</span>}
         </span>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, whiteSpace: 'nowrap' }}>
           <button className="btn" style={{ padding: '6px 12px', fontSize: 11 }}
             onClick={() => setState('rejected')} disabled={state === 'accepted'}>
             ✗ Reject
           </button>
           <button className="btn btn-rouge" style={{
-            padding: '6px 12px', fontSize: 11,
-            background: state === 'accepted' ? 'var(--rouge)' : 'transparent',
-            color: state === 'accepted' ? 'var(--paper)' : 'var(--rouge)',
+            padding: '6px 12px', fontSize: 11, '--tint': 'color-mix(in srgb, var(--rouge) 80%, var(--ink))',
+            background: state === 'accepted' ? 'var(--rouge)' : undefined,
+            color: state === 'accepted' ? 'var(--paper)' : undefined,
           }} onClick={() => setState('accepted')} disabled={state === 'accepted'}>
             ✓ {state === 'accepted' ? 'Applied' : 'Accept & publish'}
           </button>
@@ -187,7 +185,7 @@ function DiffLine({ kind = 'ctx', children }) {
   return (
     <div style={{ background: colors.bg, padding: '0 16px', display: 'flex', gap: 12 }}>
       <span style={{ color: colors.color, width: 10 }}>{colors.mark}</span>
-      <span style={{ color: kind === 'meta' ? colors.color : undefined }}>{children}</span>
+      <span style={{ color: kind === 'meta' ? colors.color : undefined, whiteSpace: 'pre-wrap' }}>{children}</span>
     </div>
   );
 }

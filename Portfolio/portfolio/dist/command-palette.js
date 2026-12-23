@@ -89,6 +89,20 @@ window.CommandPalette = function CommandPalette() {
       action: function action() {
         return location.hash = '#contact';
       }
+    }, {
+      kind: 'nav',
+      label: 'read · CV',
+      hint: 'page',
+      action: function action() {
+        location.href = '../CV/cv.html';
+      }
+    }, {
+      kind: 'nav',
+      label: 'read · CV as a PDF',
+      hint: 'two pages',
+      action: function action() {
+        location.href = '../CV/Cristian-Tcaci-CV.pdf';
+      }
     },
     // ── Projects ──
     {

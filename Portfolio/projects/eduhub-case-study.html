@@ -6,6 +6,15 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Cpath d='M6 6h20v6h-7v14h-6V12H6z' fill='%23cc3a2e'/%3E%3C/svg%3E">
     <title>EduHub - After School Lessons Platform | Cristian Tcaci</title>
     <meta name="description" content="Full-stack web application connecting parents with quality after-school lessons. Built with Vue.js, Node.js, Express, and MongoDB.">
+    <meta property="og:title" content="EduHub - After School Lessons Platform | Cristian Tcaci">
+    <meta property="og:description" content="Full-stack web application connecting parents with quality after-school lessons. Built with Vue.js, Node.js, Express, and MongoDB.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chris0jeky.github.io/CV_and_Portfolio/Portfolio/projects/eduhub-case-study.html">
+    <meta property="og:image" content="https://chris0jeky.github.io/CV_and_Portfolio/Portfolio/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cristian Tcaci, software engineer, London. Working on data pipelines, platforms and developer tooling.">
+    <meta name="twitter:card" content="summary_large_image">
     
     <!-- Fonts and Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -324,7 +333,7 @@
                     The Vue.js frontend utilizes:
                 </p>
                 <ul>
-                    <li>Component-based design for modularity</li>
+                    <li>One Vue instance, with no build step</li>
                     <li>Reactive data binding for real-time updates</li>
                     <li>Computed properties for efficient calculations</li>
                     <li>Watchers for automatic data synchronization</li>
@@ -339,25 +348,25 @@
                 <div class="challenge-solution">
                     <h5>Challenge: Database Field Compatibility</h5>
                     <p><strong>Problem:</strong> Legacy database used 'space' while new code expected 'spaces'</p>
-                    <p><strong>Solution:</strong> Implemented field normalization middleware to support both formats transparently</p>
+                    <p><strong>Solution:</strong> The API accepts either name and keeps both in step</p>
                 </div>
                 
                 <div class="challenge-solution">
-                    <h5>Challenge: Real-time Availability Synchronization</h5>
-                    <p><strong>Problem:</strong> Keeping lesson availability synchronized across multiple users</p>
-                    <p><strong>Solution:</strong> API calls on cart operations with optimistic UI updates and rollback handling</p>
+                    <h5>Challenge: Keeping Availability Up to Date</h5>
+                    <p><strong>Problem:</strong> The spaces left in a lesson change as people fill their carts</p>
+                    <p><strong>Solution:</strong> The page changes the number at once and sends it to the API with each cart action</p>
                 </div>
                 
                 <div class="challenge-solution">
                     <h5>Challenge: Transaction Integrity</h5>
-                    <p><strong>Problem:</strong> Preventing race conditions in concurrent bookings</p>
-                    <p><strong>Solution:</strong> MongoDB transactions with proper rollback handling and atomic operations</p>
+                    <p><strong>Problem:</strong> An order must never be saved halfway</p>
+                    <p><strong>Solution:</strong> Each order is written in a MongoDB transaction, so all of it is saved or none of it</p>
                 </div>
                 
                 <div class="challenge-solution">
                     <h5>Challenge: Responsive Design Complexity</h5>
                     <p><strong>Problem:</strong> Complex layout requirements for multiple screen sizes</p>
-                    <p><strong>Solution:</strong> Mobile-first approach with CSS Grid and Flexbox, progressive enhancement</p>
+                    <p><strong>Solution:</strong> A Flexbox layout that rearranges itself on screens up to 768 pixels wide</p>
                 </div>
             </section>
 
@@ -367,20 +376,16 @@
                 
                 <div class="metrics-container">
                     <div class="metric-box">
-                        <div class="metric-value">3,000+</div>
-                        <div class="metric-label">Lines of Code</div>
+                        <div class="metric-value">10</div>
+                        <div class="metric-label">API endpoints</div>
                     </div>
                     <div class="metric-box">
-                        <div class="metric-value">10+</div>
-                        <div class="metric-label">API Endpoints</div>
+                        <div class="metric-value">12</div>
+                        <div class="metric-label">API tests</div>
                     </div>
                     <div class="metric-box">
-                        <div class="metric-value">90+</div>
-                        <div class="metric-label">Lighthouse Score</div>
-                    </div>
-                    <div class="metric-box">
-                        <div class="metric-value">A+</div>
-                        <div class="metric-label">Security Headers</div>
+                        <div class="metric-value">2</div>
+                        <div class="metric-label">MongoDB collections</div>
                     </div>
                 </div>
             </section>
@@ -448,7 +453,7 @@
                             <li>GraphQL API option</li>
                             <li>WebSocket for real-time updates</li>
                             <li>Progressive Web App features</li>
-                            <li>Automated testing suite</li>
+                            <li>Automated tests for the interface</li>
                         </ul>
                     </div>
                 </div>

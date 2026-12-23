@@ -24,10 +24,7 @@ window.Masthead = function Masthead(_ref) {
   var _ref$issue = _ref.issue,
     issue = _ref$issue === void 0 ? "VOL. IV · NO. 043" : _ref$issue;
   return /*#__PURE__*/React.createElement("div", {
-    className: "container",
-    style: {
-      paddingTop: 32
-    }
+    className: "container masthead"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -47,9 +44,9 @@ window.Masthead = function Masthead(_ref) {
     style: {
       fontSize: 10
     }
-  }, issue, " \xB7 Autumn MMXXVI")), /*#__PURE__*/React.createElement("div", {
+  }, issue)), /*#__PURE__*/React.createElement("div", {
+    className: "masthead-sub",
     style: {
-      display: 'flex',
       justifyContent: 'space-between',
       borderBottom: '1px solid var(--rule)',
       paddingBottom: 4,

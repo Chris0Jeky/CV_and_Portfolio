@@ -84,7 +84,11 @@ window.Contact = function Contact() {
       lineHeight: 1.6,
       marginTop: 0
     }
-  }, "The fastest way to reach me is email. Recruiters, hiring managers and collaborators are all welcome."), /*#__PURE__*/React.createElement("div", {
+  }, "The fastest way to reach me is email. Recruiters, hiring managers and collaborators are all welcome. My CV is here", ' ', /*#__PURE__*/React.createElement("a", {
+    href: "../CV/cv.html"
+  }, "to read"), " or", ' ', /*#__PURE__*/React.createElement("a", {
+    href: "../CV/Cristian-Tcaci-CV.pdf"
+  }, "as a PDF, two pages"), "."), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32
     }
@@ -242,6 +246,8 @@ function ContactRow(_ref) {
     href: href,
     target: "_blank",
     rel: "noopener noreferrer",
+    className: "contact-row",
+    "data-keep-grid": "",
     "data-pb-contact": pb.contact,
     "data-pb-project": pb.project,
     "data-pb-link": pb.project ? pb.link || 'repo' : undefined,

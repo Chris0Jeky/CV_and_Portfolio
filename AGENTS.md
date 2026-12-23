@@ -68,6 +68,10 @@ RESULTS (finished work, newest first):
   results/sky.js, bend.js           ← The opening: pictures behind a black hole, and the angles light turns through
   This repository is public: a record of private work needs the owner's yes before it is committed, even on a branch
 
+SHARED AND MISTYPED LINKS:
+  Portfolio/images/share.png        ← The picture a shared link shows, made from scripts/share-card.html
+  404.html                          ← Shown at any wrong address, so its links are whole and it loads no other file
+
 GAME:
   gate/index.html                   ← "The Crate": get a bad change past the published merge rules
   gate/model.js                     ← Port of agent-harness scripts/merge_gate_model.py (GPL-3.0); change it only to follow
@@ -79,6 +83,9 @@ GAME:
 
 ARCHIVE (reference only — do not edit):
   Portfolio/archive/*               ← Previous versions
+
+CHECKS:
+  .github/workflows/check.yml       ← `npm test` and the link check on every pull request, and on main. It publishes nothing
 
 AGENT INFRASTRUCTURE:
   .claude/settings.json             ← Guardrails and permissions

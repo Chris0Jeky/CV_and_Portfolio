@@ -38,9 +38,10 @@ window.Projects = function Projects() {
         {/* Catalogue rows for the rest */}
         <div style={{ marginTop: 64 }}>
           <div className="label" style={{ marginBottom: 16 }}>The rest of the catalogue</div>
-          {CATALOG.map((p, i) =>
-          <CatalogRow key={i} {...p} />
-          )}
+          {CATALOG.slice(0, 5).map((p) => <CatalogRow key={p.num} {...p} />)}
+          <Fold title={`${CATALOG.length - 5} more, mostly older`}>
+            {CATALOG.slice(5).map((p) => <CatalogRow key={p.num} {...p} />)}
+          </Fold>
         </div>
       </div>
     </section>);
@@ -64,9 +65,18 @@ const CATALOG = [
 { num: '045', name: 'Alibi', cat: 'game · offline-first PWA · live', stack: 'JavaScript · PWA · Cloudflare',
   desc: 'An illustrated puzzle cabinet: hundreds of logic puzzles across thirteen families, mystery casebooks and a small house to wander, with device-local saves. No account, no subscription, no lives and no always-on connection. Newest: solve a crime scene, then send it to a friend as a sealed envelope.',
   links: [{ label: 'open a sealed case', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/case/#/play/scene-02@1?sealed' }, { label: 'play', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/Alibi' }] },
-{ num: '030', name: 'SwarmingLilMen', cat: 'simulation · in your browser · live', stack: 'C# · .NET 8 · Raylib · SIMD',
+{ num: '030', name: 'SwarmingLilMen', cat: 'simulation · in your browser · live', stack: 'JavaScript · C# · .NET 8 · Raylib',
   desc: 'How does a crowd with no leader move as one? Fourteen simulations that run in the browser: circle a shoal of sardines as the dolphin, find the lowest valley under the fog, watch ants work a night market, let roads grow at night. Alongside them, a C# engine built on a Structure-of-Arrays layout, seeded and reproducible.',
-  links: [{ label: 'be the dolphin', href: 'https://chris0jeky.github.io/SwarmingLilMen/bait-ball/index.html' }, { label: 'all twelve', href: 'https://chris0jeky.github.io/SwarmingLilMen/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/SwarmingLilMen' }] },
+  links: [{ label: 'be the dolphin', href: 'https://chris0jeky.github.io/SwarmingLilMen/bait-ball/index.html' }, { label: 'all fourteen', href: 'https://chris0jeky.github.io/SwarmingLilMen/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/SwarmingLilMen' }] },
+{ num: '047', name: 'Developer Lens', cat: 'devtool · runs on your machine · live demo', stack: 'TypeScript · React · Node',
+  desc: 'Where did the attention go? Replays months of commits, pull requests and reviews week by week, each repository drifting towards the centre as it takes more of the work. Every reading lists its evidence and what it cannot show, and it is not a productivity score. The demo runs on invented projects; your own history is read on your own computer.',
+  links: [{ label: 'play the replay', href: 'https://chris0jeky.github.io/developer-lens/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/developer-lens' }] },
+{ num: '046', name: 'MDviewer', cat: 'reader · in your browser · live', stack: 'TypeScript · Shiki · KaTeX',
+  desc: 'A Markdown reader and editor whose PDFs keep tables, figures and code blocks whole when they fit on a page. The document never leaves the browser. There is a Windows app too, still a preview.',
+  links: [{ label: 'try a sample document', href: 'https://mdviewer-c9r.pages.dev/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/MDviewer' }] },
+{ num: '044', name: 'IdleHarbor', cat: 'utility · Windows · v0.2.0', stack: 'C++20 · Win32',
+  desc: 'Keeps a Windows PC awake while you wait for something long, and always shows its status and a way to stop it. It opens stopped, and the app has no network code and no telemetry.',
+  links: [{ label: 'project site', href: 'https://chris0jeky.github.io/IdleHarbor/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/IdleHarbor' }] },
 { num: '038', name: 'RepoScope', cat: 'devtool · offline · 100% local', stack: 'C# / .NET 8 · LibGit2Sharp · Vue 3',
   desc: 'Git repository analyzer that runs on your machine and stays there. CLI + Vue dashboard + static HTML reports. File-level hotspots, code churn over time, contributor patterns. The kind of insight you used to need a SaaS dashboard and a credit card for.',
   links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/RepoScope' }] },
@@ -91,7 +101,7 @@ const CATALOG = [
   desc: 'Real-time multiplayer tower defence with a C++ WebSocket game server, HTML5 Canvas frontend, and a JSON-based client-server protocol. The least forgiving WebSocket use-case there is: low latency, high frequency, no excuses.',
   links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/Celestial-Siege' }] },
 { num: '022', name: 'Thread-safe C++ Music Library', cat: 'systems · c++17', stack: 'C++17 · std::thread',
-  desc: 'High-performance, thread-safe music library with fuzzy and regex search, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.',
+  desc: 'Thread-safe music library with its own search engine and full metadata support. In one of its tests a writer changes a track 200 times while a reader checks that the copy it holds stays the same.',
   links: [{ label: 'project page', href: 'https://chris0jeky.github.io/CPP-ThreadSafe-Music-Library/' }, { label: 'case study', href: 'projects/cpp-audio-library.html' }] }];
 
 
@@ -105,7 +115,7 @@ const WORKSHOP_TOOLS = [
   links: [{ label: 'docs', href: 'https://chris0jeky.github.io/estate-atlas/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/estate-atlas' }] },
 { name: 'Pulseboard', role: 'the pulse',
   line: 'Product signals, synthetic probes and release context in one desk, producing an evidence-backed next check instead of a score. Runs on Cloudflare Workers and D1.',
-  links: [{ label: 'desk', href: 'https://pulseboard-observatory.commit-atlas.workers.dev' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/Pulseboard' }] },
+  links: [{ label: 'try the desk on sample data', href: 'https://pulseboard-observatory.commit-atlas.workers.dev/?demo=release' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/Pulseboard' }] },
 { name: 'CommitAtlas', role: 'the public view',
   line: 'GitHub analytics and a portfolio Studio where every reading names its source, window and freshness, and stale data is marked stale. Its stories draw ten projects, from CPython to curl, as islands in one sea.',
   links: [{ label: 'watch ten projects rise', href: 'https://commit-atlas.commit-atlas.workers.dev/story' }, { label: 'studio', href: 'https://commit-atlas.commit-atlas.workers.dev/studio' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/CommitAtlas' }] }];
@@ -181,6 +191,7 @@ function MetricalgoFeature() {
             answer. Tool output is stripped of provider role markers, escaped and wrapped before
             it re-enters the model.
           </p>
+          <Fold title="How the assistant and the backtests work">
           <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-2)' }}>
             Each tool call's arguments are schema-checked and every call is recorded by a
             policy layer. Admin tools re-check the user's role in the database at execution
@@ -193,6 +204,7 @@ function MetricalgoFeature() {
             reader that produces identical state, and an atomic warm cache, over a legacy MySQL
             store kept read-only. Every run is stamped with the engine version and input hashes.
           </p>
+          </Fold>
           <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {['React', 'SSE', 'Tool calling', 'Policy layer', 'MySQL', 'Parquet', 'DuckDB', 'QuantLib', 'Decimal', 'Mutation tests'].map((s) =>
             <span key={s} style={{
@@ -207,6 +219,7 @@ function MetricalgoFeature() {
       </div>
 
       {/* Field note */}
+      <Fold title="Metricalgo, in five notes">
       <div className="term" style={{ marginTop: 32 }}>
         <span className="term-label">$ tail -f architecture.notes</span>
         <div><span className="prompt">▸</span> the assistant only sees what the user can see; a <span className="ok">content hash</span> catches a changed result.</div>
@@ -215,6 +228,7 @@ function MetricalgoFeature() {
         <div><span className="prompt">▸</span> a written calculation spec is the authority for P&amp;L and fees, checked by an independent Decimal reference calculator.</div>
         <div><span className="prompt">▸</span> golden cases, QuantLib cross-checks and mutation tests guard the engine.</div>
       </div>
+      </Fold>
     </article>);
 
 }
@@ -336,6 +350,7 @@ function TaskdeckFeature() {
             a board directly. Those changes are recorded, and most can be undone until a
             later change touches the same fields.
           </p>
+          <Fold title="How Taskdeck is built and tested">
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             Backend is .NET 8 ASP.NET Core + EF Core + SQLite, structured as a strict
             four-layer Clean Architecture (Domain → Application → Infrastructure → Api)
@@ -359,7 +374,7 @@ function TaskdeckFeature() {
             OpenTelemetry instrumentation, and an MCP server for tool extensibility. The
             kind of plumbing you usually have to apologise for shipping without.
           </p>
-
+          </Fold>
           <div style={{ marginTop: 16, padding: 14,
             background: 'var(--paper-2)', border: '1px solid var(--rule)',
             borderLeft: '4px solid var(--forest)' }}>
@@ -381,13 +396,13 @@ function TaskdeckFeature() {
           </div>
           <div style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <a className="btn" href="https://github.com/Chris0Jeky/Taskdeck-Releases/releases/latest" target="_blank" rel="noopener" data-pb-project="taskdeck" data-pb-link="site"
-            style={{ borderColor: 'var(--forest)', color: 'var(--forest)' }}>↗ Download for Windows</a>
+            style={{ '--tint': 'var(--forest)' }}>↗ Download for Windows</a>
             <a className="btn" href="#contact">▷ Beta interest</a>
           </div>
         </div>
 
         {/* Visual: a simulated Taskdeck UI */}
-        <TaskdeckMock />
+        <div id="taskdeck-board" className="feature-anchor"><TaskdeckMock /></div>
       </div>
 
       {/* Golden Principles — repo invariants */}
@@ -500,7 +515,7 @@ function TaskdeckMock() {
       </div>
 
       {/* Live audit tail — fills the right column nicely */}
-      <div style={{
+      <div className="desk-only" style={{
         borderTop: '1px solid #1a2329', padding: '10px 14px',
         background: 'rgba(0,0,0,0.18)'
       }}>
@@ -533,7 +548,7 @@ function TaskdeckMock() {
       </div>
 
       {/* Sparkline — illustrative CI history, not real builds */}
-      <div style={{
+      <div className="desk-only" style={{
         borderTop: '1px solid #1a2329', padding: '10px 14px',
         display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 12
       }}>
@@ -652,6 +667,7 @@ function IPDFeature() {
             games. <strong>Published in Springer proceedings at SGAI-AI 2025</strong>,
             lead author, presented at conference.
           </p>
+          <Fold title="The strategies, the networks and the citation">
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             Twelve-plus strategies, from classical reactive policies (Tit-for-Tat,
             Pavlov, Generous TFT) to reinforcement learners (Q-Learning, Hysteretic-Q,
@@ -682,7 +698,7 @@ function IPDFeature() {
   year      = 2025,
   note      = "lead author · presented at conference"
 }`}</pre>
-
+          </Fold>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <span className="stamp" style={{ color: 'var(--gold)' }}>Springer 2025</span>
             {['Python', 'NumPy', 'Pandas', 'Matplotlib', 'Plotly Dash', 'NetworkX', 'Game Theory', 'MARL'].map((s) =>
@@ -691,7 +707,7 @@ function IPDFeature() {
           </div>
           <div style={{ marginTop: 16 }}>
             <a className="btn" href="https://github.com/Chris0Jeky/N-person-prisoners-dilemma-simulation" target="_blank" rel="noopener" data-pb-project="npdl" data-pb-link="repo"
-            style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}>↗ NPDL repo</a>
+            style={{ '--tint': 'color-mix(in srgb, var(--gold) 65%, var(--ink))' }}>↗ NPDL repo</a>
           </div>
         </div>
 
@@ -735,15 +751,13 @@ function IPDFeature() {
             <div style={{ margin: '10px 0 6px', color: 'var(--term-dim)' }}>Initial defectors {(defectorRatio * 100).toFixed(0)}%</div>
             <input type="range" aria-label="Initial defectors" aria-valuetext={`${(defectorRatio * 100).toFixed(0)}%`} min="0" max="100" value={defectorRatio * 100} onChange={(e) => setDefectorRatio(+e.target.value / 100)} />
             <button className="btn" style={{
-              marginTop: 12, background: 'transparent',
-              borderColor: 'var(--term-amber)', color: 'var(--term-amber)',
+              marginTop: 12, '--tint': 'var(--term-amber)', '--on-tint': 'var(--ink)',
               fontSize: 10, padding: '6px 12px'
             }} onClick={() => setRunning((r) => !r)}>
               {running ? '⏸ pause' : '▷ run'}
             </button>
             <button className="btn" style={{
-              marginTop: 12, marginLeft: 8, background: 'transparent',
-              borderColor: 'var(--term-dim)', color: 'var(--term-dim)',
+              marginTop: 12, marginLeft: 8, '--tint': 'var(--term-dim)', '--on-tint': 'var(--ink)',
               fontSize: 10, padding: '6px 12px'
             }} onClick={() => {setGrid(initAgents(n, defectorRatio));setRound(0);}}>
               ↺ reset
@@ -767,7 +781,7 @@ function IPDFeature() {
 function FeatureHeader({ num, name, cat, years, team, tone }) {
   const color = tone === 'rouge' ? 'var(--rouge)' : tone === 'forest' ? 'var(--forest)' : tone === 'gold' ? 'var(--gold)' : tone === 'teal' ? 'var(--teal)' : 'var(--ink)';
   return (
-    <div style={{
+    <div className="feature-head" style={{
       display: 'grid', gridTemplateColumns: '90px 1fr auto', gap: 24, alignItems: 'baseline',
       borderBottom: '2px solid var(--rule)', paddingBottom: 12, marginBottom: 24
     }}>
@@ -800,7 +814,7 @@ function ToolLink({ name, label, href }) {
 function CatalogRow({ num, name, cat, stack, desc, links }) {
   const [hover, setHover] = useState(false);
   return (
-    <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+    <div className="catalog-row" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
     style={{
       display: 'grid', gridTemplateColumns: '60px 1fr 1.4fr 180px', gap: 24,
       padding: '18px 0', borderTop: '1px solid var(--rule)', alignItems: 'baseline',

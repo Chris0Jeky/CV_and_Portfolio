@@ -5,16 +5,16 @@ const { useState, useEffect, useRef, useMemo } = React;
 
 window.Masthead = function Masthead({ issue = "VOL. IV · NO. 043" }) {
   return (
-    <div className="container" style={{ paddingTop: 32 }}>
+    <div className="container masthead">
       <div style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
         borderBottom: '2px solid var(--rule)', paddingBottom: 10, marginBottom: 6,
       }}>
         <div className="label" style={{ fontSize: 12 }}>The Tcaci Quarterly</div>
-        <div className="label" style={{ fontSize: 10 }}>{issue} · Autumn MMXXVI</div>
+        <div className="label" style={{ fontSize: 10 }}>{issue}</div>
       </div>
-      <div style={{
-        display: 'flex', justifyContent: 'space-between',
+      <div className="masthead-sub" style={{
+        justifyContent: 'space-between',
         borderBottom: '1px solid var(--rule)', paddingBottom: 4,
         fontFamily: 'var(--sans)', fontSize: 9, color: 'var(--ink-dim)',
         letterSpacing: '0.18em', textTransform: 'uppercase',

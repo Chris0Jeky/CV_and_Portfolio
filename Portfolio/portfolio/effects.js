@@ -205,8 +205,14 @@
     const RADIUS = 90;
     const STRENGTH = 0.32;
 
-    let mx = -1, my = -1;
-    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    // Far away until a mouse moves, and again when it leaves. A finger pulls nothing.
+    const AWAY = -9999;
+    let mx = AWAY, my = AWAY;
+    addEventListener('pointermove', (e) => {
+      const mouse = e.pointerType !== 'touch';
+      mx = mouse ? e.clientX : AWAY; my = mouse ? e.clientY : AWAY;
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { mx = my = AWAY; });
 
     function tick() {
       targets.forEach(el => {
@@ -218,10 +224,10 @@
         if (dist < RADIUS) {
           const t = 1 - dist / RADIUS;
           el.style.transform = `translate(${(dx * t * STRENGTH).toFixed(2)}px, ${(dy * t * STRENGTH).toFixed(2)}px)`;
-          el.style.transition = 'transform 0.08s linear';
+          el.style.setProperty('--pull', '0.08s');
         } else if (el.style.transform) {
           el.style.transform = 'translate(0,0)';
-          el.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)';
+          el.style.removeProperty('--pull');
         }
       });
       requestAnimationFrame(tick);
@@ -553,6 +559,7 @@
       font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
       color: var(--ink-dim, #5a554d);
       transition: color 0.3s;
+      min-width: 20.5em; white-space: nowrap; /* room for the longest name, so the menu beside it stays put */
     `;
     counter.innerHTML = `<span style="color: var(--rouge);">§</span> 00 / ${String(sections.length).padStart(2, '0')} <span style="opacity:0.6">·</span> <span data-cn>—</span>`;
     const status = navInner.lastElementChild;
@@ -560,23 +567,17 @@
     else navInner.appendChild(counter);
     const nameEl = counter.querySelector('[data-cn]');
 
-    const visibilities = new Map();
+    // The section being read is the one that crosses a line two fifths down the window, however tall it is.
     const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => visibilities.set(e.target, e.intersectionRatio));
-      // pick the section with the highest visibility
-      let best = null, bestV = 0;
-      sections.forEach(s => {
-        const v = visibilities.get(s) || 0;
-        if (v > bestV) { bestV = v; best = s; }
-      });
-      if (best && bestV > 0.15) {
+      const best = entries.find(e => e.isIntersecting)?.target;
+      if (best) {
         const idx = sections.indexOf(best) + 1;
         const name = NAMES[best.id] || best.id;
         counter.firstChild.nextSibling.textContent = ` ${String(idx).padStart(2, '0')} / ${String(sections.length).padStart(2, '0')} `;
         nameEl.textContent = name;
         counter.style.color = 'var(--ink)';
       }
-    }, { threshold: [0, 0.15, 0.3, 0.5, 0.75, 1] });
+    }, { rootMargin: '-40% 0px -60% 0px' });
     sections.forEach(s => obs.observe(s));
   }
 

@@ -78,7 +78,7 @@ test('the phone menu ends with a button that closes it and opens the command pal
   const dialog = html.match(/<dialog\b[^>]*id="mobile-nav"[\s\S]*?<\/dialog>/)[0];
   assert.match(dialog, /<button\b[^>]*id="mobile-nav-palette"[^>]*>Command palette<\/button>\s*<\/dialog>/);
   // The floating launcher covers text on a phone, so this button is the way in there.
-  assert.match(html, /@media \(max-width: 719px\) \{\s*#tcaci-counter, \.cp-launcher \{ display: none; \}/);
+  assert.match(html, /@media screen and \(max-width: 719px\) \{\s*#tcaci-counter, \.cp-launcher \{ display: none; \}/);
 
   const order = [];
   const palette = { listeners: [], addEventListener(type, listener) { if (type === 'click') this.listeners.push(listener); } };
