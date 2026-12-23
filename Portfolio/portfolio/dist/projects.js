@@ -133,7 +133,7 @@ var CATALOG = [{
   name: 'SwarmingLilMen',
   cat: 'simulation · in your browser · live',
   stack: 'C# · .NET 8 · Raylib · SIMD',
-  desc: 'How does a crowd with no leader move as one? Twelve simulations that run in the browser: circle a shoal of sardines as the dolphin, find the lowest valley under the fog, watch ants work a night market, let roads grow at night. Alongside them, a C# engine built on a Structure-of-Arrays layout, seeded and reproducible.',
+  desc: 'How does a crowd with no leader move as one? Fourteen simulations that run in the browser: circle a shoal of sardines as the dolphin, find the lowest valley under the fog, watch ants work a night market, let roads grow at night. Alongside them, a C# engine built on a Structure-of-Arrays layout, seeded and reproducible.',
   links: [{
     label: 'be the dolphin',
     href: 'https://chris0jeky.github.io/SwarmingLilMen/bait-ball/index.html'
