@@ -138,6 +138,16 @@ test('a folded block starts closed on a phone and open from 720px up', () => {
   assert.match(read('portfolio.html'), /@media \(min-width: 720px\) \{ \.fold > summary,/);
 });
 
+test('a phone gets the short masthead and buttons a thumb can hit, and a printout does not', () => {
+  const css = read('portfolio.html');
+  const phone = css.match(/@media screen and \(max-width: 719px\) \{([\s\S]*?)\n  \}/)?.[1] ?? '';
+  assert.match(phone, /#marquee, \.masthead-sub, \.desk-only \{ display: none !important; \}/);
+  assert.match(phone, /\.btn \{ min-height: 44px; \}/);
+  const hidden = ['hero', 'utils', 'projects'].map(name => read(`portfolio/${name}.jsx`)).join('');
+  assert.equal(hidden.match(/desk-only/g).length, 3);
+  assert.equal(hidden.match(/className="masthead-sub"/g).length, 1);
+});
+
 test('the newsboy stays off phones, where he walks over the words', () => {
   const walks = innerWidth => {
     const timers = [];
