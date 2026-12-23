@@ -136,3 +136,32 @@ test('a folded block opens before the page is printed', () => {
   print();
   assert.equal(block.open, true);
 });
+
+test('the words painted before the scripts are the words of the hero', () => {
+  const html = read('portfolio.html'), hero = section('hero').window.Hero;
+  const plain = text => text.replace(/\s+/g, ' ').trim();
+  const first = plain(html.match(/<main class="first-words[\s\S]*?<p>([\s\S]*?)<\/p>/)[1]);
+  const nodes = render({ type: hero, props: {}, children: [] });
+  assert.ok(plain(nodes.filter(n => typeof n === 'string').join('')).includes(first), first);
+  assert.doesNotMatch(html, /<script src="https:\/\/unpkg/, 'React must not hold up the first paint');
+});
+
+test('the cover art is not played on a phone or on the way to a linked section', () => {
+  const boot = read('portfolio/effects.js').match(/ {2}function initBoot\(\) \{[\s\S]*?\n {2}\}/)[0];
+  for (const [phone, hash, seen, shown] of [[true, '', null, false], [false, '#projects', null, false], [false, '', '1', false], [false, '', null, true], [true, '#about', 'replay', true]]) {
+    let played = false;
+    const element = () => ({ style: {}, addEventListener() {} });
+    vm.runInNewContext(`${boot}\ninitBoot()`, {
+      window: { matchMedia: () => ({ matches: phone }) }, location: { hash }, sessionStorage: { getItem: () => seen, setItem() {} },
+      document: { createElement: element, body: { appendChild() { played = true; } } }, setTimeout() {},
+    });
+    assert.equal(played, shown, `phone ${phone}, hash "${hash}", seen ${seen}`);
+  }
+});
+
+test('a hidden button on the front page stays hidden on a phone', () => {
+  const css = read('../fleet/style.css');
+  for (const [, selectors] of css.matchAll(/([^{}]+)\{[^{}]*display:/g)) {
+    assert.doesNotMatch(selectors, /\.quiet(?!:not\(\[hidden\]\))/, 'display on .quiet would show the button before page.js can run it');
+  }
+});
