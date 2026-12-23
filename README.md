@@ -4,6 +4,7 @@ Cristian Tcaci's static [portfolio](https://chris0jeky.github.io/CV_and_Portfoli
 with project case studies and three CV layouts.
 
 - [Front page](index.html): how one person runs a fleet of agents, drawn from public pull requests.
+- [Results](results/index.html): finished work, newest first. [How to add one](results/README.md).
 - [Portfolio](Portfolio/portfolio.html) and [project case studies](Portfolio/projects/).
 - CV layouts: [standard](CV/cv.html), [academic](CV/cv-academic.html), [in depth, three pages](CV/cv-in-depth.html).
 

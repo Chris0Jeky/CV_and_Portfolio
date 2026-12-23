@@ -60,6 +60,14 @@ TO TRY (one page for each project with nothing else to open on the web):
   lanternkeeper/                    ← A scene from local-asset-studio examples/lanternkeeper, with the picture's real recipe;
                                       walk.js holds the rules, page.js only draws
 
+RESULTS (finished work, newest first):
+  results/records/*.json            ← One file for each result. To add one, read results/README.md; there is no layout to do
+  results/index.html                ← Written by `npm run results` from the records and page.html. Never edit it by hand;
+                                      `npm test` fails if it is out of date
+  results/style.css, page.js        ← The four shapes: play, compare, number, film
+  results/sky.js, bend.js           ← The opening: pictures behind a black hole, and the angles light turns through
+  This repository is public: a record of private work needs the owner's yes before it is committed, even on a branch
+
 SHARED AND MISTYPED LINKS:
   Portfolio/images/share.png        ← The picture a shared link shows, made from scripts/share-card.html
   404.html                          ← Shown at any wrong address, so its links are whole and it loads no other file
@@ -137,6 +145,8 @@ The longer CV (`CV/cv-in-depth.html`, `CV/in-depth.css`) is the second exception
 Archivo and IBM Plex Mono.
 
 `loomward/` and `lanternkeeper/` are dark pages with their own colours, one taken from the app and one from its picture.
+
+`results/` is near-black with one warm light and one cool one, in the front page's typefaces.
 
 When adding new visual elements, derive colors and spacing from existing custom properties. Never introduce a new color palette.
 

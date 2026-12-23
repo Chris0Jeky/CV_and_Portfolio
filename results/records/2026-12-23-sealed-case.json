@@ -1,0 +1,20 @@
+{
+  "title": "A sealed case",
+  "project": "Alibi",
+  "repo": "Chris0Jeky/Alibi",
+  "date": "2026-12-23",
+  "state": "live",
+  "what": "Solve a puzzle and send it to a friend, who breaks the wax and finds the board inside.",
+  "proof": {
+    "fact": "The link says which puzzle it is and nothing about you: not your moves, not your time.",
+    "source": "https://github.com/Chris0Jeky/Alibi/pull/1006",
+    "read": "2026-12-23"
+  },
+  "open": { "url": "https://alibi-after-hours-preview.commit-atlas.workers.dev/case/#/play/scene-02@1?sealed", "label": "Break this seal yourself" },
+  "shape": "film",
+  "film": { "file": "sealed-case.mp4", "seconds": 4 },
+  "picture": {
+    "file": "sealed-case.webp",
+    "alt": "A cream envelope closed with red wax, lying in a pool of lamplight."
+  }
+}

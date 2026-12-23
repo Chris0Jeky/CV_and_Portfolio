@@ -1,0 +1,27 @@
+{
+  "title": "Rose window",
+  "project": "SwarmingLilMen",
+  "repo": "Chris0Jeky/SwarmingLilMen",
+  "date": "2026-12-23",
+  "state": "live",
+  "what": "Pour light into a round window and watch it pass from pane to pane into a rose that nobody drew.",
+  "proof": {
+    "fact": "The same grains of light, poured in a shuffled order, make the same window, pane for pane.",
+    "source": "https://github.com/Chris0Jeky/SwarmingLilMen/blob/1181407a7bec45dd016a15c4ed2fd35cc1cbb9ec/js-demos/rose-window/tests/model.test.mjs",
+    "read": "2026-12-23"
+  },
+  "open": { "url": "https://chris0jeky.github.io/SwarmingLilMen/rose-window/", "label": "Pour light into the window" },
+  "shape": "compare",
+  "compare": {
+    "before": {
+      "file": "rose-window-before.webp",
+      "alt": "A dark workbench: a square grid of yellow, teal and blue cells between panels of settings, counts and charts.",
+      "label": "The same rule, as a workbench"
+    },
+    "after": {
+      "file": "rose-window-after.webp",
+      "alt": "A round stained glass window in a stone chapel, its colours falling on the floor, with candles and a black cat watching.",
+      "label": "Rose window"
+    }
+  }
+}

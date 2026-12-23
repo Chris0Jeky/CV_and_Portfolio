@@ -1,0 +1,21 @@
+{
+  "title": "The year you turned 18",
+  "project": "WealthLens UK",
+  "repo": "Chris0Jeky/wealthlens-hq",
+  "date": "2026-12-23",
+  "state": "live",
+  "what": "Pick a place and the year you turned 18, and see how many years of pay a home cost then and costs now.",
+  "proof": {
+    "fact": "All 28,710 figures behind it were compared with the Office for National Statistics workbook of 26 March 2026, with no differences.",
+    "source": "https://github.com/Chris0Jeky/wealthlens-hq/pull/822",
+    "read": "2026-12-23"
+  },
+  "open": { "url": "https://chris0jeky.github.io/wealthlens-hq/tools/year-you-turned-18", "label": "Try your own year and place" },
+  "shape": "number",
+  "number": {
+    "question": "In 1997 a typical home in England cost 3.5 years of typical pay. How many by 2025?",
+    "unit": "years of pay",
+    "known": { "label": "1997", "value": 3.5 },
+    "answer": { "label": "2025", "value": 7.6 }
+  }
+}
