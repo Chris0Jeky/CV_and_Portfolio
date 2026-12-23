@@ -243,7 +243,7 @@ footer p { margin-top: 8px; max-width: 92ch; font-size: 15px; color: var(--muted
   .top { flex-wrap: wrap; }
   .top { row-gap: 0; padding: 6px var(--gap) 4px; }
   .top nav { order: 3; width: 100%; justify-content: space-between; gap: 0 12px; }
-  .top a, .quiet, .links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .top a, .quiet:not([hidden]), .links a { display: inline-flex; align-items: center; min-height: 44px; }
   .links { row-gap: 0; }
   .log { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .log li { display: grid; grid-template-columns: 56px 1fr; }
