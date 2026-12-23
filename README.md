@@ -35,5 +35,7 @@ or real browser interactions. Browser checks are a separate step for UI changes.
 
 For changes to [portfolio JSX sources](Portfolio/portfolio/), run `npm run build`
 and include the regenerated `Portfolio/portfolio/dist/` files in the same PR.
+After any change to `CV/cv.html` or `CV/style.css`, run `node scripts/build-cv-pdf.mjs` (it needs Chrome) and
+commit the new `CV/Cristian-Tcaci-CV.pdf` with it; `npm test` fails while the PDF is behind.
 See [AGENTS.md](AGENTS.md) for project conventions. The live site is served from
 `main`; work on a separate branch rather than pushing an unreviewed change there.

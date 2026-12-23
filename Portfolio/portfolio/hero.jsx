@@ -69,6 +69,7 @@ window.Hero = function Hero({ onAccept }) {
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }}>
               <a className="btn btn-rouge" href="#experience">▷ Experience</a>
               <a className="btn" href="#projects">▷ Selected work</a>
+              <a className="btn" href="../CV/cv.html">▷ CV</a>
               <a className="btn" href="#contact">✉ Get in touch</a>
             </div>
           </div>

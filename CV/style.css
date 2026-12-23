@@ -6,8 +6,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--serif); }
 nav, main { max-width: 900px; margin: 0 auto; padding: 0 18px; }
-nav { display: flex; gap: 22px; padding-top: 12px; font: 400 15px/1.75 var(--sans); }
-nav a { padding: 8px 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 22px; padding-top: 12px; font: 400 15px/1.75 var(--sans); }
+nav a { padding: 9px 0; white-space: nowrap; }
 main { padding-top: 14px; padding-bottom: 56px; display: flex; flex-direction: column; }
 /* On a phone the four figures move below Experience, so the first job is on the first screen. */
 .figures { order: 1; }
@@ -88,7 +88,8 @@ dt { margin-top: 11px; font: 500 14px/1.5 var(--sans); }
 
 @media print {
   @page { size: A4; margin: 12mm 14mm 11mm; }
-  body { background: none; font-size: 9.2pt; line-height: 1.32; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* No joined letters: a program that searches the PDF for "first" does not find "ﬁrst". */
+  body { background: none; font-variant-ligatures: none; font-size: 9.2pt; line-height: 1.32; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   nav { display: none; }
   main { display: block; max-width: none; padding: 0; }
   header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 6pt; }

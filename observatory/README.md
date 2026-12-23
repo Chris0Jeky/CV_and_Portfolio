@@ -39,7 +39,7 @@ is absent, blocked or inert:
 - `contact.requested` `{ channel }`: `email` (copy address), `github`, `linkedin`. A request is a click, not a
   confirmed message.
 
-There is no CV download on the live page, so `cv.downloaded` is not wired.
+The links to the CV and its PDF are not counted, so `cv.downloaded` is not wired.
 
 ## Origin
 
