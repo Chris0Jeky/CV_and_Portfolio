@@ -44,8 +44,8 @@ window.CommandPalette = function CommandPalette() {
     { kind: 'cmd', label: 'reach-out --form',            hint: 'contact',         action: () => location.hash = '#contact' },
 
     // ── Mini-games ──
-    { kind: 'egg', label: 'play doom',              hint: 'iddqd', game: true, action: () => { if (window.__launchDoom) window.__launchDoom(); } },
-    { kind: 'egg', label: 'play yokai survivors',   hint: '妖怪', game: true,  action: () => { if (window.__launchSurvivors) window.__launchSurvivors(); } },
+    { kind: 'egg', label: 'play doom',              hint: 'iddqd', game: '__launchDoom' },
+    { kind: 'egg', label: 'play yokai survivors',   hint: '妖怪', game: '__launchSurvivors' },
 
     // ── Retro Arcade — type these anywhere ──
     { kind: 'egg', label: 'type: konami',     hint: '↑↑↓↓←→←→BA',    action: () => fireCode('konami') },
@@ -146,9 +146,12 @@ window.CommandPalette = function CommandPalette() {
 
   function runCommand(c) {
     hide();
-    // These two are played with Enter and Space, which would press the launcher again if it kept focus.
-    if (c.game) document.activeElement?.blur();
-    c.action();
+    if (!c.game) { c.action(); return; }
+    const launch = window[c.game];
+    if (!launch) return; // Nothing starts, so focus stays where the palette was opened from.
+    launch();
+    // The games are played with Enter and Space, which would press the palette button again if it kept focus.
+    document.activeElement?.blur();
   }
 
   function moveTo(i) {
