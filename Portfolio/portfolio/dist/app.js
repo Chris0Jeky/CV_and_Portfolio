@@ -142,4 +142,11 @@ function App() {
     }
   }, "\u2605 PRESS RUN \u2605")), /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(CommandPalette, null), /*#__PURE__*/React.createElement(DoomEasterEgg, null), /*#__PURE__*/React.createElement(YokaiSurvivors, null), /*#__PURE__*/React.createElement(Masthead, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(About, null), /*#__PURE__*/React.createElement(Experience, null), /*#__PURE__*/React.createElement(ByTheNumbers, null), /*#__PURE__*/React.createElement(Credentials, null), /*#__PURE__*/React.createElement(CommonThread, null), /*#__PURE__*/React.createElement(Projects, null), /*#__PURE__*/React.createElement(Skills, null), /*#__PURE__*/React.createElement(Contact, null), /*#__PURE__*/React.createElement(Colophon, null));
 }
+
+// The first drawing keeps a phone busy for a second or two, and the browser asks for a font only once it has been
+// drawn with. Asking now fills that time.
+['400 1em Newsreader', 'italic 400 1em Newsreader', '400 1em "IBM Plex Sans"', '400 1em "IBM Plex Mono"', '700 1em "IBM Plex Mono"'].forEach(function (font) {
+  var _document$fonts;
+  return (_document$fonts = document.fonts) === null || _document$fonts === void 0 ? void 0 : _document$fonts.load(font)["catch"](function () {});
+});
 ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));

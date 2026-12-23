@@ -146,17 +146,51 @@ test('the words painted before the scripts are the words of the hero', () => {
   assert.doesNotMatch(html, /<script src="https:\/\/unpkg/, 'React must not hold up the first paint');
 });
 
-test('the cover art is not played on a phone or on the way to a linked section', () => {
-  const boot = read('portfolio/effects.js').match(/ {2}function initBoot\(\) \{[\s\S]*?\n {2}\}/)[0];
-  for (const [phone, hash, seen, shown] of [[true, '', null, false], [false, '#projects', null, false], [false, '', '1', false], [false, '', null, true], [true, '#about', 'replay', true]]) {
-    let played = false;
-    const element = () => ({ style: {}, addEventListener() {} });
-    vm.runInNewContext(`${boot}\ninitBoot()`, {
-      window: { matchMedia: () => ({ matches: phone }) }, location: { hash }, sessionStorage: { getItem: () => seen, setItem() {} },
-      document: { createElement: element, body: { appendChild() { played = true; } } }, setTimeout() {},
-    });
-    assert.equal(played, shown, `phone ${phone}, hash "${hash}", seen ${seen}`);
-  }
+/** Runs the cover's script for one kind of visitor. */
+function cover({ phone = false, less = false, hash = '', seen = null, storage = true } = {}) {
+  const on = {}, timers = [], state = { shown: false, stored: seen, gone: 0 };
+  const overlay = { style: {}, setAttribute(k, v) { this[k] = v; }, addEventListener: (type, run) => { on[type] = run; }, remove() { state.gone++; state.shown = false; } };
+  const localStorage = { getItem: () => { if (!storage) throw new Error('off'); return state.stored; }, setItem: (_, v) => { if (!storage) throw new Error('off'); state.stored = v; } };
+  vm.runInNewContext(read('portfolio/cover.js'), {
+    window: { matchMedia: q => ({ matches: q.includes('max-width') ? phone : less }) }, location: { hash }, localStorage,
+    document: { createElement: () => overlay, body: { appendChild() { state.shown = true; } } }, setTimeout: (run, ms) => timers.push([run, ms]),
+    addEventListener: (type, run) => { on[type] = run; }, removeEventListener: type => { delete on[type]; },
+  });
+  return { state, on, timers, overlay };
+}
+
+test('the cover plays on a first desktop visit only, and whenever it is asked for by name', () => {
+  for (const [visitor, shown] of [
+    [{}, true], [{ seen: '1' }, false], [{ phone: true }, false], [{ less: true }, false], [{ hash: '#projects' }, false],
+    [{ seen: 'replay', phone: true, less: true, hash: '#about' }, true], [{ storage: false }, true],
+  ]) assert.equal(cover(visitor).state.shown, shown, JSON.stringify(visitor));
+  assert.equal(cover().state.stored, '1');
+  assert.equal(cover({ hash: '#projects' }).state.stored, null, 'a cover that was not shown is still to come');
+  assert.equal(cover({ seen: 'replay' }).state.stored, '1', 'a replay is played once');
+  assert.match(read('portfolio/effects.js'), /localStorage\.setItem\('tcaci_boot_seen', 'replay'\)/);
+});
+
+test('a click or a key ends the cover, a modifier alone does not, and nothing listens afterwards', () => {
+  const press = (page, key) => { let held = false; page.on.keydown({ key, preventDefault: () => { held = true; } }); return held; };
+  const byKey = cover();
+  assert.equal(byKey.overlay['aria-hidden'], 'true');
+  press(byKey, 'Shift');
+  assert.equal(byKey.timers.length, 1);
+  assert.equal(press(byKey, 'Tab'), false, 'Tab still moves the focus');
+  assert.equal(byKey.on.keydown, undefined);
+  byKey.timers.at(-1)[0]();
+  assert.equal(byKey.state.shown, false);
+  assert.ok(byKey.timers.at(-1)[1] < 500);
+  assert.equal(press(cover(), ' '), true, 'Space must not scroll the page behind');
+  const byClick = cover();
+  byClick.on.click();
+  assert.equal(byClick.overlay.style.pointerEvents, 'none');
+  byClick.timers.at(-1)[0]();
+  assert.equal(byClick.state.shown, false);
+  const left = cover();
+  left.timers[0][0]();
+  assert.equal(left.state.shown, false);
+  assert.equal(left.on.keydown, undefined);
 });
 
 test('a hidden button on the front page stays hidden on a phone', () => {
