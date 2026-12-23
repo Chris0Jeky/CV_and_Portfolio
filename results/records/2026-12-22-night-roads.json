@@ -1,0 +1,23 @@
+{
+  "title": "Night roads",
+  "project": "SwarmingLilMen",
+  "repo": "Chris0Jeky/SwarmingLilMen",
+  "date": "2026-12-22",
+  "state": "live",
+  "what": "Light a town in a dark country and roads grow to it that nobody planned.",
+  "proof": {
+    "fact": "Light a town on the emptiest stretch of land and a road reaches it within 20 seconds, which a test checks.",
+    "source": "https://github.com/Chris0Jeky/SwarmingLilMen/blob/f63ab68/js-demos/night-roads/tests/model.test.mjs",
+    "read": "2026-12-23"
+  },
+  "open": { "url": "https://chris0jeky.github.io/SwarmingLilMen/night-roads/", "label": "Open Night roads" },
+  "shape": "play",
+  "play": {
+    "label": "Light a town",
+    "url": "https://chris0jeky.github.io/SwarmingLilMen/night-roads/"
+  },
+  "picture": {
+    "file": "night-roads.webp",
+    "alt": "Gold roads joining five glowing towns on a dark coast, seen from the air."
+  }
+}

@@ -68,6 +68,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Play: the picture fills the width and sinks into the dark. */
 .play .piece { height: min(92svh, 64vw); margin: 0 calc(var(--gap) * -1); }
 .play .piece img { mask: linear-gradient(transparent, #000 16%, #000 74%, transparent); }
+html:not(.js) .play .acts { display: none; }
 .play .acts { position: absolute; z-index: 2; inset: auto 0 9%; text-align: center; }
 .play iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; background: var(--dark); transition: opacity .6s; }
 .play .ready iframe { opacity: 1; }
@@ -101,7 +102,8 @@ a:hover { text-decoration-thickness: 2px; }
 .asking .answer i::before { content: none; }
 .told .answer::after { content: ""; position: absolute; left: calc(100% * var(--guess) / var(--reach)); top: 25px; width: 2px; height: 66px; background: var(--text); box-shadow: 0 0 0 3px var(--dark); }   /* where the guess was */
 .number .piece:not(.asking) .guess { visibility: hidden; }
-.number .acts { margin-top: 26px; }
+.number .acts { margin-top: 26px; min-height: 48px; }   /* keeps its height while the light runs, so nothing below jumps */
+html:not(.js) .number .acts { display: none; }
 .result { min-height: 1.6em; margin-top: 14px; font-size: 20px; }
 .number .words { margin-top: 52px; }
 
@@ -144,7 +146,8 @@ footer p { max-width: 66ch; }
 footer p + p { margin-top: 12px; }
 
 @media (max-width: 859px) {
-  .opening { align-items: start; min-height: max(100svh, 760px); }
+  .opening { align-items: start; min-height: 100svh; padding-bottom: 370px; }
+  .opening.flat, html:not(.js) .opening { padding-bottom: 0; }
   .say { width: 100%; }
   .say ol { margin-top: 18px; }
   .say li a { font-size: 20px; }

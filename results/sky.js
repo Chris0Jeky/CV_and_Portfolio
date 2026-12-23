@@ -125,10 +125,12 @@ export function hang(canvas, names, { calm }) {
     px = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(box.width * px); canvas.height = Math.round(box.height * px);
     radius = wide ? Math.min(box.height * .125, box.width * .085) : Math.min(box.width * .15, box.height * .09);
-    home = wide ? { x: box.width * .67, y: box.height * .47 } : { x: box.width * .5, y: box.height * .7 };
+    // On a phone the hole hangs below the words, however many names there are.
+    const words = canvas.parentElement.querySelector('.say').getBoundingClientRect().bottom - box.top;
+    home = wide ? { x: box.width * .67, y: box.height * .47 } : { x: box.width * .5, y: (words + box.height) / 2 - 10 };
     pic = wide ? { w: radius * 5.4, h: radius * 5.4 * PIC.h / PIC.w } : { w: radius * 5.2, h: radius * 5.2 * PIC.h / PIC.w };
     gap = pic.w * 1.22; side = wide ? box.width * .42 : 0;
-    if (first) { Object.assign(hole, home); sky.turned = calm ? 0 : -gap * .3; } else sky.turned *= gap / was;
+    if (first) { Object.assign(hole, home); sky.turned = calm ? 0 : -gap * .05; } else sky.turned *= gap / was;
     if (sky.wanted !== null) sky.wanted *= gap / was;
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
@@ -190,7 +192,7 @@ export function hang(canvas, names, { calm }) {
       if (!shown) { sky.wanted = null; hand = null; if (!calm) wake(); return; }
       const round = gap * names.length, to = k * gap;
       sky.wanted = to + Math.round((sky.turned - to) / round) * round;
-      hand = { x: home.x + pic.w * .46, y: home.y - pic.h * .52 };
+      hand = { x: Math.min(home.x + pic.w * .56, box.width - radius * 1.1), y: home.y - pic.h * .62 };
       if (calm) { sky.turned = sky.wanted; Object.assign(hole, hand); draw(); } else wake();
     },
     hold(on) { held = on; wake(); },
