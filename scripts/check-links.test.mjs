@@ -215,14 +215,21 @@ test('a ">" or a "<!--" inside a quoted attribute does not hide the link after i
   });
 });
 
+test('a stray quote in a tag does not hide its link, or the ones after it', () => {
+  const tags = ['<a href="one.html"">x</a>', "<img src=\"two.png\" alt='Cris's photo'>", '<a title=Cris\'s href="three.html">x</a>',
+    '<svg><image xlink:href="four.png"/></svg>'];
+  for (const tag of tags) withSite(site({ 'index.html': page(tag) }), ({ broken }) => assert.equal(broken.length, 1, tag));
+  withSite(site({ 'index.html': page(tags.join('')) }), ({ broken }) => assert.equal(broken.length, tags.length));
+});
+
 test('an element whose name only starts with "script" does not swallow the links inside it', () => {
   const html = page('<script-widget><a href="missing.html">x</a></script-widget><script>const a = 1;</script>');
   withSite(site({ 'index.html': html }), ({ broken }) => assert.equal(broken.length, 1));
 });
 
 test('a trailing slash asks for a directory, so it fails on a file', () => {
-  withSite(site({ 'index.html': page('<a href="a.html/">a</a><a href="a.html/.">b</a><a href="d/">c</a>'), 'a.html': '', 'd/index.html': '' }), ({ broken }) => {
-    assert.equal(broken.length, 2);
+  withSite(site({ 'index.html': page('<a href="a.html/">a</a><a href="a.html/.">b</a><a href="a.html/%2e">b</a><a href="d/">c</a>'), 'a.html': '', 'd/index.html': '' }), ({ broken }) => {
+    assert.equal(broken.length, 3);
     assert.match(broken[0], /"a\.html\/"/);
   });
 });

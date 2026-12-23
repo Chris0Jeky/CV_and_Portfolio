@@ -19,7 +19,8 @@ const SOURCE_EXT = /\.(html|jsx|js|mjs|json|md)$/;
 const SELF_FILES = new Set(['scripts/check-links.mjs', 'scripts/check-links.test.mjs']);
 // A page is read as comments, whole scripts and styles, and tags, whichever starts first, so a "<!--" inside a script
 // or a quoted attribute cannot open a comment that hides the live HTML after it. An unclosed comment runs to the end.
-const INSIDE_TAG = `(?:"[^"]*"|'[^']*'|[^"'>])*`;
+// As in a browser, a quote opens a value only after "=", so a stray one (title=Cris's) does not hide the tag.
+const INSIDE_TAG = `(?:=\\s*(?:"[^"]*"|'[^']*')|=(?!\\s*["'])|[^=>])*`;
 const MARKUP = new RegExp(`<!--[\\s\\S]*?(?:-->|$)|(<(script|style)(?=[\\s/>])${INSIDE_TAG}>)[\\s\\S]*?</\\2\\s*>|(<[a-z]${INSIDE_TAG}>)`, 'gi');
 const ATTRIBUTE = /([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
@@ -37,7 +38,7 @@ function* links(text) {
     if (!raw && !tag) continue;
     for (const [, name, double, single, bare] of (raw ?? tag).slice(1, -1).matchAll(ATTRIBUTE)) {
       const value = double ?? single ?? bare;
-      if (value !== undefined && /^(?:href|src)$/i.test(name)) yield decodeReferences(value).trim();
+      if (value !== undefined && /^(?:(?:xlink:)?href|src)$/i.test(name)) yield decodeReferences(value).trim();
     }
   }
 }
@@ -117,7 +118,7 @@ export function checkSite(rootDir) {
         broken.push(`${rel(file)}: "${target}" ${parts}`);
         continue;
       }
-      if (!resolvesExactly(root, resolve(dirname(file), ...parts), /(?:^|\/)\.{0,2}$/.test(path))) {
+      if (!resolvesExactly(root, resolve(dirname(file), ...parts), ['', '.', '..'].includes(parts.at(-1)))) {
         broken.push(`${rel(file)}: "${target}" does not resolve to a file in the repository (exact case, directory needs index.html)`);
       }
     }
