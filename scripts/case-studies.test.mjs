@@ -41,3 +41,17 @@ test('the words of a case study are there as soon as you reach them', () => {
 test('the glow behind the last section does not catch the clicks and swipes meant for it', () => {
   assert.match(read('project-detail.css').match(/\.cta-section::before\s*\{([^}]*)\}/)[1], /pointer-events:\s*none/);
 });
+
+test('the research page shows the paper\'s results and links to its code', () => {
+  const page = read('nipd-research.html');
+  const rows = [...page.matchAll(/<th scope="row">(\d+) agents<\/th><td>(\d+)%<\/td><td>(\d+)%<\/td>/g)].map(row => row.slice(1).map(Number));
+  assert.match(page, /<th scope="col">A choice for each<\/th><th scope="col">One choice for all<\/th>/);
+  assert.deepEqual(rows, [[5, 93, 68], [7, 94, 48], [25, 92, 12]], 'Table 2 of the paper, lines 3a to 5b');
+  assert.doesNotMatch(page, /critical mass|small-world networks promote|reputation-based/i);
+  assert.ok(page.includes('href="https://github.com/Chris0Jeky/N-person-prisoners-dilemma-simulation"'));
+});
+
+test('the C++ library card claims no speed, since nothing in its repository measures it', () => {
+  const card = readFileSync(new URL('../portfolio/projects.jsx', folder), 'utf8').match(/desc: '([^']*music library[^']*)'/)[1];
+  assert.doesNotMatch(card, /performance|fast|speed|latency|throughput|blazing/i);
+});
