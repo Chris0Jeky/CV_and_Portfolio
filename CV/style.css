@@ -88,8 +88,10 @@ dt { margin-top: 11px; font: 500 14px/1.5 var(--sans); }
 
 @media print {
   @page { size: A4; margin: 12mm 14mm 11mm; }
-  /* No joined letters: a program that searches the PDF for "first" does not find "ﬁrst". */
-  body { background: none; font-variant-ligatures: none; font-size: 9.2pt; line-height: 1.32; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* No joined letters: a program that searches the PDF for "first" does not find "ﬁrst".
+     Every font shorthand turns them on again, so this has to outrank them all. */
+  * { font-variant-ligatures: none !important; }
+  body { background: none; font-size: 9.2pt; line-height: 1.32; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   nav { display: none; }
   main { display: block; max-width: none; padding: 0; }
   header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 6pt; }
