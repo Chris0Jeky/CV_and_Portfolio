@@ -74,7 +74,7 @@ const CATALOG = [
   desc: 'A Markdown reader and editor whose PDFs keep tables, figures and code blocks whole when they fit on a page. The document never leaves the browser. There is a Windows app too, still a preview.',
   links: [{ label: 'try a sample document', href: 'https://mdviewer-c9r.pages.dev/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/MDviewer' }] },
 { num: '044', name: 'IdleHarbor', cat: 'utility · Windows · v0.2.0', stack: 'C++20 · Win32',
-  desc: 'Keeps a Windows PC awake while you wait for something long, with the reason and the stop button always in sight. It opens stopped, and the app has no network code and no telemetry.',
+  desc: 'Keeps a Windows PC awake while you wait for something long, and always shows its status and a way to stop it. It opens stopped, and the app has no network code and no telemetry.',
   links: [{ label: 'project site', href: 'https://chris0jeky.github.io/IdleHarbor/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/IdleHarbor' }] },
 { num: '038', name: 'RepoScope', cat: 'devtool · offline · 100% local', stack: 'C# / .NET 8 · LibGit2Sharp · Vue 3',
   desc: 'Git repository analyzer that runs on your machine and stays there. CLI + Vue dashboard + static HTML reports. File-level hotspots, code churn over time, contributor patterns. The kind of insight you used to need a SaaS dashboard and a credit card for.',

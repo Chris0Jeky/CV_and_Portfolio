@@ -83,7 +83,7 @@ test('every catalogue row but Historical Stats Tools leads somewhere', () => {
   }
 });
 
-test('every project on the front page is on the portfolio too', () => {
+test('every harbour on the front page chart is on the portfolio too', () => {
   const front = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const ports = [...front.matchAll(/data-port="([^"]+)"/g)].map(m => m[1]);
   assert.ok(ports.length > 5);

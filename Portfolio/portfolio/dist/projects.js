@@ -175,7 +175,7 @@ var CATALOG = [{
   name: 'IdleHarbor',
   cat: 'utility · Windows · v0.2.0',
   stack: 'C++20 · Win32',
-  desc: 'Keeps a Windows PC awake while you wait for something long, with the reason and the stop button always in sight. It opens stopped, and the app has no network code and no telemetry.',
+  desc: 'Keeps a Windows PC awake while you wait for something long, and always shows its status and a way to stop it. It opens stopped, and the app has no network code and no telemetry.',
   links: [{
     label: 'project site',
     href: 'https://chris0jeky.github.io/IdleHarbor/'
