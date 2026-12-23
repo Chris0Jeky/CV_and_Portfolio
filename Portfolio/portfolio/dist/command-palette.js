@@ -614,7 +614,6 @@ window.CommandPalette = function CommandPalette() {
     });
   }, [q, COMMANDS]);
   function runCommand(c) {
-    var _document$activeEleme;
     hide();
     if (!c.game) {
       c.action();
@@ -622,9 +621,7 @@ window.CommandPalette = function CommandPalette() {
     }
     var launch = window[c.game];
     if (!launch) return; // Nothing starts, so focus stays where the palette was opened from.
-    launch();
-    // The games are played with Enter and Space, which would press the palette button again if it kept focus.
-    (_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 || _document$activeEleme.blur();
+    launch(); // Its window takes the keyboard, and gives it back here when it closes.
   }
   function moveTo(i) {
     var _document$getElementB;

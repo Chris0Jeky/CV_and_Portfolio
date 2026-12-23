@@ -86,7 +86,7 @@ window.Sparkline = function Sparkline({ data, color = 'currentColor', height = 6
   const area = path + ` L${w},${h} L0,${h} Z`;
   const id = useMemo(() => 'sg-' + Math.random().toString(36).slice(2, 8), []);
   return (
-    <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ display: 'block' }}>
+    <svg aria-hidden="true" width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ display: 'block' }}>
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={color} stopOpacity="0.25"/>

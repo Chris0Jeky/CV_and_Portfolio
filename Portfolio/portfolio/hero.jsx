@@ -34,16 +34,16 @@ window.Hero = function Hero({ onAccept }) {
               fontFamily: 'var(--serif)', fontSize: 'clamp(80px, 12vw, 168px)',
               margin: '0 0 8px', fontWeight: 400, letterSpacing: '-0.045em', lineHeight: 0.82,
             }}>
-              Cristian
+              Cristian<span className="heard"> "Chris" Tcaci</span>
             </h1>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 24, rowGap: 8, marginBottom: 28 }}>
-              <em style={{
+              <em aria-hidden="true" style={{
                 fontFamily: 'var(--serif)', fontSize: 'clamp(48px, 7vw, 92px)',
                 fontWeight: 300, color: 'var(--rouge)', letterSpacing: '-0.02em', lineHeight: 1,
               }}>
                 "Chris"
               </em>
-              <span style={{
+              <span aria-hidden="true" style={{
                 fontFamily: 'var(--serif)', fontSize: 'clamp(48px, 7vw, 92px)',
                 fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1,
               }}>

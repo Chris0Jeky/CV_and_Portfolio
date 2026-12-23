@@ -653,6 +653,8 @@ function ParamRow(_ref) {
     }
   }, value, unit)), /*#__PURE__*/React.createElement("input", {
     type: "range",
+    "aria-label": label,
+    "aria-valuetext": unit === 'd' ? "".concat(value, " days") : undefined,
     min: min,
     max: max,
     value: value,
@@ -1332,6 +1334,7 @@ function IPDFeature() {
     }
   }, "\u2197 NPDL repo"))), /*#__PURE__*/React.createElement("div", {
     "data-tilt": true,
+    className: "term-focus",
     style: {
       background: 'var(--term-bg)',
       color: 'var(--term-fg)',
@@ -1415,6 +1418,8 @@ function IPDFeature() {
     }
   }, "Population"), /*#__PURE__*/React.createElement("input", {
     type: "range",
+    "aria-label": "Population",
+    "aria-valuetext": "".concat(n * n, " players, ").concat(n, " by ").concat(n),
     min: "4",
     max: "14",
     value: n,
@@ -1428,6 +1433,8 @@ function IPDFeature() {
     }
   }, "Initial defectors ", (defectorRatio * 100).toFixed(0), "%"), /*#__PURE__*/React.createElement("input", {
     type: "range",
+    "aria-label": "Initial defectors",
+    "aria-valuetext": "".concat((defectorRatio * 100).toFixed(0), "%"),
     min: "0",
     max: "100",
     value: defectorRatio * 100,

@@ -91,6 +91,9 @@ function SkillRadar() {
     var angle = i / N * Math.PI * 2 - Math.PI / 2;
     return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
   };
+  var toggle = function toggle(key) {
+    return setActive(active === key ? null : key);
+  };
   var polygon = RADAR_AXES.map(function (a, i) {
     return point(i, R * a.value).join(',');
   }).join(' ');
@@ -106,6 +109,8 @@ function SkillRadar() {
       marginBottom: 12
     }
   }, "Fig. 10 \u2014 capability radar \xB7 click an axis"), /*#__PURE__*/React.createElement("svg", {
+    role: "group",
+    "aria-label": "Capability radar",
     width: "100%",
     viewBox: "-56 0 ".concat(size + 112, " ").concat(size),
     style: {
@@ -134,11 +139,22 @@ function SkillRadar() {
       ty = _point4[1];
     return /*#__PURE__*/React.createElement("g", {
       key: a.key,
+      className: "radar-axis",
       style: {
         cursor: 'pointer'
       },
+      role: "button",
+      tabIndex: 0,
+      "aria-label": "".concat(a.label, ", ").concat((a.value * 100).toFixed(0), "%"),
+      "aria-expanded": active === a.key,
       onClick: function onClick() {
-        return setActive(active === a.key ? null : a.key);
+        return toggle(a.key);
+      },
+      onKeyDown: function onKeyDown(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle(a.key);
+        }
       }
     }, /*#__PURE__*/React.createElement("line", {
       x1: cx,
@@ -179,7 +195,9 @@ function SkillRadar() {
       r: active === a.key ? 6 : 3.5,
       fill: active === a.key ? 'var(--rouge)' : 'var(--ink)'
     });
-  })), active && function () {
+  })), /*#__PURE__*/React.createElement("div", {
+    role: "status"
+  }, active && function () {
     var a = RADAR_AXES.find(function (x) {
       return x.key === active;
     });
@@ -213,7 +231,7 @@ function SkillRadar() {
         }
       }, it);
     })));
-  }());
+  }()));
 }
 function SkillBreakdown() {
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {

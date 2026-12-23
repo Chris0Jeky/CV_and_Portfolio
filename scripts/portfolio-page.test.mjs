@@ -140,7 +140,7 @@ test('a folded block opens before the page is printed', () => {
 test('the words painted before the scripts are the words of the hero', () => {
   const html = read('portfolio.html'), hero = section('hero').window.Hero;
   const plain = text => text.replace(/\s+/g, ' ').trim();
-  const first = plain(html.match(/<main class="first-words[\s\S]*?<p>([\s\S]*?)<\/p>/)[1]);
+  const first = plain(html.match(/<main id="main" class="first-words[\s\S]*?<p>([\s\S]*?)<\/p>/)[1]);
   const nodes = render({ type: hero, props: {}, children: [] });
   assert.ok(plain(nodes.filter(n => typeof n === 'string').join('')).includes(first), first);
   assert.doesNotMatch(html, /<script src="https:\/\/unpkg/, 'React must not hold up the first paint');

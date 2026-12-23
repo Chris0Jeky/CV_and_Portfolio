@@ -309,7 +309,8 @@ function ParamRow({ label, value, min, max, onChange, unit }) {
         <span>{label}</span>
         <span style={{ color: 'var(--ink)' }}>{value}{unit}</span>
       </div>
-      <input type="range" min={min} max={max} value={value} onChange={(e) => onChange(+e.target.value)} />
+      <input type="range" aria-label={label} aria-valuetext={unit === 'd' ? `${value} days` : undefined}
+        min={min} max={max} value={value} onChange={(e) => onChange(+e.target.value)} />
     </div>);
 
 }
@@ -695,7 +696,7 @@ function IPDFeature() {
         </div>
 
         {/* Live IPD board */}
-        <div data-tilt style={{
+        <div data-tilt className="term-focus" style={{
           background: 'var(--term-bg)', color: 'var(--term-fg)',
           border: '1px solid #000', boxShadow: '6px 6px 0 var(--gold)',
           padding: 18, fontFamily: 'var(--mono)', fontSize: 11
@@ -730,9 +731,9 @@ function IPDFeature() {
 
           <div style={{ borderTop: '1px dashed var(--term-mute)', paddingTop: 10 }}>
             <div style={{ marginBottom: 6, color: 'var(--term-dim)' }}>Population</div>
-            <input type="range" min="4" max="14" value={n} onChange={(e) => setN(+e.target.value)} />
+            <input type="range" aria-label="Population" aria-valuetext={`${n * n} players, ${n} by ${n}`} min="4" max="14" value={n} onChange={(e) => setN(+e.target.value)} />
             <div style={{ margin: '10px 0 6px', color: 'var(--term-dim)' }}>Initial defectors {(defectorRatio * 100).toFixed(0)}%</div>
-            <input type="range" min="0" max="100" value={defectorRatio * 100} onChange={(e) => setDefectorRatio(+e.target.value / 100)} />
+            <input type="range" aria-label="Initial defectors" aria-valuetext={`${(defectorRatio * 100).toFixed(0)}%`} min="0" max="100" value={defectorRatio * 100} onChange={(e) => setDefectorRatio(+e.target.value / 100)} />
             <button className="btn" style={{
               marginTop: 12, background: 'transparent',
               borderColor: 'var(--term-amber)', color: 'var(--term-amber)',

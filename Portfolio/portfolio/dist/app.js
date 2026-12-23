@@ -36,8 +36,9 @@ function Nav() {
       color: 'var(--rouge)',
       fontStyle: 'italic'
     }
-  }, "\u2014 quarterly")), /*#__PURE__*/React.createElement("div", {
-    className: "nav-links"
+  }, "\u2014 quarterly")), /*#__PURE__*/React.createElement("nav", {
+    className: "nav-links",
+    "aria-label": "Sections"
   }, /*#__PURE__*/React.createElement("a", {
     href: "#about"
   }, "About"), /*#__PURE__*/React.createElement("a", {
@@ -140,7 +141,9 @@ function App() {
       letterSpacing: '-0.04em',
       animation: 'shake 0.15s linear infinite'
     }
-  }, "\u2605 PRESS RUN \u2605")), /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(CommandPalette, null), /*#__PURE__*/React.createElement(DoomEasterEgg, null), /*#__PURE__*/React.createElement(YokaiSurvivors, null), /*#__PURE__*/React.createElement(Masthead, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(About, null), /*#__PURE__*/React.createElement(Experience, null), /*#__PURE__*/React.createElement(ByTheNumbers, null), /*#__PURE__*/React.createElement(Credentials, null), /*#__PURE__*/React.createElement(CommonThread, null), /*#__PURE__*/React.createElement(Projects, null), /*#__PURE__*/React.createElement(Skills, null), /*#__PURE__*/React.createElement(Contact, null), /*#__PURE__*/React.createElement(Colophon, null));
+  }, "\u2605 PRESS RUN \u2605")), /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(CommandPalette, null), /*#__PURE__*/React.createElement(DoomEasterEgg, null), /*#__PURE__*/React.createElement(YokaiSurvivors, null), /*#__PURE__*/React.createElement(Masthead, null), /*#__PURE__*/React.createElement("main", {
+    id: "main"
+  }, /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(About, null), /*#__PURE__*/React.createElement(Experience, null), /*#__PURE__*/React.createElement(ByTheNumbers, null), /*#__PURE__*/React.createElement(Credentials, null), /*#__PURE__*/React.createElement(CommonThread, null), /*#__PURE__*/React.createElement(Projects, null), /*#__PURE__*/React.createElement(Skills, null), /*#__PURE__*/React.createElement(Contact, null)), /*#__PURE__*/React.createElement(Colophon, null));
 }
 
 // The first drawing keeps a phone busy for a second or two, and the browser asks for a font only once it has been

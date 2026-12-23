@@ -67,6 +67,7 @@ h1 { font-size: clamp(44px, 5.7vw, 88px); line-height: .98; letter-spacing: -.03
 html:not(.js) :is(.acts button, .rail, .dial, .try, .track, .clockface) { display: none; }
 .towns button { position: absolute; min-height: 24px; padding: 3px 4px; transform: translateX(-50%); border: 0; background: none; color: var(--text); font: 500 15px/1.1 var(--serif); white-space: nowrap; text-shadow: 0 0 3px var(--land), 0 0 3px var(--land), 0 0 5px var(--land), 0 0 7px var(--land); }
 .towns button[hidden] { display: block; visibility: hidden; }   /* keeps its width, so it can be placed */
+.towns li:has(> button[hidden]) { visibility: hidden; }   /* or a screen reader finds an empty entry */
 .chartless .rail { display: none; }
 .chartless [data-port] canvas { visibility: hidden; }
 .chartless .acts p { max-width: 17em; margin: 0; background: var(--sea); font-size: 15px; }

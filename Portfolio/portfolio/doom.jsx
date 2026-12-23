@@ -4,6 +4,7 @@ const { useState, useEffect, useRef } = React;
 window.DoomEasterEgg = function DoomEasterEgg() {
   const [open, setOpen] = useState(false);
   const wasPaused = useRef(false);
+  const panel = useRef(null);
 
   useEffect(() => {
     window.__launchDoom = () => setOpen(true);
@@ -37,11 +38,21 @@ window.DoomEasterEgg = function DoomEasterEgg() {
     }
   }, [open]);
 
+  // showModal() keeps Tab inside, lets Escape close it, and close() gives focus back. Focus starts on the window
+  // itself, because Space is a key of the game and would press the close button.
+  useEffect(() => {
+    if (!open) return;
+    panel.current.showModal();
+    panel.current.focus();
+  }, [open]);
+  const close = () => panel.current.close();
+
   if (!open) return null;
 
   return (
-    <div onClick={() => setOpen(false)} style={{
-      position: 'fixed', inset: 0, zIndex: 200,
+    <dialog ref={panel} tabIndex={-1} aria-label="Doom" onClose={() => setOpen(false)} onClick={close} style={{
+      position: 'fixed', inset: 0, width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none',
+      boxSizing: 'border-box', margin: 0, padding: 0, border: 0, outline: 'none',
       background: 'rgba(22, 21, 20, 0.82)',
       backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -72,7 +83,7 @@ window.DoomEasterEgg = function DoomEasterEgg() {
           <span>
             <span style={{ color: 'var(--rouge, #cc3a2e)' }}>●</span> entertainment supplement
           </span>
-          <button className="doom-x" onClick={() => setOpen(false)} style={{
+          <button className="doom-x" onClick={close} style={{
             background: 'none', border: '1px solid var(--rule, #1a1817)',
             fontFamily: 'var(--mono, monospace)', fontSize: 11,
             padding: '2px 10px', cursor: 'pointer',
@@ -105,6 +116,7 @@ window.DoomEasterEgg = function DoomEasterEgg() {
 
         {/* Game — WebPrBoom (PrBoom WASM) via GitHub Pages */}
         <iframe
+          title="Doom, playing in the browser"
           src="https://raz0red.github.io/webprboom/"
           style={{
             width: '100%', border: 'none',
@@ -134,6 +146,6 @@ window.DoomEasterEgg = function DoomEasterEgg() {
           </span>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };

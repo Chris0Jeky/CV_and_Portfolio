@@ -53,12 +53,13 @@ test('the cover is up before the page is drawn, and the effects and games come a
 });
 
 test('Yokai Survivors waits for its script when a visitor is quicker', () => {
-  const effects = [], timers = [], refs = [{ current: {} }];   // the first ref is the canvas
-  const React = { useState: v => [typeof v === 'boolean' ? true : v, () => {}], useRef: v => refs.shift() ?? { current: v }, useEffect: run => effects.push(run), useCallback: f => f, createElement: () => ({}) };
+  const effects = [], timers = [], refs = [], part = { focus() {}, showModal() {} };
+  const React = { useState: v => [typeof v === 'boolean' ? true : v, () => {}], useRef: v => { const ref = { current: v }; refs.push(ref); return ref; }, useEffect: run => effects.push(run), useCallback: f => f, createElement: () => ({}) };
   const window = { addEventListener() {}, removeEventListener() {} };
   let started = 0;
   vm.runInNewContext(read('portfolio/dist/survivors.js'), { React, window, setTimeout() {}, clearTimeout() {}, setInterval: run => timers.push(run), clearInterval: () => { timers.length = 0; } });
   window.YokaiSurvivors();
+  refs[0].current = refs[3].current = part;   // the canvas and the window it opens in
   effects.forEach(run => run());
   timers[0]();
   assert.equal(started, 0);

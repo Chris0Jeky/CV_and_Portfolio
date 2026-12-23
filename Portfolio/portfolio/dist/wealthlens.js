@@ -317,7 +317,6 @@ function WealthCalc() {
       fontFamily: 'var(--serif)',
       fontSize: 32,
       color: 'var(--rouge)',
-      outline: 'none',
       padding: '2px 4px'
     }
   }), /*#__PURE__*/React.createElement("span", {

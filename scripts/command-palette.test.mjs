@@ -9,8 +9,8 @@ const code = readFileSync(new URL('../Portfolio/portfolio/dist/command-palette.j
 function palette() {
   const state = [], effects = [], events = [], listeners = {};
   let cursor = 0, mounted = false, tree;
-  const launcher = { name: 'launcher', blur() { document.activeElement = document.body; } };
-  const body = { name: 'body', blur() {}, dispatchEvent: e => events.push(`key ${e.key}`) };
+  const launcher = { name: 'launcher' };
+  const body = { name: 'body', dispatchEvent: e => events.push(`key ${e.key}`) };
   const list = { name: 'list', scrollTop: 0 };
   const input = { name: 'input', focus() { document.activeElement = input; } };
   const document = { activeElement: launcher, body, getElementById: () => null };
@@ -136,12 +136,12 @@ test('a command closes the dialog first and then acts, with focus back on the la
   assert.deepEqual(p.events, ['open', 'close', 'open https://github.com/Chris0Jeky/Taskdeck-Releases/releases/latest']);
 });
 
-test('a game gets the keyboard: Enter and Space must not press the launcher again', () => {
+test('a game starts with focus on the launcher, which is where its window gives focus back', () => {
   for (const [label, event] of [['play doom', 'doom'], ['play yokai', 'survivors']]) {
     const p = palette();
     p.shortcut(); p.type(label); p.press('Enter');
     assert.deepEqual(p.events, ['open', 'close', event]);
-    assert.equal(p.document.activeElement, p.document.body, label);
+    assert.equal(p.document.activeElement, p.launcher, label);
   }
 });
 

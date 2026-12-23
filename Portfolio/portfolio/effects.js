@@ -337,13 +337,18 @@
         // Wrap each WORD in a nowrap span so the browser only breaks between words,
         // not between letters of "caused" or "Projects, ".
         const text = h.textContent;
-        h.dataset.scrambleText = text;
-        h.innerHTML = '';
+        // A screen reader would spell the letters out one by one, so it gets the whole line and they are hidden.
+        const heard = document.createElement('span');
+        heard.className = 'heard';
+        heard.textContent = text;
+        const letters = document.createElement('span');
+        letters.setAttribute('aria-hidden', 'true');
+        h.replaceChildren(heard, letters);
         const tokens = text.split(/(\s+)/);
         for (const token of tokens) {
           if (/^\s+$/.test(token)) {
             // a real, breakable space between words
-            h.appendChild(document.createTextNode(' '));
+            letters.appendChild(document.createTextNode(' '));
             continue;
           }
           const word = document.createElement('span');
@@ -355,7 +360,7 @@
             span.dataset.final = ch;
             word.appendChild(span);
           }
-          h.appendChild(word);
+          letters.appendChild(word);
         }
         h2s.push(h);
       }

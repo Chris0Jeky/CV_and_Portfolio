@@ -78,7 +78,9 @@ window.Hero = function Hero(_ref) {
       letterSpacing: '-0.045em',
       lineHeight: 0.82
     }
-  }, "Cristian"), /*#__PURE__*/React.createElement("div", {
+  }, "Cristian", /*#__PURE__*/React.createElement("span", {
+    className: "heard"
+  }, " \"Chris\" Tcaci")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       flexWrap: 'wrap',
@@ -88,6 +90,7 @@ window.Hero = function Hero(_ref) {
       marginBottom: 28
     }
   }, /*#__PURE__*/React.createElement("em", {
+    "aria-hidden": "true",
     style: {
       fontFamily: 'var(--serif)',
       fontSize: 'clamp(48px, 7vw, 92px)',
@@ -97,6 +100,7 @@ window.Hero = function Hero(_ref) {
       lineHeight: 1
     }
   }, "\"Chris\""), /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
     style: {
       fontFamily: 'var(--serif)',
       fontSize: 'clamp(48px, 7vw, 92px)',
