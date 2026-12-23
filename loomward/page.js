@@ -1,4 +1,4 @@
-// The made-up folder, counted: 8,191 files. A group (g) exists only here; cam says how many of the 420 pictures of 2019 a folder holds.
+// The made-up folder, counted: 8,191 files. A group (g) exists only here; cam says how many of the 420 pictures of 2019 a folder holds, counted from the first, so 360 to 419 are in Camera 2019 alone.
 const P=[
 {n:'Camera 2019',mb:1118,cam:420},
 {n:'Camera 2019 - Copy',mb:804,cam:300},
@@ -77,7 +77,7 @@ function lost(){const r=[],have=holds();let safe=0;
  if(anyCamOut()){const top=Math.max(...P.map((p,i)=>out.has(i)&&p.cam||0));
   safe=Math.min(have,top); // each picture once, however many of the folders held it
   for(const kept of [false,true]){const ids=[];for(let f=have;f<top;f++)if(stickCam.has(f)===kept)ids.push(f);if(!ids.length)continue;
-   const n=ids.length;r.push({k:kept?'cam-kept':'cam',n,mb:n*CAM,t:n===420?'All 420 pictures of 2019':n+' pictures of 2019',d:(n<420?'Only in '+P[0].n+': ':'')+`IMG_${4000+ids[0]}.JPG to IMG_${4000+ids[n-1]}.JPG`,kept,ids})}}
+   const n=ids.length;r.push({k:kept?'cam-kept':'cam',n,mb:n*CAM,t:n===420?'All 420 pictures of 2019':n+' pictures of 2019',d:(ids[0]>=360?'Only in '+P[0].n+': ':'')+`IMG_${4000+ids[0]}.JPG to IMG_${4000+ids[n-1]}.JPG`,kept,ids})}}
  return{r:r.sort((a,b)=>a.mb-b.mb),safe}}
 function change(){settle();say()}
 function say(){btn.forEach((b,i)=>b.setAttribute('aria-pressed',out.has(i)));
@@ -86,7 +86,7 @@ function say(){btn.forEach((b,i)=>b.setAttribute('aria-pressed',out.has(i)));
  const one=out.size===1?P[[...out][0]].n:null,lead=all?'If this drive died tonight, you would lose ':one?`Without ${one}, you would lose `:'Without these, you would lose ';
  if(!out.size)add('Pull a folder out and see what you would really lose.');else{add(lead);n?add(gone.length===1?gone[0].t.replace(/^(All|The|Six|Things)/,m=>m.toLowerCase()):fmt(n)+' files for good','em'):add('nothing','b');add('.')}
  const extra=[];if(safe)extra.push(`${fmt(safe)} of ${one?'its':'the'} pictures are also somewhere else.`);
- $('s').textContent=!out.size?'Press Camera 2019 - Copy. Then press Camera 2019 as well, and look again.':!n&&!kept.length?extra.join(' ')+' You could let this one go.':n&&!kept.length?extra.join(' ')||'There is no other copy of any of it.':`${gb(kept.reduce((a,q)=>a+q.mb,0))} on your stick would save ${fmt(kept.reduce((a,q)=>a+q.n,0))} of them.`;
+ $('s').textContent=!out.size?'Press Camera 2019 - Copy. Then press Camera 2019 as well, and look again.':!n&&!kept.length?extra.join(' ')+' You could let this one go.':n&&!kept.length?extra.join(' ')||'There is no other copy of any of it.':`${gb(kept.reduce((a,q)=>a+q.mb,0))} on your stick ${n?'would save':'saves'} ${fmt(kept.reduce((a,q)=>a+q.n,0))} ${kept.reduce((a,q)=>a+q.n,0)===1?'file':'files'}.`;
  $('fl').textContent=out.size?'Nothing falls: it all exists somewhere else.':'What only exists once falls down here.';
  $('back').disabled=!out.size;$('all').disabled=all;
  const l=$('list'),hadFocus=l.contains(document.activeElement)?document.activeElement.dataset.k:null;

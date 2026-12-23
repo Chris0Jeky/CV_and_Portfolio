@@ -65,7 +65,10 @@ test('pictures in two folders are counted once, and the stick keeps exactly the 
   const rows = p.list().filter(row => /pictures of 2019/.test(row.textContent)).map(row => row.textContent);
   assert.equal(rows.length, 2);
   assert.match(rows.find(t => /Take off/.test(t)), /^60 pictures/);
-  assert.match(rows.find(t => /Keep a copy/.test(t)), /^360 pictures/);
+  const lost = rows.find(t => /Keep a copy/.test(t));
+  assert.match(lost, /^360 pictures/);
+  assert.doesNotMatch(lost, /Only in/); // the laptop held them too
+  assert.match(rows.find(t => /Take off/.test(t)), /on your stick/);
 });
 
 test('losing or restoring everything switches off the pressed button and moves focus to the other', () => {
