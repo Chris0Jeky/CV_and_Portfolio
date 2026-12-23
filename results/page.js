@@ -8,6 +8,9 @@ const button = (words, press) => {
   return made;
 };
 
+// How much of a piece must be in view before it starts. A window lower than the piece can never show that much.
+const mostOf = (piece, share) => Math.min(share, share * innerHeight / Math.max(1, piece.getBoundingClientRect().height));
+
 // The opening
 const names = [...document.querySelectorAll('#names a')], canvas = document.querySelector('#sky');
 const sky = canvas && hang(canvas, names, { calm });
@@ -22,6 +25,7 @@ if (sky) {
     const on = still.getAttribute('aria-pressed') !== 'true';
     still.setAttribute('aria-pressed', String(on)); sky.hold(on);
   });
+  canvas.addEventListener('webglcontextlost', () => { still.hidden = true; document.querySelector('.opening').classList.add('flat'); });
 } else document.querySelector('.opening')?.classList.add('flat');
 
 // Something to play with: the real page opens in place, only when asked for.
@@ -34,7 +38,7 @@ for (const piece of document.querySelectorAll('[data-play]')) {
   start.addEventListener('click', () => {
     const frame = document.createElement('iframe');
     frame.src = piece.dataset.play; frame.title = piece.dataset.name; frame.allow = 'autoplay; fullscreen';
-    frame.addEventListener('load', () => { piece.classList.add('ready'); frame.focus(); });
+    frame.addEventListener('load', () => { piece.classList.add('ready'); if (document.activeElement === close) frame.focus({ preventScroll: true }); });
     piece.classList.remove('ready'); piece.classList.add('open'); piece.append(frame);
     start.hidden = true; start.parentElement.append(close); close.focus({ preventScroll: true });
     piece.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
@@ -55,6 +59,7 @@ for (const piece of document.querySelectorAll('[data-compare]')) {
   };
   let sweeping = !calm;
   wipe.addEventListener('input', () => { sweeping = false; set(); });
+  for (const hand of ['pointerdown', 'keydown']) wipe.addEventListener(hand, () => { sweeping = false; });
   if (sweeping) wipe.value = 100;
   set(); piece.append(wipe); piece.classList.add('wiping');
   if (calm) continue;
@@ -69,7 +74,7 @@ for (const piece of document.querySelectorAll('[data-compare]')) {
       if (t < 1) requestAnimationFrame(sweep);
     };
     requestAnimationFrame(sweep);
-  }, { threshold: .6 });
+  }, { threshold: mostOf(piece, .6) });
   watch.observe(piece);
 }
 
@@ -97,6 +102,7 @@ for (const piece of document.querySelectorAll('[data-number]')) {
     const off = Math.abs(guess.value - answer).toFixed(1);
     result.textContent = +off === 0 ? `You said ${guess.value}. Exactly right.` : `You said ${guess.value}, which is ${off} too ${+guess.value > +answer ? 'high' : 'low'}.`;
     acts.append(again);
+    if (document.activeElement === document.body) again.focus({ preventScroll: true });   // the button that was pressed is gone
   };
   const ask = () => { guess.disabled = false; piece.classList.remove('told'); piece.classList.add('asking'); result.textContent = ''; again.remove(); acts.append(go); tell(); };
   const go = button('See the answer', run), again = button('Guess again', () => { ask(); guess.focus(); });
@@ -107,11 +113,11 @@ for (const piece of document.querySelectorAll('[data-number]')) {
 // A short film: it runs once when you reach it, and rests on its last picture.
 for (const piece of document.querySelectorAll('[data-film]')) {
   const film = piece.querySelector('video'), acts = piece.querySelector('.acts');
-  const play = () => { film.currentTime = 0; go.hidden = true; film.play().catch(() => { film.controls = true; }); };
-  film.addEventListener('ended', () => { go.textContent = 'Play it again'; go.hidden = false; });
+  const play = () => { film.currentTime = 0; film.play().catch(() => { film.controls = true; }); };
+  film.addEventListener('pause', () => { go.textContent = 'Play it again'; go.hidden = false; });
   const go = button(calm ? `Play the film, ${piece.dataset.seconds} seconds` : 'Play it', play);
   film.controls = false; acts.append(go);
   if (calm) continue;
-  const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { watch.disconnect(); play(); } }, { threshold: .7 });
+  const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { watch.disconnect(); go.hidden = document.activeElement !== go; play(); } }, { threshold: mostOf(film, .7) });
   watch.observe(film);
 }

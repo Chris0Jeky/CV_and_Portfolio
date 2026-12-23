@@ -5,16 +5,19 @@
 // How to write a record: results/README.md
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = fileURLToPath(new URL('../results/', import.meta.url));
+const SITE = join(HERE, '..');
 export const ROOMS = 8;            // the newest get a room of their own, older ones a line each
 const LIMITS = { picture: 350_000, film: 2_500_000 };
 const STATES = { live: 'Live', sketch: 'A sketch', private: 'Private' };
+const SHAPES = ['play', 'compare', 'number', 'film'];
 const FIELDS = ['title', 'project', 'repo', 'date', 'state', 'what', 'proof', 'open', 'shape', 'play', 'compare', 'number', 'film', 'picture', 'ownerSaidYes'];
 
 const html = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const TAKEN = new Set(['sky', 'title', 'names', 'still', 'results', 'older']);   // names the page itself uses
 const isDay = day => /^\d{4}-\d\d-\d\d$/.test(day ?? '') && new Date(`${day}T00:00Z`).toJSON()?.startsWith(day);
 const inWords = day => new Date(`${day}T00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const away = url => (/^https:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '');
@@ -27,7 +30,10 @@ export function faults(record, { today = new Date().toJSON().slice(0, 10), files
     say(value.length > most, `${name} is ${value.length} characters, at most ${most}`);
     say(/[—–]/.test(value), `${name} has a long dash; use a comma, a colon or a full stop`);
   };
-  const address = (value, name) => say(!/^(https:\/\/[^\s]+|\.\.\/[^\s]+)$/.test(value ?? ''), `${name} must start with https:// or, on this site, ../`);
+  const address = (value, name) => {
+    if (!/^(https:\/\/[^\s]+|\.\.\/[^\s]+)$/.test(value ?? '')) return say(true, `${name} must start with https:// or, on this site, ../`);
+    if (files && value.startsWith('../')) say(files(value.replace(/[?#].*/, '').replace(/\/$/, '/index.html')) === null, `${name}: ${value} does not exist on this site`);
+  };
   const file = (name, folder, kind, ending) => {
     if (!ending.test(name ?? '')) return say(true, `${kind} needs a file name ending in ${ending.source.replace(/[\\$^]|\w+\//g, '')}`);
     if (!files) return;
@@ -38,6 +44,8 @@ export function faults(record, { today = new Date().toJSON().slice(0, 10), files
   const picture = (value, name) => { file(value?.file, 'pictures', 'picture', /^[\w.-]+\.webp$/); text(value?.alt, `${name}.alt`, 160); };
 
   for (const key of Object.keys(record)) say(!FIELDS.includes(key), `${key} is not a field this page knows`);
+  for (const shape of SHAPES) say(record[shape] && shape !== record.shape, `${shape} does not belong to the shape ${record.shape}`);
+  say(record.picture && !['play', 'film'].includes(record.shape), `picture does not belong to the shape ${record.shape}`);
   text(record.title, 'title', 32); text(record.project, 'project', 32); text(record.what, 'what', 140);
   say(!/[.!?]$/.test(record.what ?? '') || /[.!?]\s/.test(record.what), 'what must be one sentence, with its full stop');
   say(!/^[\w.-]+\/[\w.-]+$/.test(record.repo ?? ''), 'repo must be owner/name, so that its visibility can be checked');
@@ -49,7 +57,7 @@ export function faults(record, { today = new Date().toJSON().slice(0, 10), files
   if (record.state === 'live') say(!record.open, 'a live result needs open: where to open it');
   if (record.state === 'private') {
     say(record.open || record.play, 'a private result carries no link and nothing to play');
-    say(!isDay(record.ownerSaidYes), 'a private result needs ownerSaidYes, the day the owner agreed to show it');
+    say(!isDay(record.ownerSaidYes) || record.ownerSaidYes > today, 'a private result needs ownerSaidYes, the day the owner agreed to show it');
   }
   if (record.open) { address(record.open.url, 'open.url'); text(record.open.label, 'open.label', 40); }
 
@@ -66,8 +74,8 @@ export function faults(record, { today = new Date().toJSON().slice(0, 10), files
     }
   } else if (record.shape === 'film') {
     file(record.film?.file, 'films', 'film', /^[\w.-]+\.mp4$/); picture(record.picture, 'picture');
-    say(!(record.film?.seconds > 0 && record.film.seconds <= 20), 'film.seconds must be its length, at most 20');
-  } else say(true, 'shape must be one of play, compare, number, film');
+    say(!(record.film?.seconds > 0 && record.film.seconds <= 5), 'film.seconds must be its length, at most 5: it starts by itself, and a longer one would need a way to stop it');
+  } else say(true, 'shape must be one of ' + SHAPES.join(', '));
   return wrong;
 }
 
@@ -85,8 +93,8 @@ const PIECES = {
       <figure class="before">${img(before)}<figcaption>${html(before.label)}</figcaption></figure>
       <figure class="after">${img(after)}<figcaption>${html(after.label)}</figcaption></figure>
     </div>`,
-  number: ({ number: n }) => `<div class="piece" data-number data-known="${n.known.value}" data-answer="${n.answer.value}" data-reach="${reach(n)}" data-unit="${html(n.unit)}" style="--reach:${reach(n)}">
-      <p class="question" id="q-${n.known.value}-${n.answer.value}">${html(n.question)}</p>
+  number: ({ id, number: n }) => `<div class="piece" data-number data-known="${n.known.value}" data-answer="${n.answer.value}" data-reach="${reach(n)}" data-unit="${html(n.unit)}" style="--reach:${reach(n)}">
+      <p class="question" id="${id}-question">${html(n.question)}</p>
       <div class="beam" style="--value:${n.known.value}"><b>${html(n.known.label)}</b><i></i><span><strong>${n.known.value}</strong> ${html(n.unit)}</span></div>
       <div class="beam answer" style="--value:${n.answer.value}"><b>${html(n.answer.label)}</b><i></i><span><strong>${n.answer.value}</strong> ${html(n.unit)}</span></div>
       <p class="acts"></p>
@@ -97,6 +105,10 @@ const PIECES = {
     </div>`,
 };
 
+// A visitor cannot open a private source, so a private result says only when it was read.
+const source = r => (r.state === 'private' ? `Read in the project’s own records on ${inWords(r.proof.read)}.`
+  : `<a href="${html(r.proof.source)}"${away(r.proof.source)}>See the source<span class="vh"> for ${html(r.title)}</span></a>, read ${inWords(r.proof.read)}.`);
+
 function room(r) {
   const stands = `${STATES[r.state]}, ${html(r.project)}, <time datetime="${r.date}">${inWords(r.date)}</time>`;
   return `<section class="room ${r.shape}" id="${r.id}" aria-labelledby="${r.id}-title">
@@ -104,7 +116,7 @@ function room(r) {
     <div class="words">
       <h2 id="${r.id}-title">${html(r.title)}</h2>
       <p class="what">${html(r.what)}</p>
-      <p class="proof">${html(r.proof.fact)} <a href="${html(r.proof.source)}"${away(r.proof.source)}>See the source<span class="vh"> for ${html(r.title)}</span></a>, read ${inWords(r.proof.read)}.</p>
+      <p class="proof">${html(r.proof.fact)} ${source(r)}</p>
       ${r.open ? `<p class="open"><a href="${html(r.open.url)}"${away(r.open.url)}>${html(r.open.label)}</a></p>` : ''}
       <p class="stands">${stands}</p>
     </div>
@@ -114,7 +126,7 @@ function room(r) {
 // What the opening draws behind the hole: the picture, or the two numbers for a result that has none.
 const sky = r => (r.shape === 'number'
   ? ` data-from="${r.number.known.value}" data-to="${r.number.answer.value}"`
-  : ` data-picture="pictures/${html((r.picture ?? r.compare.after).file)}"`);
+  : ` data-picture="pictures/${html((r.compare?.after ?? r.picture).file)}"`);
 
 export function page(records) {
   const rooms = records.slice(0, ROOMS), older = records.slice(ROOMS);
@@ -131,7 +143,14 @@ export function page(records) {
     .replace('<!doctype html>', '<!doctype html>\n<!-- Written by npm run results from page.html and records/. Edit those, not this. -->');
 }
 
-const sizeOf = path => { const at = join(HERE, path); return existsSync(at) ? statSync(at).size : null; };
+// GitHub Pages tells capitals apart and Windows does not, so every part of the path must be spelled as it is on disk.
+export function sizeOf(path) {
+  const at = join(HERE, path);
+  for (let part = at; part.length > SITE.length; part = dirname(part)) {
+    if (!existsSync(part) || !readdirSync(dirname(part)).includes(basename(part))) return null;
+  }
+  return at.startsWith(SITE) && statSync(at).isFile() ? statSync(at).size : null;
+}
 
 export function load() {
   const wrong = [], records = [], seen = new Set();
@@ -142,6 +161,7 @@ export function load() {
     try { record = JSON.parse(readFileSync(join(HERE, 'records', name), 'utf8')); } catch (error) { wrong.push(`${name}: not valid JSON, ${error.message}`); continue; }
     if (record.date !== id[1]) wrong.push(`${name}: its name and its date differ`);
     if (seen.has(id[2])) wrong.push(`${name}: another record is already called ${id[2]}`);
+    if (TAKEN.has(id[2])) wrong.push(`${name}: the page itself uses the name ${id[2]}, choose another`);
     seen.add(id[2]);
     wrong.push(...faults(record, { files: sizeOf }).map(words => `${name}: ${words}`));
     records.push({ ...record, id: id[2] });
@@ -158,7 +178,7 @@ async function online(records) {
     console.log(`asking about ${r.repo} and the links of ${r.id}`);
     const visible = execFileSync('gh', ['api', `repos/${r.repo}`, '--jq', '.visibility'], { encoding: 'utf8' }).trim();
     if (visible !== 'public' && r.state !== 'private') wrong.push(`${r.id}: ${r.repo} is ${visible}, but the record says ${r.state}`);
-    for (const url of new Set([r.open?.url, r.play?.url, r.proof.source])) {
+    for (const url of new Set([r.open?.url, r.play?.url, r.state === 'private' ? null : r.proof.source])) {
       if (!url?.startsWith('https:')) continue;
       const answer = await fetch(url, { signal: AbortSignal.timeout(30_000) }).catch(error => ({ status: error.message }));
       if (answer.status !== 200) wrong.push(`${r.id}: ${url} answered ${answer.status}`);
@@ -176,5 +196,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (!existsSync(target) || readFileSync(target, 'utf8').replaceAll('\r\n', '\n') !== page(records).replaceAll('\r\n', '\n')) {
       console.error('results/index.html is out of date: run npm run results'); process.exitCode = 1;
     } else console.log(`results: ${records.length} records, page up to date`);
-  } else { writeFileSync(target, page(records)); console.log(`results: wrote ${records.length} records${process.argv.includes('--online') ? '; every repository is public and every link opened' : ''}`); }
+  } else { writeFileSync(target, page(records)); console.log(`results: wrote ${records.length} records${process.argv.includes('--online') ? '; every result shown as public is in a public repository, and every link away from this site opened' : ''}`); }
 }

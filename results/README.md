@@ -10,7 +10,8 @@ Run the commands from the top of the repository. The folders below are inside `r
 2. If its shape needs a picture or a film, put that in `pictures/` or `films/`.
 3. Run `npm run results`. It checks the record, says in words what is wrong, and writes `index.html`.
 4. Look at the page at 390 and 1280 px (`python -m http.server --bind 127.0.0.1 8000`, then `/results/`).
-5. Run `npm run results -- --online`. It asks GitHub whether the repository is public and opens every link.
+5. Run `npm run results -- --online`. It asks GitHub whether the repository is public and opens every
+   link that leaves this site; links inside it are checked in step 3.
 6. Commit the record, its picture and `index.html`. Every push to `main` is live, so work on a branch.
 
 There is no layout to do. The shape decides how the room looks, the date decides where it goes (within a day, the short
@@ -28,7 +29,7 @@ name in the file name decides), and the picture also hangs behind the black hole
   "state": "live",
   "what": "Solve a puzzle and send it to a friend, who breaks the wax and finds the board inside.",
   "proof": {
-    "fact": "The link holds the puzzle’s name and version and nothing else: not your moves, not your time.",
+    "fact": "The link says which puzzle it is and nothing about you: not your moves, not your time.",
     "source": "https://github.com/Chris0Jeky/Alibi/pull/1006",
     "read": "2026-12-23"
   },
@@ -44,7 +45,8 @@ name in the file name decides), and the picture also hangs behind the black hole
   fact there, with its number if it has one; do not copy it from a summary. No invented users, quotes or measurements.
 - `date`: the day it was finished, the same as in the file name.
 - `state`: `live` (anyone can open it now, so `open` is required), `sketch` (not finished, and the page says so) or
-  `private`. A private result has no `open` and needs `"ownerSaidYes"` with the day the owner agreed to show it. This
+  `private`. A private result has no `open` and needs `"ownerSaidYes"` with the day the owner agreed to show it. Its `proof.source` stays in the record and is not
+  shown on the page. This
   repository is public, so even an unmerged branch shows a record to everyone. Ask first.
 
 ## Choose the shape by what the result is
@@ -54,17 +56,19 @@ name in the file name decides), and the picture also hangs behind the black hole
 | `play` | something you can put a hand in | `"play": { "url", "label" }` and `picture`. The page at `url` opens in place when pressed, so it must allow framing: pages on chris0jeky.github.io do, Alibi does not |
 | `compare` | the same thing before and after | `"compare": { "before": { "file", "alt", "label" }, "after": { ... } }`, two pictures of the same size, no `picture`. They lie on top of each other with a line to drag across; it comes to rest showing the right four fifths of `after`. `label` is a caption on each side: its name, or "Before" and "After" |
 | `number` | one number people guess wrong | `"number": { "question", "unit", "known": { "label", "value" }, "answer": { "label", "value" } }`, values up to 40, no picture. `question` gives the known value and asks for the other; `what` must not give the answer away |
-| `film` | something that happens in a few seconds | `"film": { "file", "seconds" }` and `picture`, the first frame. Square, silent, dark at the edges, ending on the frame worth keeping |
+| `film` | something that happens in a few seconds | `"film": { "file", "seconds" }` and `picture`, the first frame. Square, silent, at most 5 seconds, dark at the edges, ending on the frame worth keeping |
 
-Pictures are WebP, 1600 by 1000, at most 350 KB, with the thing itself in the middle, no
-buttons or titles in them, and nothing that matters in the outer fifth: a phone cuts the sides off a `play`
-picture. A `compare` shows both pictures whole, and a screen full of controls is fine there if that is what it was. Films are MP4
-(H.264), at most 2.5 MB. `alt` says what is in the picture. To make them from a
-screenshot or a recording:
+Pictures are WebP, at most 350 KB: 1600 by 1000, or the size of the film for a `film`. They show the thing itself in the
+middle, no buttons or titles in them, and nothing that matters in the outer fifth: a phone cuts the sides off a `play`
+picture. A `compare` shows both pictures whole, and a screen full of controls is fine there if that is what it was.
+Films are MP4 (H.264), at most 2.5 MB. `alt` says what is in the picture.
+
+To make them from a screenshot or a recording:
 
 ```sh
 ffmpeg -i shot.png -vf "scale=1600:1000:force_original_aspect_ratio=increase,crop=1600:1000" -quality 84 name.webp
 ffmpeg -i recording.mp4 -an -vf "crop=ih:ih,scale=800:800" -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart name.mp4
+ffmpeg -i name.mp4 -frames:v 1 -quality 84 name.webp
 ```
 
 ## How it is made

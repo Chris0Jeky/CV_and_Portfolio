@@ -83,6 +83,7 @@ html:not(.js) .play .acts { display: none; }
 /* Film: a small lit thing on a dark table, words beside it. */
 .film { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: var(--gap); max-width: 1340px; margin-inline: auto; }
 .film video { aspect-ratio: 1; mask: radial-gradient(closest-side, #000 80%, transparent); }
+.film video[controls] { mask: none; }
 .film .acts { position: absolute; inset: auto 0 6%; text-align: center; }
 .film .act { background: none; color: var(--muted); }
 .film .act:hover { color: var(--text); text-decoration: underline; }

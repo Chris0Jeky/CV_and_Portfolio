@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { ROOMS, faults, load, page, reach } from './build-results.mjs';
+import { ROOMS, faults, load, page, reach, sizeOf } from './build-results.mjs';
 import { CAPTURE, table, turn } from '../results/bend.js';
 
 const TODAY = '2026-12-23';
@@ -24,16 +24,20 @@ test('every record can be shown, and the page is built from them', () => {
 
 test('a good record has no faults, in every shape', () => {
   assert.deepEqual(wrong(() => {}), []);
-  assert.deepEqual(wrong(r => { r.shape = 'play'; r.play = { url: '../gate/index.html', label: 'Play' }; r.picture = picture; }), []);
-  assert.deepEqual(wrong(r => { r.shape = 'film'; r.film = { file: 'a.mp4', seconds: 4 }; r.picture = picture; }), []);
-  assert.deepEqual(wrong(r => { r.shape = 'compare'; r.compare = { before: { ...picture, label: 'Before' }, after: { ...picture, label: 'After' } }; }), []);
+  assert.deepEqual(wrong(r => { r.shape = 'play'; delete r.number; r.play = { url: '../gate/index.html', label: 'Play' }; r.picture = picture; }), []);
+  assert.deepEqual(wrong(r => { r.shape = 'film'; delete r.number; r.film = { file: 'a.mp4', seconds: 4 }; r.picture = picture; }), []);
+  assert.deepEqual(wrong(r => { r.shape = 'compare'; delete r.number; r.compare = { before: { ...picture, label: 'Before' }, after: { ...picture, label: 'After' } }; }), []);
 });
 
 test('a private result needs the owner’s day and carries no link', () => {
   const hide = r => { r.state = 'private'; delete r.open; };
   assert.match(wrong(hide).join(), /ownerSaidYes/);
+  assert.match(wrong(r => { hide(r); r.ownerSaidYes = '2026-12-24'; }).join(), /ownerSaidYes/);
   assert.deepEqual(wrong(r => { hide(r); r.ownerSaidYes = '2026-12-22'; }), []);
   assert.match(wrong(r => { r.state = 'private'; r.ownerSaidYes = '2026-12-22'; }).join(), /no link/);
+  const html = page([{ ...good(), id: 'x', state: 'private', open: undefined }]);
+  assert.ok(!html.includes('example.org'), 'a private source is not linked');
+  assert.ok(html.includes('Read in the project’s own records on 21 December 2026.'));
 });
 
 test('each mistake is named', () => {
@@ -42,11 +46,21 @@ test('each mistake is named', () => {
     [r => { r.date = '2026-02-30'; }, /real day/], [r => { delete r.proof.read; }, /proof\.read/], [r => { r.proof.source = 'a colleague'; }, /proof\.source/],
     [r => { r.open.url = 'javascript:alert(1)'; }, /open\.url/], [r => { r.state = 'shipped'; }, /state must/], [r => { r.shape = 'card'; }, /shape must/],
     [r => { r.number.answer.value = 28710; }, /at most 40/], [r => { r.title = 'x'.repeat(40); }, /at most 32/], [r => { r.what = 'A thing — done.'; }, /long dash/],
+    [r => { r.picture = { file: 'a.webp', alt: 'A picture.' }; }, /picture does not belong/], [r => { r.film = { file: 'a.mp4', seconds: 3 }; }, /film does not belong/],
     [r => { r.users = 500; }, /users is not a field/], [r => { r.repo = 'thing'; }, /owner\/name/],
   ]) assert.match(wrong(change).join('\n'), words);
-  const record = { ...good(), shape: 'film', film: { file: 'a.mp4', seconds: 4 }, picture };
+  const record = { ...good(), number: undefined, shape: 'film', film: { file: 'a.mp4', seconds: 4 }, picture };
   assert.match(faults(record, { today: TODAY, files: () => null }).join(), /films\/a\.mp4 does not exist/);
   assert.match(faults(record, { today: TODAY, files: () => 9e6 }).join(), /9000 KB, at most 2500/);
+  assert.match(faults({ ...record, film: { file: 'a.mp4', seconds: 9 } }, { today: TODAY }).join(), /at most 5/);
+});
+
+test('files and addresses on this site must exist, spelled as they are on disk', () => {
+  const play = url => faults({ ...good(), shape: 'play', number: undefined, play: { url, label: 'Play' }, picture: { file: 'living-skin.webp', alt: 'A fish.' } }, { today: TODAY, files: sizeOf });
+  assert.deepEqual(play('../gate/index.html?x#y'), []);
+  assert.deepEqual(play('../gate/'), []);
+  for (const url of ['../gate/idnex.html', '../Gate/index.html', '../../outside.html']) assert.match(play(url).join(), /does not exist on this site/, url);
+  assert.equal(sizeOf('pictures/Living-Skin.webp'), null);
 });
 
 test('words from a record cannot become markup', () => {

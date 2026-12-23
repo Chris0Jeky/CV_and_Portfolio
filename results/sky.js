@@ -130,7 +130,8 @@ export function hang(canvas, names, { calm }) {
     home = wide ? { x: box.width * .67, y: box.height * .47 } : { x: box.width * .5, y: (words + box.height) / 2 - 10 };
     pic = wide ? { w: radius * 5.4, h: radius * 5.4 * PIC.h / PIC.w } : { w: radius * 5.2, h: radius * 5.2 * PIC.h / PIC.w };
     gap = pic.w * 1.22; side = wide ? box.width * .42 : 0;
-    if (first) { Object.assign(hole, home); sky.turned = calm ? 0 : -gap * .05; } else sky.turned *= gap / was;
+    if (first || calm) Object.assign(hole, home);
+    if (first) { sky.turned = calm ? 0 : -gap * .05; } else sky.turned *= gap / was;
     if (sky.wanted !== null) sky.wanted *= gap / was;
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
@@ -177,7 +178,7 @@ export function hang(canvas, names, { calm }) {
   new ResizeObserver(() => { measure(); draw(); wake(); }).observe(canvas);
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; wake(); }).observe(canvas);
   document.addEventListener('visibilitychange', wake);
-  canvas.addEventListener('webglcontextlost', () => { canvas.hidden = true; });
+  canvas.addEventListener('webglcontextlost', () => { seen = false; });
 
   measure();
   names.forEach((name, k) => paint(name).then(sheet => {
@@ -189,7 +190,7 @@ export function hang(canvas, names, { calm }) {
     // Turns the sky the short way round to result k while the hole steps aside, so that it can be seen. Null lets go.
     show(k) {
       shown = k !== null;
-      if (!shown) { sky.wanted = null; hand = null; if (!calm) wake(); return; }
+      if (!shown) { sky.wanted = null; hand = null; if (calm) Object.assign(hole, home); wake(); return; }
       const round = gap * names.length, to = k * gap;
       sky.wanted = to + Math.round((sky.turned - to) / round) * round;
       hand = { x: Math.min(home.x + pic.w * .56, box.width - radius * 1.1), y: home.y - pic.h * .62 };

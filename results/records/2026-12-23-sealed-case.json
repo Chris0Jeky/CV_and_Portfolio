@@ -6,7 +6,7 @@
   "state": "live",
   "what": "Solve a puzzle and send it to a friend, who breaks the wax and finds the board inside.",
   "proof": {
-    "fact": "The link holds the puzzle’s name and version and nothing else: not your moves, not your time.",
+    "fact": "The link says which puzzle it is and nothing about you: not your moves, not your time.",
     "source": "https://github.com/Chris0Jeky/Alibi/pull/1006",
     "read": "2026-12-23"
   },
