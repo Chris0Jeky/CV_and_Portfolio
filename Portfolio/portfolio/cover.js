@@ -1,5 +1,6 @@
 /* eslint-disable */
-// The "PRESS RUN" cover. It has its own small file, not deferred, so that it is up before the page is drawn behind it.
+// The "PRESS RUN" cover. It has its own small file, run before the rest of the body, so that nobody
+// starts to read and is then interrupted.
 // It plays on a first visit from a desktop, for three seconds. A click or a key ends it.
 // Three seconds is too long on a phone or on the way to a linked section, and it is all movement, so nobody who asked
 // for less motion gets it. The "boring" code asks for it by name, so there it always plays.

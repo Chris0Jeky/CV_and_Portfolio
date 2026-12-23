@@ -992,7 +992,7 @@
         toast('rhymes with lychee · thank you for noticing', 'rouge');
       },
       boring: () => {
-        try { localStorage.setItem('tcaci_boot_seen', 'replay'); } catch (_) { /* then it plays anyway */ }
+        try { localStorage.setItem('tcaci_boot_seen', 'replay'); } catch (_) { /* then it plays where a first visit would */ }
         toast('reloading the press…', 'rouge');
         setTimeout(() => location.reload(), 700);
       },

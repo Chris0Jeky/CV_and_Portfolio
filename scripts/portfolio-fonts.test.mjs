@@ -48,7 +48,8 @@ test('the cover is up before the page is drawn, and the effects and games come a
   for (const name of ['effects', 'effects-extra', 'survivors-game', 'arcade-plus']) {
     assert.ok(html.indexOf(`<script defer src="portfolio/${name}.js">`) > app, name);
   }
-  for (const name of ['cover', 'pulseboard-events']) assert.ok(html.includes(`<script src="portfolio/${name}.js">`), name);
+  assert.ok(html.includes('<script src="portfolio/pulseboard-events.js">'));
+  assert.match(html, /<body>\s*<!--[^>]*-->\s*<script src="portfolio\/cover\.js"><\/script>/, 'nothing may be read before the cover');
 });
 
 test('Yokai Survivors waits for its script when a visitor is quicker', () => {

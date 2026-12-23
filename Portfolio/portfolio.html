@@ -350,6 +350,8 @@
 </style>
 </head>
 <body>
+<!-- Before everything else, so that the cover never drops over words someone is reading. -->
+<script src="portfolio/cover.js"></script>
 <div data-pulseboard-bar style="min-height:2.5rem"></div>
 <!-- The first words, painted before any script arrives. React replaces them with the same words from hero.jsx. -->
 <div id="root"><main class="first-words container">
@@ -386,9 +388,7 @@
 <script defer src="portfolio/dist/survivors.js"></script>
 <script defer src="portfolio/dist/app.js"></script>
 <script defer src="portfolio/effects.js"></script>
-<!-- Not deferred: the cover has to be up before the page is drawn, and the landing route has to be named before
-     the deferred pulseboard.js runs. -->
-<script src="portfolio/cover.js"></script>
+<!-- Not deferred: it has to name the landing route before the deferred pulseboard.js runs. -->
 <script src="portfolio/pulseboard-events.js"></script>
 <script defer src="portfolio/effects-extra.js"></script>
 <script defer src="portfolio/survivors-game.js"></script>
