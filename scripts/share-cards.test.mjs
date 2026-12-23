@@ -1,6 +1,6 @@
 // What someone sees when a link to this site is shared, or typed wrong.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
 const root = new URL('../', import.meta.url);
@@ -15,13 +15,14 @@ test('the CVs, the portfolio and every case study say what they are when they ar
     const html = read(page);
     assert.ok(property(html, 'og:title') && property(html, 'og:description'), page);
     assert.equal(property(html, 'og:url'), HOME + page);
-    const image = property(html, 'og:image');
-    assert.ok(image?.startsWith(HOME) && existsSync(new URL(image.slice(HOME.length), root)), `${page}: ${image}`);
+    assert.equal(property(html, 'og:image'), `${HOME}Portfolio/images/share.png`, page);
+    assert.match(property(html, 'og:image:alt') ?? '', /Cristian Tcaci/, page);
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), page);
   }
 });
 
-test('a case study is shared under its own title and description', () => {
-  for (const page of pages.filter(path => path.includes('/projects/'))) {
+test('each CV and case study is shared under its own title and description', () => {
+  for (const page of pages.filter(path => path !== 'Portfolio/portfolio.html')) {
     const html = read(page);
     assert.equal(property(html, 'og:title'), html.match(/<title>([^<]+)<\/title>/)[1], page);
     assert.equal(property(html, 'og:description'), html.match(/<meta name="description"\s+content="([^"]+)"/)[1], page);
@@ -30,17 +31,25 @@ test('a case study is shared under its own title and description', () => {
 
 test('the picture is the size the pages say it is', () => {
   const png = readFileSync(new URL('Portfolio/images/share.png', root));
-  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  for (const page of pages) {
+    const said = ['width', 'height'].map(side => Number(property(read(page), `og:image:${side}`)));
+    assert.deepEqual(said, [png.readUInt32BE(16), png.readUInt32BE(20)], page);
+  }
   assert.ok(png.length < 300_000);
 });
 
 test('the page for a wrong address works at any depth: whole links to pages that exist, and no other files', () => {
   const html = read('404.html');
-  const links = [...html.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const links = [...html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(links.length, html.match(/<a\b/g).length);
   assert.ok(links.length >= 3);
   for (const link of links) {
     assert.ok(link.startsWith(HOME), link);
-    assert.ok(existsSync(new URL(link.slice(HOME.length) || 'index.html', root)), link);
+    // Pages tells capital letters apart and Windows does not, so look the name up in its folder.
+    const [, folder, name] = (link.slice(HOME.length) || 'index.html').match(/^(.*?)([^/]+)$/);
+    const parts = folder.split('/').filter(Boolean);
+    parts.forEach((part, i) => assert.ok(readdirSync(new URL(`./${parts.slice(0, i).map(x => `${x}/`).join('')}`, root)).includes(part), link));
+    assert.ok(readdirSync(new URL(`./${folder}`, root)).includes(name), link);
   }
-  assert.doesNotMatch(html, /<script|<img|<link rel="stylesheet"/);
+  assert.doesNotMatch(html, /<script|<img|stylesheet|@import|url\(/);
 });
