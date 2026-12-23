@@ -1114,6 +1114,8 @@ strong {
 .result-table table { width: 100%; border-collapse: collapse; color: var(--text-light); }
 .result-table th, .result-table td { padding: 12px 14px; border-bottom: 1px solid var(--glass-border); text-align: left; font-weight: 400; }
 .result-table thead th { color: var(--text-muted); font-weight: 600; }
-.result-table td, .result-table thead th:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.result-table td, .result-table thead th:not(:first-child) { text-align: right; }
+.result-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.highlight-box + .result-table { margin-top: 25px; }
 .run-it { overflow-x: auto; margin: 0 0 20px; padding: 20px; border: 1px solid var(--glass-border); border-radius: 12px; background: var(--card-bg); color: var(--text-light); text-align: left; line-height: 1.7; }
 .result-table:focus-visible, .run-it:focus-visible { outline: 2px solid var(--text-muted); outline-offset: 2px; }
