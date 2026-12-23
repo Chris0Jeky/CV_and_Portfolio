@@ -122,7 +122,7 @@ When adding new visual elements, derive colors and spacing from existing custom 
 ## CDN dependency rules
 
 Current CDN dependencies (do not remove without replacement):
-- Google Fonts (Inter, Space Grotesk, Lato, Montserrat, Newsreader, IBM Plex Sans)
+- Google Fonts (Inter, Space Grotesk, Lato, Montserrat, Newsreader, IBM Plex Sans, IBM Plex Mono, Archivo)
 - Font Awesome 6.5.1
 - tsparticles
 - AOS (Animate On Scroll)

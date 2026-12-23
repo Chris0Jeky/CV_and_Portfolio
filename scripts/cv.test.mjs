@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const read = name => readFileSync(new URL(`../CV/${name}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const experience = html => {
@@ -54,9 +54,11 @@ test('each job on the longer CV has the employer, title and dates of the short o
 test('the longer CV has its three pages, seven diagrams, stylesheet and links', () => {
   const html = read('cv-in-depth.html');
   assert.match(html, /<link rel="stylesheet" href="in-depth\.css">/);
+  assert.ok(existsSync(new URL('../CV/in-depth.css', import.meta.url)));
   const nav = html.match(/<nav[\s\S]*?<\/nav>/)[0];
   assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(link => link[1]), ['cv.html', '../Portfolio/portfolio.html']);
-  for (const page of ['../CV/cv.html', '../index.html']) assert.match(read(page), /href="(?:CV\/)?cv-in-depth\.html"/, page);
+  assert.match(read('cv.html'), /href="cv-in-depth\.html"/);
+  assert.match(read('../index.html'), /href="CV\/cv-in-depth\.html"/);
 
   const pages = html.split('<div class="page"').slice(1);
   assert.deepEqual(pages.map(page => page.match(/<span>(\d \/ \d)<\/span><\/footer>/)?.[1]), ['1 / 3', '2 / 3', '3 / 3']);
@@ -76,4 +78,12 @@ test('the longer CV calls Open Trading Lab a simulation and a plan, and links no
   assert.match(page, /Simulation only: no broker, no real orders/);
   assert.match(page, /I plan to use it for my work at Metricalgo/);
   assert.doesNotMatch(page, /href="[^"]*open-trading-lab/i);
+});
+
+test('the longer CV keeps the limits that a check against the code found', () => {
+  const page = text(read('cv-in-depth.html'));
+  assert.match(page, /when switched on, refuses a large job/);
+  assert.match(page, /only results the user can see/);
+  assert.match(page, /not released yet: a key that lets an agent change a board/);
+  assert.match(page, /most can be undone until a later change touches the same fields/);
 });
