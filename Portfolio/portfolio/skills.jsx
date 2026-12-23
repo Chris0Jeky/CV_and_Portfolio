@@ -50,7 +50,7 @@ function SkillRadar() {
   return (
     <div style={{ border: '1.5px solid var(--rule)', padding: 20, background: 'var(--paper-2)' }}>
       <div className="label" style={{ marginBottom: 12 }}>Fig. 10 — capability radar · click an axis</div>
-      <svg role="group" aria-label="Capability radar" width="100%" viewBox={`-56 0 ${size + 112} ${size}`} style={{ display: 'block' }}>
+      <svg role="group" aria-label="Capability radar" width="100%" viewBox={`-56 0 ${size + 112} ${size}`} style={{ display: 'block', overflow: 'visible' }}>
         {/* concentric polygons */}
         {[0.25, 0.5, 0.75, 1].map((t, i) => (
           <polygon key={i}

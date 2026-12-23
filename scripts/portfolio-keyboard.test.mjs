@@ -7,10 +7,10 @@ const read = path => readFileSync(new URL(`../Portfolio/${path}`, import.meta.ur
 
 /** Loads shipped sections into one sandbox, with just enough of React to draw them once. A game starts `open`. */
 function page(names, open = false) {
-  const effects = [];
+  const effects = [], set = [];
   const React = {
     Fragment: 'fragment', createElement: (type, props, ...children) => ({ type, props: props || {}, children }),
-    useState: v => [typeof v === 'function' ? v() : v === false ? open : v, () => {}], useEffect: run => effects.push(run),
+    useState: v => [typeof v === 'function' ? v() : v === false ? open : v, to => set.push(to)], useEffect: run => effects.push(run),
     useRef: v => ({ current: v }), useMemo: make => make(), useCallback: f => f,
   };
   const window = { matchMedia: () => ({ matches: true, addEventListener() {} }), addEventListener() {}, removeEventListener() {} };
@@ -18,7 +18,7 @@ function page(names, open = false) {
   context.window = Object.assign(context, window);
   vm.createContext(context);
   for (const name of names) vm.runInContext(read(`portfolio/dist/${name}.js`), context);
-  return { context, effects };
+  return { context, effects, set };
 }
 
 /** Every element drawn, with components expanded where they are known. */
@@ -38,7 +38,7 @@ test('every slider and number box on the page has a name', () => {
 });
 
 test('each axis of the radar is a button that Enter and Space press', () => {
-  const { context } = page(['utils', 'skills']);
+  const { context, set } = page(['utils', 'skills']);
   const axes = draw({ type: context.Skills, props: {}, children: [] }).filter(n => n.type === 'g');
   assert.equal(axes.length, 8);
   for (const { props } of axes) {
@@ -49,6 +49,8 @@ test('each axis of the radar is a button that Enter and Space press', () => {
       props.onKeyDown({ key, preventDefault() { stopped = true; } });
       assert.equal(stopped, key !== 'Tab', key);
     }
+    assert.equal(set.length, 2, 'Enter and Space each open the axis');
+    assert.ok(set.splice(0).every(key => typeof key === 'string'));
   }
 });
 
@@ -89,9 +91,24 @@ test('a heading taken apart into letters is still heard as one line', () => {
   assert.match(read('portfolio.html'), /\.heard \{[^}]*clip-path/);
 });
 
+test('the keys of the game leave its close button alone', () => {
+  const on = {}, window = { addEventListener: (type, run) => { on[type] = run; } };
+  vm.runInNewContext(read('portfolio/survivors-game.js'), { window, document: {}, Math, console });
+  const game = Object.create(window.SurvivorsGame.prototype), keys = [];
+  Object.assign(game, { cvs: { addEventListener() {} }, _handleKey: key => keys.push(key) });
+  game.bindInput();
+  const press = (key, inButton) => { let stopped = false; on.keydown({ key, code: key, target: { closest: () => (inButton ? {} : null) }, preventDefault() { stopped = true; } }); return stopped; };
+  assert.deepEqual([press('Enter', true), press(' ', true), press('Enter', false), press(' ', false)], [false, false, true, true]);
+  assert.deepEqual(keys, ['Enter', ' ']);
+});
+
+test('the pointer comes back over a dialog, which covers the drawn one', () => {
+  assert.match(read('portfolio/effects.js'), /\* \{ cursor: none !important; \}[\s\S]*dialog\[open\] \* \{ cursor: auto !important; \}/);
+});
+
 test('a game opens as a window that holds the keyboard, away from the close button', () => {
   for (const [name, part, label] of [['doom', 'DoomEasterEgg', 'Doom'], ['survivors', 'YokaiSurvivors', 'Yokai Survivors']]) {
-    const { context, effects } = page([name], true), done = [];
+    const { context, effects, set } = page([name], true), done = [];
     const nodes = draw({ type: context[part], props: {}, children: [] });
     const [dialog] = nodes.filter(n => n.type === 'dialog');
     assert.equal(dialog.props['aria-label'], label);
@@ -101,5 +118,7 @@ test('a game opens as a window that holds the keyboard, away from the close butt
     assert.deepEqual(done, ['open', name === 'doom' ? 'dialog' : 'canvas']);
     nodes.find(n => n.type === 'button').props.onClick();
     assert.equal(done.at(-1), 'close');
+    dialog.props.onClose();
+    assert.deepEqual(set, [false], 'or it could not be opened again');
   }
 });

@@ -114,7 +114,8 @@ function SkillRadar() {
     width: "100%",
     viewBox: "-56 0 ".concat(size + 112, " ").concat(size),
     style: {
-      display: 'block'
+      display: 'block',
+      overflow: 'visible'
     }
   }, [0.25, 0.5, 0.75, 1].map(function (t, i) {
     return /*#__PURE__*/React.createElement("polygon", {

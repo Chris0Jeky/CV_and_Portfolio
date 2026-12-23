@@ -161,6 +161,9 @@
       html, body, * { cursor: none !important; }
       input, textarea, [contenteditable="true"] { cursor: text !important; }
       input[type="range"] { cursor: ew-resize !important; }
+      /* An open dialog lies above everything, the drawn pointer included, so the real one comes back there. */
+      dialog[open], dialog[open] * { cursor: auto !important; }
+      dialog[open] button { cursor: pointer !important; }
       #tcaci-cursor.is-press { width: 38px; height: 38px; color: #161514; }
       #tcaci-cursor.is-text  { width: 14px; height: 28px; color: #161514; }
       @media print { #tcaci-cursor { display: none; } html, body, * { cursor: auto !important; } }

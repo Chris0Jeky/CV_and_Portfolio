@@ -157,6 +157,7 @@
     var self = this;
     this.keys = {};
     this._onKey = function(e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('button')) return;   // the close button's own keys
       if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Enter',' '].indexOf(e.key) >= 0) e.preventDefault();
       self.keys[e.key] = true;
       self.keys[e.code] = true;
