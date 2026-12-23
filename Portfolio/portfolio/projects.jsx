@@ -62,44 +62,53 @@ const TASKDECK_GPS = [
 
 const CATALOG = [
 { num: '045', name: 'Alibi', cat: 'game · offline-first PWA · live', stack: 'JavaScript · PWA · Cloudflare',
-  desc: 'An illustrated puzzle cabinet: hundreds of logic puzzles across thirteen families, mystery casebooks and a small house to wander, with device-local saves. No account, no subscription, no lives and no always-on connection.',
-  links: [{ label: 'play', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/Alibi' }] },
+  desc: 'An illustrated puzzle cabinet: hundreds of logic puzzles across thirteen families, mystery casebooks and a small house to wander, with device-local saves. No account, no subscription, no lives and no always-on connection. Newest: solve a crime scene, then send it to a friend as a sealed envelope.',
+  links: [{ label: 'open a sealed case', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/case/#/play/scene-02@1?sealed' }, { label: 'play', href: 'https://alibi-after-hours-preview.commit-atlas.workers.dev/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/Alibi' }] },
+{ num: '030', name: 'SwarmingLilMen', cat: 'simulation · in your browser · live', stack: 'C# · .NET 8 · Raylib · SIMD',
+  desc: 'How does a crowd with no leader move as one? Twelve simulations that run in the browser: circle a shoal of sardines as the dolphin, find the lowest valley under the fog, watch ants work a night market, let roads grow at night. Alongside them, a C# engine built on a Structure-of-Arrays layout, seeded and reproducible.',
+  links: [{ label: 'be the dolphin', href: 'https://chris0jeky.github.io/SwarmingLilMen/bait-ball/index.html' }, { label: 'all twelve', href: 'https://chris0jeky.github.io/SwarmingLilMen/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/SwarmingLilMen' }] },
 { num: '038', name: 'RepoScope', cat: 'devtool · offline · 100% local', stack: 'C# / .NET 8 · LibGit2Sharp · Vue 3',
-  desc: 'Git repository analyzer that runs on your machine and stays there. CLI + Vue dashboard + static HTML reports. File-level hotspots, code churn over time, contributor patterns. The kind of insight you used to need a SaaS dashboard and a credit card for.' },
+  desc: 'Git repository analyzer that runs on your machine and stays there. CLI + Vue dashboard + static HTML reports. File-level hotspots, code churn over time, contributor patterns. The kind of insight you used to need a SaaS dashboard and a credit card for.',
+  links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/RepoScope' }] },
 { num: '036', name: 'DevFoundry', cat: 'toolbox · cli + ui · offline', stack: 'C# · .NET 8 · Vue 3',
-  desc: 'An offline Swiss-army knife: JSON formatter, JSON⇄YAML, Base64, URL encoder, UUID, MD5/SHA, JWT decoder, timestamp converter, case converter, text diff, colour converter — 11 tools sharing one core, none of them sending your data to a random website that has "free" in the title.' },
+  desc: 'An offline Swiss-army knife: JSON formatter, JSON⇄YAML, Base64, URL encoder, UUID, MD5/SHA, JWT decoder, timestamp converter, case converter, text diff, colour converter — 11 tools sharing one core, none of them sending your data to a random website that has "free" in the title.',
+  links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/DevFoundry' }] },
 { num: '035', name: 'Historical Stats Tools', cat: 'finance · analytics', stack: 'Python · MySQL',
   desc: 'A suite of statistical tools that crunches historical options data into validated inputs for backtests.' },
 { num: '034', name: 'AgentForge', cat: 'devtool · agent orchestration', stack: 'Python 3.11 · git worktrees · MCP · GitHub CLI',
-  desc: 'A local-first "agent farm" for running multiple coding agents without them stepping on each other. Each task gets its own git worktree, the orchestrator handles spawning, harness checks, PR comment commands, MCP toolkit sync, and policy-as-code. Trust-first automation for the case where the automation itself is plural.' },
-{ num: '030', name: 'SwarmingLilMen', cat: 'systems · simulation · performance', stack: 'C# · .NET 8 · Raylib · SIMD',
-  desc: 'A 2D swarm simulation built on a Structure-of-Arrays data layout and an allocation-free hot path. The target is 50k–100k interactive agents at 60 FPS, and it is not there yet. Deterministic, seeded, reproducible. Ships with ten browser demos, from Boids, ant colonies and Vicsek phase transitions to fireflies, Turing patterns and phantom traffic jams. The bridge between NPDL theory and watching it happen.' },
+  desc: 'A local-first "agent farm" for running multiple coding agents without them stepping on each other. Each task gets its own git worktree, the orchestrator handles spawning, harness checks, PR comment commands, MCP toolkit sync, and policy-as-code. Trust-first automation for the case where the automation itself is plural.',
+  links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/AgentForgeProject' }] },
 { num: '029', name: 'EduHub', cat: 'edtech · fullstack · coursework', stack: 'Vue · Node · MongoDB',
-  desc: 'University coursework: an after-school lessons shop with a Vue 2 frontend and a Node/Express API over MongoDB. The frontend is still online; the API behind it is switched off.' },
+  desc: 'University coursework: an after-school lessons shop with a Vue 2 frontend and a Node/Express API over MongoDB. The frontend is still online; the API behind it is switched off.',
+  links: [{ label: 'open the shop front', href: 'https://chris0jeky.github.io/EduHub-Vue-Client/' }, { label: 'case study', href: 'projects/eduhub-case-study.html' }] },
 { num: '028', name: 'AI Data Analytics Suite', cat: 'ml · dual model', stack: 'Python · PyTorch · scikit-learn',
-  desc: 'Team coursework, two models. A random forest predicts exam scores from messy data (R² 0.68), and an LSTM tells fake news from real: 99.99% accurate in its best recorded run, 97.4% in another. Nearly every real article in that dataset names Reuters in its first line, so my faith in the second model is calibrated accordingly.' },
+  desc: 'Team coursework, two models. A random forest predicts exam scores from messy data (R² 0.68), and an LSTM tells fake news from real: 99.99% accurate in its best recorded run, 97.4% in another. Nearly every real article in that dataset names Reuters in its first line, so my faith in the second model is calibrated accordingly.',
+  links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/AI-Data-Analytics-Suite-Python' }, { label: 'case study', href: 'projects/ai-analytics-case-study.html' }] },
 { num: '027', name: 'Java ML Classifiers (from scratch)', cat: 'ml · educational', stack: 'Java · no libraries',
-  desc: '15+ machine-learning classifiers — k-NN, SVM, MLP, the lot — implemented from scratch in pure Java for digit recognition. The kind of project you do once so you never wonder how it works again.' },
+  desc: '15+ machine-learning classifiers — k-NN, SVM, MLP, the lot — implemented from scratch in pure Java for digit recognition. The kind of project you do once so you never wonder how it works again.',
+  links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/Java-ML-Classifiers-From-Scratch' }, { label: 'case study', href: 'projects/ml-digit-recognition.html' }] },
 { num: '026', name: 'Celestial Siege', cat: 'game · realtime · multiplayer', stack: 'C++17 · HTML5 Canvas · WebSocket',
-  desc: 'Real-time multiplayer tower defence with a C++ WebSocket game server, HTML5 Canvas frontend, and a JSON-based client-server protocol. The least forgiving WebSocket use-case there is: low latency, high frequency, no excuses.' },
+  desc: 'Real-time multiplayer tower defence with a C++ WebSocket game server, HTML5 Canvas frontend, and a JSON-based client-server protocol. The least forgiving WebSocket use-case there is: low latency, high frequency, no excuses.',
+  links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/Celestial-Siege' }] },
 { num: '022', name: 'Thread-safe C++ Music Library', cat: 'systems · c++17', stack: 'C++17 · std::thread',
-  desc: 'High-performance, thread-safe music library with fuzzy and regex search, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.' }];
+  desc: 'High-performance, thread-safe music library with fuzzy and regex search, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.',
+  links: [{ label: 'project page', href: 'https://chris0jeky.github.io/CPP-ThreadSafe-Music-Library/' }, { label: 'case study', href: 'projects/cpp-audio-library.html' }] }];
 
 
 /* ============ WORKSHOP FEATURE ============ */
 const WORKSHOP_TOOLS = [
 { name: 'agent-harness', role: 'the rules',
   line: 'A tier ladder that scales review with blast radius, guarded worktree tooling, and an experimental replay lab for checking policy changes.',
-  links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/agent-harness' }] },
+  links: [{ label: 'replay lab', href: 'https://chris0jeky.github.io/agent-harness/docs/POLICY_LAB.html' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/agent-harness' }] },
 { name: 'estate-atlas', role: 'the map',
   line: 'Components, contracts and flows in one JSON file, each claim proven against git, real traffic laid over the flows, drawn as an offline HTML atlas.',
-  links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/estate-atlas' }] },
+  links: [{ label: 'docs', href: 'https://chris0jeky.github.io/estate-atlas/' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/estate-atlas' }] },
 { name: 'Pulseboard', role: 'the pulse',
   line: 'Product signals, synthetic probes and release context in one desk, producing an evidence-backed next check instead of a score. Runs on Cloudflare Workers and D1.',
   links: [{ label: 'desk', href: 'https://pulseboard-observatory.commit-atlas.workers.dev' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/Pulseboard' }] },
 { name: 'CommitAtlas', role: 'the public view',
-  line: 'GitHub analytics and a portfolio Studio where every reading names its source, window and freshness, and stale data is marked stale.',
-  links: [{ label: 'studio', href: 'https://commit-atlas.commit-atlas.workers.dev/studio' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/CommitAtlas' }] }];
+  line: 'GitHub analytics and a portfolio Studio where every reading names its source, window and freshness, and stale data is marked stale. Its stories draw ten projects, from CPython to curl, as islands in one sea.',
+  links: [{ label: 'watch ten projects rise', href: 'https://commit-atlas.commit-atlas.workers.dev/story' }, { label: 'studio', href: 'https://commit-atlas.commit-atlas.workers.dev/studio' }, { label: 'repo', href: 'https://github.com/Chris0Jeky/CommitAtlas' }] }];
 
 
 function WorkshopFeature() {
@@ -144,12 +153,8 @@ function WorkshopFeature() {
               <div className="label" style={{ color: 'var(--teal)' }}>{t.role}</div>
             </div>
             <div style={{ fontFamily: 'var(--sans)', fontSize: 13.5, color: 'var(--ink-dim)', lineHeight: 1.55, marginTop: 8 }}>{t.line}</div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, marginTop: 10, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-              {t.links.map((l) =>
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer"
-            aria-label={`${t.name}: ${l.label} (opens in a new tab)`}
-            style={{ color: 'var(--teal)' }}>→ {l.label}</a>
-            )}
+            <div className="tool-links">
+              {t.links.map((l) => <ToolLink key={l.href} name={t.name} {...l} />)}
             </div>
           </div>
         )}
@@ -326,8 +331,9 @@ function TaskdeckFeature() {
             you paste anything (an email, a voice-note transcript, a checklist dump),
             it generates a structured <em>proposal diff</em> of what would change on
             your board, and <strong>the change waits</strong> until you click
-            "apply." The one exception is yours to make: give an agent a key that changes
-            boards directly, and each of its changes is recorded and can be undone.
+            "apply." Built since v0.3.1 and not released yet: a key that lets an agent change
+            a board directly. Those changes are recorded, and most can be undone until a
+            later change touches the same fields.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--ink-2)' }}>
             Backend is .NET 8 ASP.NET Core + EF Core + SQLite, structured as a strict
@@ -385,35 +391,37 @@ function TaskdeckFeature() {
 
       {/* Golden Principles — repo invariants */}
       <div style={{ marginTop: 32 }}>
-        <div className="label" style={{ marginBottom: 10 }}>
-          Fig. 5 — Taskdeck's repo invariants · <em>10 Golden Principles</em>
-        </div>
-        <div style={{
-          border: '1.5px solid var(--rule)', background: 'var(--paper-2)',
-          padding: 20
-        }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px 32px' }}>
-            {TASKDECK_GPS.map((gp) =>
-            <div key={gp.id} style={{ display: 'grid', gridTemplateColumns: '64px 1fr', gap: 10, alignItems: 'baseline', padding: '6px 0', borderBottom: '1px dashed var(--rule)' }}>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--forest)', fontWeight: 700, letterSpacing: '0.08em' }}>
-                  {gp.id}
-                </span>
-                <div>
-                  <div style={{ fontFamily: 'var(--serif)', fontSize: 14, fontWeight: 500, color: 'var(--ink)', letterSpacing: '-0.005em' }}>
-                    {gp.title}
-                  </div>
-                  <div style={{ fontFamily: 'var(--sans)', fontSize: 11.5, color: 'var(--ink-dim)', lineHeight: 1.4, marginTop: 2 }}>
-                    {gp.body}
+        <Fold title="Taskdeck's ten rules for its own code">
+          <div className="label" style={{ marginBottom: 10 }}>
+            Fig. 5 — Taskdeck's repo invariants · <em>10 Golden Principles</em>
+          </div>
+          <div style={{
+            border: '1.5px solid var(--rule)', background: 'var(--paper-2)',
+            padding: 20
+          }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px 32px' }}>
+              {TASKDECK_GPS.map((gp) =>
+              <div key={gp.id} style={{ display: 'grid', gridTemplateColumns: '64px 1fr', gap: 10, alignItems: 'baseline', padding: '6px 0', borderBottom: '1px dashed var(--rule)' }}>
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--forest)', fontWeight: 700, letterSpacing: '0.08em' }}>
+                    {gp.id}
+                  </span>
+                  <div>
+                    <div style={{ fontFamily: 'var(--serif)', fontSize: 14, fontWeight: 500, color: 'var(--ink)', letterSpacing: '-0.005em' }}>
+                      {gp.title}
+                    </div>
+                    <div style={{ fontFamily: 'var(--sans)', fontSize: 11.5, color: 'var(--ink-dim)', lineHeight: 1.4, marginTop: 2 }}>
+                      {gp.body}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
+            <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--rule)',
+              fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-mute)' }}>
+              // mechanically enforced by check-golden-principles.mjs. yes, the principles themselves have a CI check.
+            </div>
           </div>
-          <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--rule)',
-            fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-mute)' }}>
-            // mechanically enforced by check-golden-principles.mjs. yes, the principles themselves have a CI check.
-          </div>
-        </div>
+        </Fold>
       </div>
     </article>);
 
@@ -780,6 +788,14 @@ function FeatureHeader({ num, name, cat, years, team, tone }) {
 
 }
 
+// An address on another site opens in a new tab; a case study opens here.
+function ToolLink({ name, label, href }) {
+  const away = href.startsWith('https:');
+  return (
+    <a href={href} {...(away ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      aria-label={`${name}: ${label}${away ? ' (opens in a new tab)' : ''}`}>→ {label}</a>);
+}
+
 function CatalogRow({ num, name, cat, stack, desc, links }) {
   const [hover, setHover] = useState(false);
   return (
@@ -802,18 +818,11 @@ function CatalogRow({ num, name, cat, stack, desc, links }) {
       <div style={{ fontFamily: 'var(--sans)', fontSize: 13.5, color: 'var(--ink-dim)', lineHeight: 1.55 }}>
         {desc}
       </div>
-      <div style={{ textAlign: 'right' }}>
+      <div className="catalog-side">
         <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-dim)' }}>{stack}</div>
-        {links ?
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 10, marginTop: 4, display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-            {links.map((l) =>
-          <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer"
-          aria-label={`${name}: ${l.label} (opens in a new tab)`}
-          style={{ color: hover ? 'var(--teal)' : 'var(--ink-dim)' }}>→ {l.label}</a>
-          )}
-          </div> :
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: hover ? 'var(--rouge)' : 'var(--ink-mute)', marginTop: 4 }}>
-            {hover ? '→ open' : 'idle'}
+        {links &&
+        <div className="tool-links">
+            {links.map((l) => <ToolLink key={l.href} name={name} {...l} />)}
           </div>
         }
       </div>

@@ -107,7 +107,7 @@ function SkillRadar() {
     }
   }, "Fig. 5 \u2014 capability radar \xB7 click an axis"), /*#__PURE__*/React.createElement("svg", {
     width: "100%",
-    viewBox: "0 0 ".concat(size, " ").concat(size),
+    viewBox: "-56 0 ".concat(size + 112, " ").concat(size),
     style: {
       display: 'block'
     }
@@ -127,7 +127,8 @@ function SkillRadar() {
       _point2 = _slicedToArray(_point, 2),
       x = _point2[0],
       y = _point2[1];
-    var _point3 = point(i, R + 28),
+    // The two level labels sit further out, or their inner half would cross the chart.
+    var _point3 = point(i, R + (i % 4 === 2 ? 44 : 28)),
       _point4 = _slicedToArray(_point3, 2),
       tx = _point4[0],
       ty = _point4[1];
@@ -147,13 +148,13 @@ function SkillRadar() {
       stroke: "var(--rule)",
       strokeWidth: "0.5"
     }), /*#__PURE__*/React.createElement("text", {
+      className: "radar-label",
       x: tx,
       y: ty,
       textAnchor: "middle",
       dominantBaseline: "middle",
       style: {
         fontFamily: 'var(--sans)',
-        fontSize: 11,
         fontWeight: active === a.key ? 700 : 500,
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
@@ -220,7 +221,9 @@ function SkillBreakdown() {
     style: {
       marginBottom: 16
     }
-  }, "Self-assessed \xB7 honest-ish"), /*#__PURE__*/React.createElement("div", {
+  }, "Self-assessed \xB7 honest-ish"), /*#__PURE__*/React.createElement(Fold, {
+    title: "Fifteen skills, ranked by my own confidence"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "term"
   }, /*#__PURE__*/React.createElement("span", {
     className: "term-label"
@@ -284,7 +287,7 @@ function SkillBreakdown() {
     className: "err"
   }, "\u25B8"), " regex ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
-  }, "// can write, can read, refuses to admit which is harder."))), /*#__PURE__*/React.createElement("div", {
+  }, "// can write, can read, refuses to admit which is harder.")))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 24,
       padding: 24,
@@ -348,7 +351,9 @@ function Methods() {
     t: 'Data-first, source-always',
     d: 'Every dataset cites its source with URL and access date. Every transformation is reproducible from a script. If it\'s not cited, it\'s not data — it\'s a guess in a nice font.'
   }];
-  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Fold, {
+    title: "Seven methods: the way I work"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "label",
     style: {
       marginBottom: 16
@@ -391,5 +396,5 @@ function Methods() {
         lineHeight: 1.55
       }
     }, m.d));
-  })));
+  }))));
 }

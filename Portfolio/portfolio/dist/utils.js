@@ -1,16 +1,16 @@
 /* Generated from portfolio/utils.jsx by scripts/build-jsx.mjs (@babel/standalone 7.29.0); edit the .jsx and rebuild. */
 "use strict";
 
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /* global React */
 var _React = React,
   useState = _React.useState,
@@ -119,15 +119,42 @@ window.SectionHeader = function SectionHeader(_ref2) {
   }, children));
 };
 
+// A long block that a phone folds away behind its title. From 720px up it is always open and the title is
+// hidden (.fold in portfolio.html).
+window.Fold = function Fold(_ref3) {
+  var title = _ref3.title,
+    children = _ref3.children;
+  var wide = window.matchMedia('(min-width: 720px)');
+  var _useState = useState(function () {
+      return wide.matches;
+    }),
+    _useState2 = _slicedToArray(_useState, 2),
+    open = _useState2[0],
+    setOpen = _useState2[1];
+  useEffect(function () {
+    var follow = function follow() {
+      return setOpen(wide.matches);
+    };
+    wide.addEventListener('change', follow);
+    return function () {
+      return wide.removeEventListener('change', follow);
+    };
+  }, []);
+  return /*#__PURE__*/React.createElement("details", {
+    className: "fold",
+    open: open
+  }, /*#__PURE__*/React.createElement("summary", null, /*#__PURE__*/React.createElement("span", null, title)), children);
+};
+
 // Small sparkline used in a few places
-window.Sparkline = function Sparkline(_ref3) {
-  var data = _ref3.data,
-    _ref3$color = _ref3.color,
-    color = _ref3$color === void 0 ? 'currentColor' : _ref3$color,
-    _ref3$height = _ref3.height,
-    height = _ref3$height === void 0 ? 60 : _ref3$height,
-    _ref3$fill = _ref3.fill,
-    fill = _ref3$fill === void 0 ? true : _ref3$fill;
+window.Sparkline = function Sparkline(_ref4) {
+  var data = _ref4.data,
+    _ref4$color = _ref4.color,
+    color = _ref4$color === void 0 ? 'currentColor' : _ref4$color,
+    _ref4$height = _ref4.height,
+    height = _ref4$height === void 0 ? 60 : _ref4$height,
+    _ref4$fill = _ref4.fill,
+    fill = _ref4$fill === void 0 ? true : _ref4$fill;
   var w = 320,
     h = height;
   if (!data || data.length < 2) return null;
@@ -178,13 +205,13 @@ window.Sparkline = function Sparkline(_ref3) {
 };
 
 // Footnote with hover popover
-window.Fn = function Fn(_ref4) {
-  var n = _ref4.n,
-    children = _ref4.children;
-  var _useState = useState(false),
-    _useState2 = _slicedToArray(_useState, 2),
-    open = _useState2[0],
-    setOpen = _useState2[1];
+window.Fn = function Fn(_ref5) {
+  var n = _ref5.n,
+    children = _ref5.children;
+  var _useState3 = useState(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    open = _useState4[0],
+    setOpen = _useState4[1];
   return /*#__PURE__*/React.createElement("span", {
     style: {
       position: 'relative'

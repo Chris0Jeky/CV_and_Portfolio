@@ -8,7 +8,7 @@ const LEDGER = [
     yours: 'Moving, renaming or deleting any of those files. It does none of that.' },
   { name: 'Taskdeck', kind: 'task board · beta', href: '#feature-taskdeck',
     does: 'Turns a pasted email or a loose note into a drafted change to your board.',
-    yours: 'Approving it. Drafts wait for you, unless you give an agent a key to change boards directly.' },
+    yours: 'Approving it. The draft waits for you.' },
   { name: 'Heedline', kind: 'browser guard · pre-alpha', href: '#tool-heedline',
     does: 'Scores clicks and password forms as they happen. It can stop a risky click, usually asks about a risky password form, and shows its reasons.',
     yours: 'What happens next, when it asks: cancel, go on once, or trust the site.' },
@@ -58,7 +58,8 @@ window.CommonThread = function CommonThread() {
             phone: 'images/tools/loomward-atlas-phone.webp', pw: 796, ph: 840,
             alt: 'Loomward’s atlas: folders drawn as woven blocks sized by how much they hold, with colours for what they belong to. Sizes that could not be read are marked unknown.' }}
           caption="The atlas, on invented folders."
-          links={[{ label: 'Repo', href: 'https://github.com/Chris0Jeky/Loomward' }]}>
+          links={[{ label: 'Windows preview', href: 'https://github.com/Chris0Jeky/Loomward/releases' },
+            { label: 'Repo', href: 'https://github.com/Chris0Jeky/Loomward' }]}>
           <p>
             What is this file part of, where does it live, and may anything act on it? Most disk
             tools blur the three. Loomward keeps them apart, and where it could not look it says
@@ -66,6 +67,10 @@ window.CommonThread = function CommonThread() {
           </p>
           <p>
             It does not move, rename or delete your files. The Windows preview is unsigned and early.
+          </p>
+          <p>
+            Newest: “If it were gone”. Take a folder away and it says what you would really lose,
+            counting a file as safe only after comparing it with its copy byte by byte.
           </p>
         </Plate>
 
@@ -93,7 +98,8 @@ window.CommonThread = function CommonThread() {
               phone: 'images/tools/heedline-prompt-phone.webp', pw: 684, ph: 1088,
               alt: 'Heedline’s prompt, “Credential submit blocked”: risk score 100, six reasons such as “Form submits to a different host than the page”, and buttons to cancel, proceed once or trust the site.' }}
             caption="A made-up login page from its own test gym."
-            links={[{ label: 'How the scoring works', href: '#feature-heedline' },
+            links={[{ label: 'See it catch a fake CAPTCHA', href: 'https://chris0jeky.github.io/NavSentinel/', pb: 'navsentinel', kind: 'site' },
+              { label: 'How the scoring works', href: '#feature-heedline' },
               { label: 'Repo', href: 'https://github.com/Chris0Jeky/NavSentinel', pb: 'navsentinel' }]}>
             <p>
               This password was about to go to a different address from the page asking for it.
@@ -168,7 +174,7 @@ function Plate({ id, shape, num, name, tone, meta, image, caption, links, childr
             return (
               <a key={l.href} href={l.href}
                 {...(away ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${name}: ${l.label} (opens in a new tab)` } : {})}
-                {...(l.pb ? { 'data-pb-project': l.pb, 'data-pb-link': 'repo' } : {})}>
+                {...(l.pb ? { 'data-pb-project': l.pb, 'data-pb-link': l.kind || 'repo' } : {})}>
                 {away ? '↗' : '→'} {l.label}</a>
             );
           })}

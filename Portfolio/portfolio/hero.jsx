@@ -36,7 +36,7 @@ window.Hero = function Hero({ onAccept }) {
             }}>
               Cristian
             </h1>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 24, marginBottom: 28 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 24, rowGap: 8, marginBottom: 28 }}>
               <em style={{
                 fontFamily: 'var(--serif)', fontSize: 'clamp(48px, 7vw, 92px)',
                 fontWeight: 300, color: 'var(--rouge)', letterSpacing: '-0.02em', lineHeight: 1,

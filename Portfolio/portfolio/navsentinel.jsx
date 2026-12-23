@@ -42,11 +42,11 @@ window.NavSentinelFeature = function NavSentinelFeature() {
               <span key={s} style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px', border: '1px solid var(--rule)', color: 'var(--ink-2)' }}>{s}</span>
             ))}
           </div>
-          <div style={{ marginTop: 20, display: 'flex', gap: 10 }}>
-            <a className="btn" href="https://github.com/Chris0Jeky/NavSentinel" target="_blank" rel="noopener" data-pb-project="navsentinel" data-pb-link="repo"
+          <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <a className="btn" href="https://chris0jeky.github.io/NavSentinel/" target="_blank" rel="noopener noreferrer" data-pb-project="navsentinel" data-pb-link="site"
+              style={{ borderColor: 'var(--rouge)', color: 'var(--rouge)' }}>▷ See it catch a fake CAPTCHA</a>
+            <a className="btn" href="https://github.com/Chris0Jeky/NavSentinel" target="_blank" rel="noopener noreferrer" data-pb-project="navsentinel" data-pb-link="repo"
               style={{ borderColor: 'var(--rouge)', color: 'var(--rouge)' }}>↗ Repo</a>
-            <a className="btn" href="https://chris0jeky.github.io/NavSentinel/" target="_blank" rel="noopener" data-pb-project="navsentinel" data-pb-link="site"
-              style={{ borderColor: 'var(--rouge)', color: 'var(--rouge)' }}>▷ Project page</a>
           </div>
         </div>
 
