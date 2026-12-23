@@ -13,6 +13,7 @@ window.YokaiSurvivors = function YokaiSurvivors() {
   var canvasRef = useRef(null);
   var gameRef = useRef(null);
   var wasPaused = useRef(false);
+  var panelRef = useRef(null);
   useEffect(function () {
     window.__launchSurvivors = function () {
       setOpen(true);
@@ -44,19 +45,14 @@ window.YokaiSurvivors = function YokaiSurvivors() {
       clearTimeout(timer);
     };
   }, []);
+
+  // showModal() keeps Tab inside, lets Escape close it, and close() gives focus back. The game is played with Space
+  // and Enter, which would press the close button if that had focus.
   useEffect(function () {
     if (!open) return;
-    function onEsc(e) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        handleClose();
-      }
-    }
-    window.addEventListener('keydown', onEsc);
-    return function () {
-      window.removeEventListener('keydown', onEsc);
-    };
-  }, [open, handleClose]);
+    panelRef.current.showModal();
+    canvasRef.current.focus();
+  }, [open]);
   useEffect(function () {
     var g = window.__tcaciGame;
     if (!g) return;
@@ -97,19 +93,28 @@ window.YokaiSurvivors = function YokaiSurvivors() {
     };
   }, []);
   var handleClose = useCallback(function () {
-    if (gameRef.current) {
-      gameRef.current.destroy();
-      gameRef.current = null;
-    }
-    setOpen(false);
+    panelRef.current.close();
   }, []);
   if (!open) return null;
-  return React.createElement('div', {
+  return React.createElement('dialog', {
+    ref: panelRef,
+    className: 'game-window',
+    'aria-label': 'Yokai Survivors',
+    onClose: function onClose() {
+      setOpen(false);
+    },
     onClick: handleClose,
     style: {
       position: 'fixed',
       inset: 0,
-      zIndex: 200,
+      width: '100%',
+      height: '100%',
+      maxWidth: 'none',
+      maxHeight: 'none',
+      boxSizing: 'border-box',
+      margin: 0,
+      padding: 0,
+      border: 0,
       background: 'rgba(22,21,20,0.82)',
       backdropFilter: 'blur(4px)',
       WebkitBackdropFilter: 'blur(4px)',
@@ -199,6 +204,9 @@ window.YokaiSurvivors = function YokaiSurvivors() {
   }, React.createElement('canvas', {
     ref: canvasRef,
     className: 'surv-canvas',
+    tabIndex: 0,
+    role: 'img',
+    'aria-label': 'The game. It is drawn as pictures only and has no version in words.',
     style: {
       width: '100%',
       height: '100%'

@@ -64,6 +64,16 @@
   ::selection { background: var(--rouge); color: var(--paper); }
   a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { color: var(--rouge); }
+  :focus-visible { outline: 2px solid var(--rouge); outline-offset: 3px; }
+  input[type="range"]:focus-visible { outline-offset: 8px; }
+  .term-focus :focus-visible { outline-color: var(--term-amber); }
+  .radar-axis:focus-visible { outline: none; }
+  .radar-axis:focus-visible text { outline: 2px solid var(--rouge); outline-offset: 4px; }
+  .game-window::backdrop { background: none; }
+  .surv-canvas:focus-visible { outline-offset: -4px; }
+  .skip { position: absolute; left: 12px; top: -80px; z-index: 60; padding: 10px 16px; background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 14px; }
+  .skip:focus { top: 12px; color: var(--paper); }
+  .heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
   hr { border: none; border-top: 1px solid var(--rule); margin: 0; }
   .rule-2 { border-top: 2px solid var(--rule); }
   .rule-3 { border-top: 3px double var(--rule); }
@@ -124,7 +134,7 @@
   .btn-rouge:hover { background: var(--rouge); color: var(--paper); }
   input[type="range"] {
     -webkit-appearance: none; appearance: none; height: 4px;
-    background: var(--rule); outline: none; width: 100%;
+    background: var(--rule); width: 100%;
   }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
@@ -352,9 +362,10 @@
 <body>
 <!-- Before everything else, so that the cover never drops over words someone is reading. -->
 <script src="portfolio/cover.js"></script>
+<a class="skip" href="#main">Skip to the page</a>
 <div data-pulseboard-bar style="min-height:2.5rem"></div>
 <!-- The first words, painted before any script arrives. React replaces them with the same words from hero.jsx. -->
-<div id="root"><main class="first-words container">
+<div id="root"><main id="main" class="first-words container">
   <h1>Cristian Tcaci.</h1>
   <p>Software engineer working on data pipelines, platforms and developer tooling. At Metricalgo, an options analytics platform, I built the AI research assistant for the closed beta. At Middlesex University I built the outreach team's reporting and data pipelines.</p>
   <noscript><p>The rest of this page needs JavaScript. <a href="../CV/cv.html">Read my CV</a> or <a href="../index.html">see the front page</a>.</p></noscript>

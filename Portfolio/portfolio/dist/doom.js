@@ -18,6 +18,7 @@ window.DoomEasterEgg = function DoomEasterEgg() {
     open = _useState2[0],
     setOpen = _useState2[1];
   var wasPaused = useRef(false);
+  var panel = useRef(null);
   useEffect(function () {
     window.__launchDoom = function () {
       return setOpen(true);
@@ -59,15 +60,39 @@ window.DoomEasterEgg = function DoomEasterEgg() {
       g.paused = wasPaused.current;
     }
   }, [open]);
+
+  // showModal() keeps Tab inside, lets Escape close it, and close() gives focus back. Focus starts on the window
+  // itself, because Space is a key of the game and would press the close button.
+  useEffect(function () {
+    if (!open) return;
+    panel.current.showModal();
+    panel.current.focus();
+  }, [open]);
+  var close = function close() {
+    return panel.current.close();
+  };
   if (!open) return null;
-  return /*#__PURE__*/React.createElement("div", {
-    onClick: function onClick() {
+  return /*#__PURE__*/React.createElement("dialog", {
+    ref: panel,
+    className: "game-window",
+    tabIndex: -1,
+    "aria-label": "Doom",
+    onClose: function onClose() {
       return setOpen(false);
     },
+    onClick: close,
     style: {
       position: 'fixed',
       inset: 0,
-      zIndex: 200,
+      width: '100%',
+      height: '100%',
+      maxWidth: 'none',
+      maxHeight: 'none',
+      boxSizing: 'border-box',
+      margin: 0,
+      padding: 0,
+      border: 0,
+      outline: 'none',
       background: 'rgba(22, 21, 20, 0.82)',
       backdropFilter: 'blur(4px)',
       WebkitBackdropFilter: 'blur(4px)',
@@ -110,9 +135,7 @@ window.DoomEasterEgg = function DoomEasterEgg() {
     }
   }, "\u25CF"), " entertainment supplement"), /*#__PURE__*/React.createElement("button", {
     className: "doom-x",
-    onClick: function onClick() {
-      return setOpen(false);
-    },
+    onClick: close,
     style: {
       background: 'none',
       border: '1px solid var(--rule, #1a1817)',
@@ -151,6 +174,7 @@ window.DoomEasterEgg = function DoomEasterEgg() {
       marginTop: 3
     }
   }, "If it has a screen and a prayer, someone will port Doom to it.")), /*#__PURE__*/React.createElement("iframe", {
+    title: "Doom, playing in the browser",
     src: "https://raz0red.github.io/webprboom/",
     style: {
       width: '100%',

@@ -179,6 +179,7 @@ window.Sparkline = function Sparkline(_ref4) {
     return 'sg-' + Math.random().toString(36).slice(2, 8);
   }, []);
   return /*#__PURE__*/React.createElement("svg", {
+    "aria-hidden": "true",
     width: "100%",
     height: h,
     viewBox: "0 0 ".concat(w, " ").concat(h),

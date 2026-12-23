@@ -43,12 +43,14 @@ function SkillRadar() {
     return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
   };
 
+  const toggle = key => setActive(active === key ? null : key);
+
   const polygon = RADAR_AXES.map((a, i) => point(i, R * a.value).join(',')).join(' ');
 
   return (
     <div style={{ border: '1.5px solid var(--rule)', padding: 20, background: 'var(--paper-2)' }}>
       <div className="label" style={{ marginBottom: 12 }}>Fig. 10 — capability radar · click an axis</div>
-      <svg width="100%" viewBox={`-56 0 ${size + 112} ${size}`} style={{ display: 'block' }}>
+      <svg role="group" aria-label="Capability radar" width="100%" viewBox={`-56 0 ${size + 112} ${size}`} style={{ display: 'block', overflow: 'visible' }}>
         {/* concentric polygons */}
         {[0.25, 0.5, 0.75, 1].map((t, i) => (
           <polygon key={i}
@@ -62,7 +64,10 @@ function SkillRadar() {
           // The two level labels sit further out, or their inner half would cross the chart.
           const [tx, ty] = point(i, R + (i % 4 === 2 ? 44 : 28));
           return (
-            <g key={a.key} style={{ cursor: 'pointer' }} onClick={() => setActive(active === a.key ? null : a.key)}>
+            <g key={a.key} className="radar-axis" style={{ cursor: 'pointer' }} role="button" tabIndex={0}
+              aria-label={`${a.label}, ${(a.value * 100).toFixed(0)}%`} aria-expanded={active === a.key}
+              onClick={() => toggle(a.key)}
+              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(a.key); } }}>
               <line x1={cx} y1={cy} x2={x} y2={y} stroke="var(--rule)" strokeWidth="0.5"/>
               <text className="radar-label" x={tx} y={ty} textAnchor="middle" dominantBaseline="middle"
                 style={{
@@ -85,7 +90,7 @@ function SkillRadar() {
         })}
       </svg>
 
-      {active && (() => {
+      <div role="status">{active && (() => {
         const a = RADAR_AXES.find(x => x.key === active);
         return (
           <div style={{
@@ -103,7 +108,7 @@ function SkillRadar() {
             </div>
           </div>
         );
-      })()}
+      })()}</div>
     </div>
   );
 }

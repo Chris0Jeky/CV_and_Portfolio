@@ -13,13 +13,13 @@ function Nav() {
           letterSpacing: '-0.01em', textTransform: 'none', textDecoration: 'none' }}>
           C. Tcaci <span style={{ color: 'var(--rouge)', fontStyle: 'italic' }}>— quarterly</span>
         </a>
-        <div className="nav-links">
+        <nav className="nav-links" aria-label="Sections">
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
-        </div>
+        </nav>
         <span className="nav-status" style={{ color: 'var(--ink-dim)' }}>
           <span style={{ color: 'var(--forest)' }} className="pulse">●</span> open to work
         </span>
@@ -89,15 +89,17 @@ function App() {
       <DoomEasterEgg/>
       <YokaiSurvivors/>
       <Masthead/>
-      <Hero/>
-      <About/>
-      <Experience/>
-      <ByTheNumbers/>
-      <Credentials/>
-      <CommonThread/>
-      <Projects/>
-      <Skills/>
-      <Contact/>
+      <main id="main">
+        <Hero/>
+        <About/>
+        <Experience/>
+        <ByTheNumbers/>
+        <Credentials/>
+        <CommonThread/>
+        <Projects/>
+        <Skills/>
+        <Contact/>
+      </main>
       <Colophon/>
     </div>
   );

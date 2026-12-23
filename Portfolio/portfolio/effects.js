@@ -161,6 +161,9 @@
       html, body, * { cursor: none !important; }
       input, textarea, [contenteditable="true"] { cursor: text !important; }
       input[type="range"] { cursor: ew-resize !important; }
+      /* An open dialog lies above everything, the drawn pointer included, so the real one comes back there. */
+      dialog[open], dialog[open] * { cursor: auto !important; }
+      dialog[open] :is(button, a, [role="option"]) { cursor: pointer !important; }
       #tcaci-cursor.is-press { width: 38px; height: 38px; color: #161514; }
       #tcaci-cursor.is-text  { width: 14px; height: 28px; color: #161514; }
       @media print { #tcaci-cursor { display: none; } html, body, * { cursor: auto !important; } }
@@ -337,13 +340,18 @@
         // Wrap each WORD in a nowrap span so the browser only breaks between words,
         // not between letters of "caused" or "Projects, ".
         const text = h.textContent;
-        h.dataset.scrambleText = text;
-        h.innerHTML = '';
+        // A screen reader would spell the letters out one by one, so it gets the whole line and they are hidden.
+        const heard = document.createElement('span');
+        heard.className = 'heard';
+        heard.textContent = text;
+        const letters = document.createElement('span');
+        letters.setAttribute('aria-hidden', 'true');
+        h.replaceChildren(heard, letters);
         const tokens = text.split(/(\s+)/);
         for (const token of tokens) {
           if (/^\s+$/.test(token)) {
             // a real, breakable space between words
-            h.appendChild(document.createTextNode(' '));
+            letters.appendChild(document.createTextNode(' '));
             continue;
           }
           const word = document.createElement('span');
@@ -355,7 +363,7 @@
             span.dataset.final = ch;
             word.appendChild(span);
           }
-          h.appendChild(word);
+          letters.appendChild(word);
         }
         h2s.push(h);
       }
@@ -641,6 +649,7 @@
       if (e.shiftKey) return; // shift+right-click = native menu
       // skip in form fields
       if (e.target.matches('input, textarea, [contenteditable="true"]')) return;
+      if (e.target.closest('dialog')) return; // the note would open underneath it
       e.preventDefault();
       const note = annotationFor(e.target);
       pop.innerHTML = `

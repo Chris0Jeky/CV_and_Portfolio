@@ -203,8 +203,8 @@ function PipelineVisualization({ scanned }) {
         <span><span style={{color: 'var(--term-green)'}} className="pulse">●</span> RUNNING</span>
       </div>
 
-      {/* Grid of pipelines */}
-      <div data-keep-grid style={{
+      {/* Grid of pipelines. The count above says the same without 72 numbers in a row. */}
+      <div data-keep-grid aria-hidden="true" style={{
         display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 6, marginBottom: 16,
       }}>
         {Array.from({ length: total }).map((_, i) => {

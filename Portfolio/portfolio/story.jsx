@@ -124,7 +124,7 @@ window.CommonThread = function CommonThread() {
           </p>
           <p>
             I choose what to build, set those rules, and settle what only a person should. The front
-            page draws my public pull requests, from May to 19 December 2026, as ships.
+            page draws my public pull requests, since May 2026, as ships.
           </p>
         </Plate>
       </div>

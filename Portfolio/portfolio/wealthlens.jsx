@@ -177,7 +177,7 @@ function WealthCalc() {
               style={{
                 width: 140, border: 'none', borderBottom: '2px solid var(--rule)',
                 background: 'transparent', fontFamily: 'var(--serif)', fontSize: 32,
-                color: 'var(--rouge)', outline: 'none', padding: '2px 4px',
+                color: 'var(--rouge)', padding: '2px 4px',
               }}/>
             <span style={{ fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--ink-dim)' }}>k</span>
           </div>

@@ -340,6 +340,7 @@ function PipelineVisualization(_ref) {
     className: "pulse"
   }, "\u25CF"), " RUNNING")), /*#__PURE__*/React.createElement("div", {
     "data-keep-grid": true,
+    "aria-hidden": "true",
     style: {
       display: 'grid',
       gridTemplateColumns: "repeat(".concat(cols, ", 1fr)"),
