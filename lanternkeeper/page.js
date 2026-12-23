@@ -62,8 +62,9 @@ function draw(t) {
 function tick(t) {
   const dt = Math.min(.05, (t - last) / 1000); last = t;
   let push = null; if (held.size) { push = [0, 0]; for (const k of held) { push[0] += KEYS[k][0]; push[1] += KEYS[k][1]; } }
-  const moved = step(at, target, push, dt); at = moved.at; target = moved.target; if (moved.facing !== null) facing = moved.facing;
+  const moved = step(at, target, push, dt), arrived = target && !moved.target && !push; at = moved.at; target = moved.target; if (moved.facing !== null) facing = moved.facing;
   const found = reach(at, lit); if (found >= 0) { lit[found] = .01; tell(); }
+  if (arrived) $("say").textContent = hint(at, lit); // after a tap, directions from where the lantern now is
   lit = lit.map(v => v ? Math.min(1, still.matches ? 1 : v + dt * 1.4) : 0);
   if (lit.every(Boolean)) dawn = still.matches ? 1 : Math.min(1, dawn + dt * .5);
   look(still.matches ? 1 : Math.min(1, dt * 5)); draw(t);
