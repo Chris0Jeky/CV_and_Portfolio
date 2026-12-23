@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { ROOMS, faults, load, page, reach, sizeOf } from './build-results.mjs';
+import { ROOMS, faults, hidden, load, page, reach, sizeOf } from './build-results.mjs';
 import { CAPTURE, table, turn } from '../results/bend.js';
 
 const TODAY = '2026-12-23';
@@ -38,6 +38,14 @@ test('a private result needs the owner’s day and carries no link', () => {
   const html = page([{ ...good(), id: 'x', state: 'private', open: undefined }]);
   assert.ok(!html.includes('example.org'), 'a private source is not linked');
   assert.ok(html.includes('Read in the project’s own records on 21 December 2026.'));
+});
+
+test('a result is not shown as public on its own word', () => {
+  const records = [{ ...good(), id: 'a', state: 'sketch' }], says = answer => hidden(records, () => answer).join();
+  assert.equal(says('public'), '');
+  assert.match(says('private'), /says sketch, but the visibility of Chris0Jeky\/thing is private/);
+  assert.match(hidden(records, () => { throw new Error('offline'); }).join(), /not known/);
+  assert.deepEqual(hidden([{ ...records[0], state: 'private' }], () => 'private'), []);
 });
 
 test('each mistake is named', () => {

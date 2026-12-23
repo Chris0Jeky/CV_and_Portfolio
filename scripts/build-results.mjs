@@ -1,7 +1,7 @@
 // Builds results/index.html from the records in results/records, one JSON file for each result.
-// Run: npm run results            write the page
+// Run: npm run results            write the page, once GitHub says that every repository shown as public is public
 //      npm run results -- --check   fail if the page is out of date (npm test does this)
-//      npm run results -- --online  also ask GitHub and the web whether what the records say is still so
+//      npm run results -- --online  the same, and open every link away from this site
 // How to write a record: results/README.md
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -176,13 +176,22 @@ export function load() {
   return { records, wrong };
 }
 
-// A record can go stale without anyone touching it: a repository turned private, an address that is gone.
-async function online(records) {
+// Only GitHub knows whether a repository is public, so a page is never written on a record's word alone.
+const visibility = repo => execFileSync('gh', ['api', `repos/${repo}`, '--jq', '.visibility'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+export function hidden(records, ask = visibility) {
+  const wrong = [];
+  for (const r of records.filter(record => record.state !== 'private')) {
+    let answer;
+    try { answer = ask(r.repo); } catch { answer = 'not known: GitHub did not answer (is gh signed in?)'; }
+    if (answer !== 'public') wrong.push(`${r.id}: the record says ${r.state}, but the visibility of ${r.repo} is ${answer}`);
+  }
+  return wrong;
+}
+
+// An address can go stale without anyone touching the record.
+async function gone(records) {
   const wrong = [];
   for (const r of records) {
-    console.log(`asking about ${r.repo} and the links of ${r.id}`);
-    const visible = execFileSync('gh', ['api', `repos/${r.repo}`, '--jq', '.visibility'], { encoding: 'utf8' }).trim();
-    if (visible !== 'public' && r.state !== 'private') wrong.push(`${r.id}: ${r.repo} is ${visible}, but the record says ${r.state}`);
     for (const url of new Set([r.open?.url, r.play?.url, r.state === 'private' ? null : r.proof.source])) {
       if (!url?.startsWith('https:')) continue;
       const answer = await fetch(url, { signal: AbortSignal.timeout(30_000) }).catch(error => ({ status: error.message }));
@@ -193,13 +202,14 @@ async function online(records) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { records, wrong } = load();
-  if (!wrong.length && process.argv.includes('--online')) wrong.push(...await online(records));
+  const { records, wrong } = load(), check = process.argv.includes('--check'), online = process.argv.includes('--online');
+  if (!wrong.length && (online || !check)) wrong.push(...hidden(records));
+  if (!wrong.length && online) wrong.push(...await gone(records));
   const target = join(HERE, 'index.html');
   if (wrong.length) { console.error(wrong.join('\n')); process.exitCode = 1; }
-  else if (process.argv.includes('--check')) {
+  else if (check) {
     if (!existsSync(target) || readFileSync(target, 'utf8').replaceAll('\r\n', '\n') !== page(records).replaceAll('\r\n', '\n')) {
       console.error('results/index.html is out of date: run npm run results'); process.exitCode = 1;
     } else console.log(`results: ${records.length} records, page up to date`);
-  } else { writeFileSync(target, page(records)); console.log(`results: wrote ${records.length} records${process.argv.includes('--online') ? '; every result shown as public is in a public repository, and every link away from this site opened' : ''}`); }
+  } else { writeFileSync(target, page(records)); console.log(`results: wrote ${records.length} records; every result shown as public is in a public repository${online ? ', and every link away from this site opened' : ''}`); }
 }

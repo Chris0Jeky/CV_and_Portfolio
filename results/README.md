@@ -8,9 +8,10 @@ Run the commands from the top of the repository. The folders below are inside `r
 
 1. Write one file, `records/<date>-<short-name>.json`. Copy the record below and change it.
 2. If its shape needs a picture or a film, put that in `pictures/` or `films/`.
-3. Run `npm run results`. It checks the record, says in words what is wrong, and writes `index.html`.
+3. Run `npm run results`. It checks the record, says in words what is wrong, asks GitHub
+   (`gh`, signed in) whether the repository is public, and writes `index.html`.
 4. Look at the page at 390 and 1280 px (`python -m http.server --bind 127.0.0.1 8000`, then `/results/`).
-5. Run `npm run results -- --online`. It asks GitHub whether the repository is public and opens every
+5. Run `npm run results -- --online`. It does the same and opens every
    link that leaves this site; links inside it are checked in step 3.
 6. Commit the record, its picture and `index.html`. Every push to `main` is live, so work on a branch.
 
