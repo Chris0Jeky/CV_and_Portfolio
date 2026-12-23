@@ -117,3 +117,22 @@ test('a folded block starts closed on a phone and open from 720px up', () => {
   assert.equal(folds.length, 4);
   assert.match(read('portfolio.html'), /@media \(min-width: 720px\) \{ \.fold > summary,/);
 });
+
+test('no two figures on the page share a number', () => {
+  const files = ['hero', 'experience', 'numbers', 'projects', 'wealthlens', 'navsentinel', 'skills', 'story', 'about', 'contact', 'credentials'];
+  const seen = files.flatMap(name => [...read(`portfolio/${name}.jsx`).matchAll(/fig\. (\d+) — /gi)].map(m => m[1]));
+  assert.ok(seen.length >= 10);
+  assert.equal(new Set(seen).size, seen.length, seen.join());
+});
+
+test('a folded block opens before the page is printed', () => {
+  let print; const block = { open: false };
+  const context = {
+    window: { matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener: (type, run) => { if (type === 'beforeprint') print = run; }, removeEventListener() {} },
+    React: { createElement: (type, props) => { if (type === 'details') props.ref.current = block; return {}; }, useState: make => [make(), () => {}], useEffect: run => run(), useRef: () => ({}), useMemo: make => make() },
+  };
+  vm.runInNewContext(read('portfolio/dist/utils.js'), context);
+  context.window.Fold({ title: 'x' });
+  print();
+  assert.equal(block.open, true);
+});

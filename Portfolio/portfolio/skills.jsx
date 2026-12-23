@@ -47,7 +47,7 @@ function SkillRadar() {
 
   return (
     <div style={{ border: '1.5px solid var(--rule)', padding: 20, background: 'var(--paper-2)' }}>
-      <div className="label" style={{ marginBottom: 12 }}>Fig. 8 — capability radar · click an axis</div>
+      <div className="label" style={{ marginBottom: 12 }}>Fig. 10 — capability radar · click an axis</div>
       <svg width="100%" viewBox={`-56 0 ${size + 112} ${size}`} style={{ display: 'block' }}>
         {/* concentric polygons */}
         {[0.25, 0.5, 0.75, 1].map((t, i) => (

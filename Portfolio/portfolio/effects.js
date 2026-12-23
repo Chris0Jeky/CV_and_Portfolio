@@ -421,7 +421,7 @@
     let psIdx = 0;
     document.addEventListener('click', (e) => {
       // Skip if click is on interactive UI
-      if (e.target.closest('a, button, input, textarea, select, [role="button"], .navbar, #tcaci-boot, #marquee')) return;
+      if (e.target.closest('a, button, summary, input, textarea, select, [role="button"], .navbar, #tcaci-boot, #marquee')) return;
 
       const x = e.clientX, y = e.clientY;
       const shape = PS_SHAPES[psIdx % PS_SHAPES.length];
@@ -2444,7 +2444,7 @@
     document.addEventListener('click', (e) => {
       if (STATE.gameOver || STATE.arcadeOff) return;
       if (e.target.closest('.tcaci-ghost')) return;
-      if (e.target.closest('a, button, input, textarea, select, [role="button"], .navbar, #tcaci-boot, #marquee, #tcaci-coin-hud, #tcaci-gameover')) return;
+      if (e.target.closest('a, button, summary, input, textarea, select, [role="button"], .navbar, #tcaci-boot, #marquee, #tcaci-coin-hud, #tcaci-gameover')) return;
       STATE.score += 5;
       renderHUD();
     });
@@ -2572,7 +2572,8 @@
       `;
       const navInner = document.querySelector('.nav-inner');
       if (navInner) {
-        navInner.appendChild(toggle);
+        // Before the menu button, so that Tab goes through the bar in the order it is seen.
+        navInner.insertBefore(toggle, navInner.querySelector(':scope > .mobile-menu-btn'));
       } else {
         toggle.style.position = 'fixed';
         toggle.style.top = '14px';

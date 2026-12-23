@@ -54,13 +54,17 @@ window.SectionHeader = function SectionHeader({ num, title, kicker, children }) 
 window.Fold = function Fold({ title, children }) {
   const wide = window.matchMedia('(min-width: 720px)');
   const [open, setOpen] = useState(() => wide.matches);
+  const block = useRef(null);
   useEffect(() => {
     const follow = () => setOpen(wide.matches);
     wide.addEventListener('change', follow);
-    return () => wide.removeEventListener('change', follow);
+    // Paper cannot be unfolded, so a print opens the block first.
+    const print = () => { if (block.current) block.current.open = true; };
+    window.addEventListener('beforeprint', print);
+    return () => { wide.removeEventListener('change', follow); window.removeEventListener('beforeprint', print); };
   }, []);
   return (
-    <details className="fold" open={open}>
+    <details className="fold" open={open} ref={block}>
       {/* One child: effects.js wraps project names in spans, which the flex row would otherwise split apart. */}
       <summary><span>{title}</span></summary>
       {children}

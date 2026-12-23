@@ -131,18 +131,26 @@ window.Fold = function Fold(_ref3) {
     _useState2 = _slicedToArray(_useState, 2),
     open = _useState2[0],
     setOpen = _useState2[1];
+  var block = useRef(null);
   useEffect(function () {
     var follow = function follow() {
       return setOpen(wide.matches);
     };
     wide.addEventListener('change', follow);
+    // Paper cannot be unfolded, so a print opens the block first.
+    var print = function print() {
+      if (block.current) block.current.open = true;
+    };
+    window.addEventListener('beforeprint', print);
     return function () {
-      return wide.removeEventListener('change', follow);
+      wide.removeEventListener('change', follow);
+      window.removeEventListener('beforeprint', print);
     };
   }, []);
   return /*#__PURE__*/React.createElement("details", {
     className: "fold",
-    open: open
+    open: open,
+    ref: block
   }, /*#__PURE__*/React.createElement("summary", null, /*#__PURE__*/React.createElement("span", null, title)), children);
 };
 
