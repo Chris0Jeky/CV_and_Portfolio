@@ -57,19 +57,25 @@ for (const piece of document.querySelectorAll('[data-compare]')) {
     piece.style.setProperty('--at', `${wipe.value}%`);
     wipe.setAttribute('aria-valuetext', `${100 - wipe.value}% ${after}`);
   };
-  let sweeping = !calm;
+  let sweeping = !calm, held = false;
   wipe.addEventListener('input', () => { sweeping = false; set(); });
-  for (const hand of ['pointerdown', 'keydown']) wipe.addEventListener(hand, () => { sweeping = false; });
+  // A finger that lands here only to scroll the page ends in pointercancel, and the sweep goes on.
+  wipe.addEventListener('pointerdown', () => { held = true; });
+  wipe.addEventListener('pointercancel', () => { held = false; });
+  for (const end of ['pointerup', 'keydown']) wipe.addEventListener(end, () => { sweeping = false; });
   if (sweeping) wipe.value = 100;
   set(); piece.append(wipe); piece.classList.add('wiping');
   if (calm) continue;
   const watch = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     watch.disconnect();
-    const from = performance.now() + 900;
+    let gone = -900, last = performance.now();
     const sweep = now => {
       if (!sweeping) return;
-      const t = Math.min(1, Math.max(0, (now - from) / SWEEP)), eased = t * t * (3 - 2 * t);
+      if (!held) gone += Math.min(50, now - last);
+      last = now;
+      if (held) { requestAnimationFrame(sweep); return; }
+      const t = Math.min(1, Math.max(0, gone / SWEEP)), eased = t * t * (3 - 2 * t);
       wipe.value = 100 - (100 - REST) * eased; set();
       if (t < 1) requestAnimationFrame(sweep);
     };

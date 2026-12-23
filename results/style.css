@@ -117,7 +117,8 @@ html:not(.js) .number .acts { display: none; }
 .wiping figure { position: absolute; inset: 0; }
 .wiping img { height: 100%; }
 .wiping .after { clip-path: inset(0 0 -60px var(--at)); }
-.wiping figcaption { position: absolute; top: 100%; }
+.wiping figcaption { position: absolute; top: 100%; max-width: 48%; line-height: 1.35; }
+.wiping .after figcaption { text-align: right; }
 .wiping .after figcaption { right: 0; }
 .wiping::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 18px 2px var(--light); pointer-events: none; }
 .wipe { position: absolute; z-index: 2; inset: 0 -20px; width: calc(100% + 40px); height: 100%; margin: 0; touch-action: pan-y; cursor: ew-resize; }
