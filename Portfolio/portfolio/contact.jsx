@@ -104,7 +104,7 @@ window.Contact = function Contact() {
 
 function ContactRow({ label, value, href, pb = {} }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer"
+    <a href={href} target="_blank" rel="noopener noreferrer" className="contact-row" data-keep-grid=""
       data-pb-contact={pb.contact} data-pb-project={pb.project} data-pb-link={pb.project ? pb.link || 'repo' : undefined} style={{
       display: 'grid', gridTemplateColumns: '120px 1fr 30px', gap: 16,
       padding: '12px 0', borderTop: '1px solid var(--rule)',

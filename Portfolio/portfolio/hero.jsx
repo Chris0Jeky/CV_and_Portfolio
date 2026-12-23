@@ -142,7 +142,7 @@ function ProposalCard({ state, setState }) {
       {/* Action footer */}
       <div style={{
         borderTop: '1px solid var(--rule)', padding: '14px 16px',
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px 12px',
         background: 'var(--paper-3)',
       }}>
         <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-dim)' }}>
@@ -150,15 +150,15 @@ function ProposalCard({ state, setState }) {
           {state === 'accepted' && <span style={{color: 'var(--forest)'}}>✓ applied · merged into main</span>}
           {state === 'rejected' && <span style={{color: 'var(--rouge)'}}>✗ withdrawn · try again?</span>}
         </span>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, whiteSpace: 'nowrap' }}>
           <button className="btn" style={{ padding: '6px 12px', fontSize: 11 }}
             onClick={() => setState('rejected')} disabled={state === 'accepted'}>
             ✗ Reject
           </button>
           <button className="btn btn-rouge" style={{
             padding: '6px 12px', fontSize: 11,
-            background: state === 'accepted' ? 'var(--rouge)' : 'transparent',
-            color: state === 'accepted' ? 'var(--paper)' : 'var(--rouge)',
+            background: state === 'accepted' ? 'var(--rouge)' : undefined,
+            color: state === 'accepted' ? 'var(--paper)' : undefined,
           }} onClick={() => setState('accepted')} disabled={state === 'accepted'}>
             ✓ {state === 'accepted' ? 'Applied' : 'Accept & publish'}
           </button>

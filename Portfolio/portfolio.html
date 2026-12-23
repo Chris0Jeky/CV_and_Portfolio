@@ -134,9 +134,17 @@
     padding: 10px 18px; border: 1.5px solid var(--ink); background: transparent;
     color: var(--ink); cursor: pointer; text-decoration: none;
   }
-  .btn:hover { background: var(--ink); color: var(--paper); }
+  /* effects.js pulls these towards the mouse with transform, so a press uses translate and the two add up. */
+  .btn, .navbar a {
+    transition: transform var(--pull, 0.4s) cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.12s ease-out,
+      box-shadow 0.12s ease-out, background-color 0.16s, color 0.16s;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--rouge); }
   .btn-rouge { border-color: var(--rouge); color: var(--rouge); }
-  .btn-rouge:hover { background: var(--rouge); color: var(--paper); }
+  .btn-rouge:hover { background: var(--rouge); color: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { translate: 3px 3px; box-shadow: none; }
+  .btn:disabled { cursor: default; translate: none; box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { .btn, .navbar a { transition: none; } .btn:active { translate: none; } }
   input[type="range"] {
     -webkit-appearance: none; appearance: none; height: 4px;
     background: var(--rule); width: 100%;
@@ -370,6 +378,8 @@
     .feature-head { gap: 8px !important; }
     .feature-head > div { text-align: left !important; }
     .catalog-row { gap: 10px !important; }
+    .contact-row { grid-template-columns: minmax(0, 1fr) 30px !important; gap: 4px 16px !important; }
+    .contact-row > :first-child { grid-column: 1 / -1; }
     .nav-inner > a span { display: none; }
     footer [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
     footer .container > div:last-child { flex-wrap: wrap; gap: 4px 16px; }
