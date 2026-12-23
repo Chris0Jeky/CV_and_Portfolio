@@ -27,15 +27,26 @@
     --light-bg: #f8f9ff;
     --accent-color1: #8b5cf6;
     --accent-color2: #1a1a3e;
+    --card-bg: rgba(20, 20, 30, 0.6);
     --section-bg: rgba(139, 92, 246, 0.02);
     
     /* Shadows and borders */
     --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     --border-radius: 15px;
+
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-head: 'Space Grotesk', var(--font-body);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 /* Global styles for project pages */
 body {
+    margin: 0;
+    font-family: var(--font-body);
+    line-height: 1.6;
     background: #0a0a0f;
     color: #e0e7ff;
     min-height: 100vh;
@@ -54,6 +65,16 @@ body::before {
         radial-gradient(circle at 80% 20%, rgba(217, 70, 239, 0.3) 0%, transparent 50%),
         radial-gradient(circle at 40% 40%, rgba(99, 102, 241, 0.2) 0%, transparent 50%);
     z-index: -1;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-head);
+    line-height: 1.25;
+}
+
+:focus-visible {
+    outline: 3px solid var(--text-light);
+    outline-offset: 3px;
 }
 
 /* Navigation Bar */
@@ -151,7 +172,7 @@ body::before {
     letter-spacing: 1px;
 }
 
-.btn-primary {
+.btn-primary, .nav-container .btn-primary {
     background: var(--gradient-1);
     color: white;
     border: none;
@@ -255,7 +276,7 @@ body::before {
     -webkit-text-fill-color: transparent;
     background-clip: text;
     font-weight: 800;
-    letter-spacing: -2px;
+    letter-spacing: -0.02em;
     line-height: 1.1;
     animation: glow 3s ease-in-out infinite;
 }
@@ -277,11 +298,8 @@ body::before {
     line-height: 1.6;
 }
 
-.project-meta {
-    display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
-    font-size: 1.1rem;
+.project-hero .subtitle {
+    font-size: 1.3rem;
 }
 
 .project-meta {
@@ -550,6 +568,17 @@ body::before {
     color: #a5b4fc;
 }
 
+@media (min-width: 769px) {
+    .flow-step > p, .flow-step > ul {
+        grid-column: 2;
+        margin-top: 0;
+    }
+
+    .flow-step > h4 {
+        margin-top: 8px;
+    }
+}
+
 /* Achievement Story */
 .achievement-story {
     background: rgba(20, 20, 30, 0.6);
@@ -807,6 +836,31 @@ body::before {
     margin: 20px 0 15px;
 }
 
+pre {
+    overflow-x: auto;
+    padding: 16px 18px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    line-height: 1.5;
+}
+
+.project-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin-top: 32px;
+}
+
+.project-nav a {
+    padding: 12px 0;
+}
+
+.btn i {
+    margin-right: 0.4em;
+}
+
 /* Better list styling */
 ul, ol {
     list-style: none;
@@ -970,14 +1024,101 @@ strong {
     }
 }
 
-/* On a phone the links wrap under the name instead of running off the side. */
+/* On a phone the links wrap under the name, and each is large enough for a finger. */
 @media (max-width: 768px) {
-    .nav-container:has(.nav-menu), .nav-container .nav-menu {
-        flex-wrap: wrap;
-        gap: 0.5rem 1rem;
+    .navbar {
+        padding: 6px 0;
     }
+
+    .nav-container {
+        flex-wrap: wrap;
+        gap: 0 12px;
+    }
+
     .nav-container .nav-menu {
         order: 3;
         width: 100%;
+        flex-wrap: wrap;
+        gap: 0 14px;
+        font-size: 0.875rem;
+    }
+
+    .nav-container li {
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav-container a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .nav-socials {
+        display: flex;
+    }
+
+    .nav-socials a {
+        justify-content: center;
+        width: 44px;
+        font-size: 1.2rem;
+    }
+
+    .nav-back {
+        padding: 0;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-container .btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    .project-hero {
+        min-height: 0;
+        padding: 150px 0 40px;
+    }
+
+    .project-tagline {
+        font-size: 1.2rem;
+        margin-bottom: 24px;
+    }
+
+    .project-content {
+        padding: 32px 0;
+    }
+
+    .content-section {
+        margin-bottom: 48px;
+    }
+
+    .content-section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 24px;
+    }
+
+    .content-section h3 {
+        font-size: 1.35rem;
+    }
+
+    .highlight-box, .challenge-card, .tech-stack, .flow-step, .achievement-story, .metric-card, .impact-list, .recognition-card, .cta-section {
+        padding: 22px 18px;
+    }
+
+    .project-footer {
+        margin-top: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
