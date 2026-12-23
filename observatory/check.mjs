@@ -140,7 +140,8 @@ function browser({ origin = ORIGIN, nav = {}, readyState = 'loading' } = {}) {
 // ---- 3. The live page loads it; no other page does -----------------------------------------------
 const page = read(PAGE);
 assert.match(page, /<script defer src="pulseboard\.js"><\/script>/, 'The portfolio loads the artifact with defer');
-assert.match(page, /<body>\n<div data-pulseboard-bar style="min-height:2\.5rem"><\/div>\n/, 'The bar placeholder is the first child of body');
+// Only the cover's script and the skip link, which take no room, may come before the space kept for the bar.
+assert.match(page, /<body>\n(?:<!--[^\n]*-->\n)?(?:<script src="portfolio\/cover\.js"><\/script>\n)?(?:<a class="skip" [^\n]*<\/a>\n)?<div data-pulseboard-bar style="min-height:2\.5rem"><\/div>\n/, 'The bar placeholder comes before anything that takes room on the page');
 assert.match(page, /<html lang="en" data-pulseboard-route="home">/, 'The page names its landing route');
 assert.match(page, /<script src="portfolio\/pulseboard-events\.js"><\/script>/, 'The page loads its event wiring');
 assert.ok(!/Content-Security-Policy/i.test(page), 'A CSP meta tag would need connect-src ' + COLLECTOR);
