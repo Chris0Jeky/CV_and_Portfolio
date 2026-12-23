@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Lanternkeeper: six lights in a dark wood</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A one-minute scene made with Local Asset Studio. Carry the lantern through the wood and light six more, then read the exact recipe behind the picture.">
+<meta property="og:title" content="Lanternkeeper: six lights in a dark wood">
+<meta property="og:description" content="Carry the lantern through the wood and light six more, then read the recipe behind the picture.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chris0jeky.github.io/CV_and_Portfolio/lanternkeeper/">
+<meta property="og:image" content="https://chris0jeky.github.io/CV_and_Portfolio/lanternkeeper/wood.webp">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../fleet/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#recipe">Skip to how it was made</a>
+<header class="top"><a href="../index.html#port-local-asset-studio">Cristian Tcaci</a></header>
+<main>
+<section class="scene" aria-labelledby="title">
+  <canvas id="wood" tabindex="0" role="application" aria-label="A dark wood. The arrow keys carry the lantern." aria-describedby="how"></canvas>
+  <div class="over">
+    <h1 id="title">Six lanterns have gone out</h1>
+    <p id="how">Tap where you want to go, or use the arrow keys. Carry your light to each of them.</p>
+    <noscript><p>The scene needs JavaScript. The recipe below does not.</p></noscript>
+  </div>
+  <p class="tally"><span id="tally" role="status">None lit yet</span><button type="button" id="again" hidden>Put them out again</button></p>
+</section>
+
+<section class="recipe" id="recipe">
+  <h2>Every picture keeps its recipe</h2>
+  <p>I made the wood on my own PC with an image model. Local Asset Studio is the workshop I built for that. It saves what made each picture, so I can make it again or change one thing. This is the recipe for the wood:</p>
+  <dl>
+    <div><dt>Asked for</dt><dd>“Cinematic environment concept art for a cozy exploration game: ancient moss-covered stone gateway in a misty forest at blue hour, amber fireflies, deep teal foliage, warm golden light from a distant little cottage, atmospheric stylized realism, strong foreground framing, welcoming and mysterious, no people, no lettering. Wide landscape composition, an open dark area on the left for a headline.”</dd></div>
+    <div><dt>Model</dt><dd>FLUX.2 Klein 4B</dd></div>
+    <div><dt>Steps</dt><dd>4</dd></div>
+    <div><dt>Seed</dt><dd>20260911</dd></div>
+    <div><dt>Size</dt><dd>1344 × 768</dd></div>
+  </dl>
+  <p>It asked for no lettering, and the model still painted a made-up logo in one corner. I cropped that off. The lantern came from no image model: it is one Blender scene, drawn from eight sides so that it keeps its shape as it turns.</p>
+  <p class="links"><a href="https://github.com/Chris0Jeky/local-asset-studio/tree/main/examples/lanternkeeper" target="_blank" rel="noopener noreferrer">The original files, with the Blender scene</a> <a href="https://github.com/Chris0Jeky/local-asset-studio" target="_blank" rel="noopener noreferrer">Local Asset Studio on GitHub</a></p>
+</section>
+</main>
+<script type="module" src="page.js"></script>
+</body>
+</html>

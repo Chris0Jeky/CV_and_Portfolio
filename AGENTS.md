@@ -51,6 +51,12 @@ ENTRY:
                                       the figures in index.html and the IdleHarbor count in
                                       fleet/page.js come from the same reading, so change them together
 
+TO TRY (one page for each project with nothing else to open on the web):
+  loomward/                         ← "What if it were gone?": a sketch of one Loomward screen with a made-up folder. It must
+                                      keep saying so, and claim nothing the app does not do
+  lanternkeeper/                    ← A scene from local-asset-studio examples/lanternkeeper, with the picture's real recipe;
+                                      walk.js holds the rules, page.js only draws
+
 GAME:
   gate/index.html                   ← "The Crate": get a bad change past the published merge rules
   gate/model.js                     ← Port of agent-harness scripts/merge_gate_model.py (GPL-3.0); change it only to follow
@@ -119,6 +125,8 @@ palettes in `fleet/style.css`, set in Newsreader and IBM Plex Sans. Keep it as i
 
 The longer CV (`CV/cv-in-depth.html`, `CV/in-depth.css`) is the second exception: four print colours on paper, set in
 Archivo and IBM Plex Mono.
+
+`loomward/` and `lanternkeeper/` are dark pages with their own colours, one taken from the app and one from its picture.
 
 When adding new visual elements, derive colors and spacing from existing custom properties. Never introduce a new color palette.
 

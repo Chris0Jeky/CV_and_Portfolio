@@ -86,10 +86,11 @@ async function chart() {
     const entry = document.querySelector(`#ports [data-port="${p.id}"]`), page = entry?.querySelector("h3 a").href, list = make("ul");
     const way = (text, href) => {
       const li = make("li"), a = make("a", text); a.href = href;
-      if (!href.startsWith("#")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
       li.append(a); list.append(li);
     };
-    if (page && new URL(page).hostname !== "github.com") way(`Open ${p.name}`, page);
+    const live = page && new URL(page).hostname !== "github.com", go = entry?.querySelector(".go a");
+    if (live) way(`Open ${p.name}`, page); else if (go) way(go.textContent, go.getAttribute("href"));
     if (PLACES[p.id]) way("Source on GitHub", "https://github.com/Chris0Jeky/" + p.id);
     if (entry) way("More about it below", "#" + entry.id);
     else if (!PLACES[p.id]) way("See what the fleet built", "#harbours");
@@ -192,7 +193,7 @@ async function chart() {
 
 /** A town for each project, drawn from its own count. */
 function glyphs(fleet) {
-  const more = {IdleHarbor: 91};          // not one of the nine named harbours
+  const more = {IdleHarbor: 91, SwarmingLilMen: 155};          // not among the nine named harbours
   for (const li of document.querySelectorAll("[data-port]")) {
     const c = li.querySelector("canvas"), g = c.getContext("2d"), css = getComputedStyle(root), id = li.dataset.port;
     const n = more[id] ?? fleet.ports.find(p => p.id === id).merged, k = 60 / Math.sqrt(1325);
@@ -200,7 +201,7 @@ function glyphs(fleet) {
     g.fillStyle = css.getPropertyValue("--land"); g.beginPath(); g.arc(64, 64, 64, 0, 7); g.fill();
     g.fillStyle = css.getPropertyValue("--town");
     for (let i = 0; i < n; i++) { const r = k * Math.sqrt(i + .5), a = i * 2.39996323; g.beginPath(); g.arc(64 + r * Math.cos(a), 64 + r * Math.sin(a), k * .55, 0, 7); g.fill(); }
-    if (!li.querySelector(".dots")) li.querySelector("div").append(make("p", number(n) + " merged", "state dots"));
+    if (!li.querySelector(".dots")) li.querySelector(".state").after(make("p", number(n) + " merged", "state dots"));
   }
 }
 

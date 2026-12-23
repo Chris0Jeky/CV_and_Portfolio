@@ -1,0 +1,39 @@
+/* Lanternkeeper: the colours are taken from the picture of the wood. */
+:root {
+  color-scheme: dark;
+  --night: #050c12; --mist: #a9c3cf; --text: #e8eee9; --lamp: #f2b45c; --lamp-ink: #1c1206; --hair: #24404b;
+  --serif: Newsreader, Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --gap: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--text); font: 400 17px/1.6 var(--sans); }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.018em; line-height: 1.06; text-wrap: balance; }
+a { color: var(--lamp); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 9; padding: 10px 16px; background: var(--lamp); color: var(--lamp-ink); }
+.skip:focus { top: 12px; }
+.top { padding: 4px var(--gap); }
+.top a { display: inline-block; padding: 9px 0; color: var(--text); text-decoration: none; font: 500 21px/1.3 var(--serif); }
+.top a:hover { text-decoration: underline; }
+
+.scene { position: relative; height: clamp(460px, calc(100svh - 118px), 900px); overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: manipulation; }
+canvas:focus-visible { outline-offset: -4px; }
+.over { position: absolute; left: var(--gap); top: clamp(20px, 5vh, 56px); right: var(--gap); max-width: 520px; pointer-events: none; text-shadow: 0 0 14px var(--night), 0 0 4px var(--night); }
+h1 { font-size: clamp(36px, 5.4vw, 66px); }
+.over p { margin-top: 12px; max-width: 40ch; }
+.tally { position: absolute; left: var(--gap); right: var(--gap); bottom: 18px; min-height: 44px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font: 400 24px/1.2 var(--serif); text-shadow: 0 0 10px var(--night), 0 0 3px var(--night); pointer-events: none; }
+button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 3px; background: var(--lamp); color: var(--lamp-ink); font: 600 16px/1.2 var(--sans); cursor: pointer; pointer-events: auto; }
+
+.recipe { max-width: 860px; padding: clamp(56px, 9vw, 110px) var(--gap); }
+h2 { font-size: clamp(30px, 4vw, 46px); }
+.recipe p { margin-top: 18px; max-width: 62ch; }
+dl { margin-top: 28px; border-top: 1px solid var(--hair); }
+dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+dt { color: var(--mist); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.links a { padding: 9px 0; }
+@media (max-width: 620px) { dl div { grid-template-columns: minmax(0, 1fr); } }

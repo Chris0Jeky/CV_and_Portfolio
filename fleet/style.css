@@ -202,6 +202,10 @@ output { font-variant-numeric: tabular-nums; }
 .ports h3 + p { margin-top: 5px; line-height: 1.5; }
 .ports .state { margin-top: 6px; font-size: 15px; color: var(--muted); }
 .ports .dots { margin-top: 2px; }
+.ports .go { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; margin-top: 8px; }
+.go a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.25; }
+.go a:first-child { padding: 8px 16px; border: 1.5px solid var(--rule); border-radius: 2px; color: var(--text); font-weight: 500; text-decoration: none; }
+.go a:first-child:hover { background: var(--shoal); }
 .tools { margin-top: 56px; padding-top: 22px; border-top: 1.5px solid var(--rule); max-width: 78ch; }
 
 .helm { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px var(--gap); align-items: start; }
