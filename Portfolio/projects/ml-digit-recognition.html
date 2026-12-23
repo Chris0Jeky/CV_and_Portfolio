@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Cpath d='M6 6h20v6h-7v14h-6V12H6z' fill='%23cc3a2e'/%3E%3C/svg%3E">
     <title>Machine Learning Classifier Comparison - Cristian Tcaci</title>
-    <meta name="description" content="From-scratch implementation of 12+ machine learning algorithms in Java, achieving 98.35% accuracy on handwritten digit recognition">
+    <meta name="description" content="Twelve classifiers written from scratch in Java and compared on 5,620 handwritten digits. The best reads 98.35% of them correctly.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="project-detail.css">
@@ -42,12 +42,12 @@
                 <a href="../portfolio.html">Portfolio</a> / <a href="../portfolio.html#projects">Projects</a> / ML Implementation
             </div>
             <h1>Machine Learning Classifier Comparison</h1>
-            <p class="subtitle">From-Scratch Implementation of 12+ Algorithms</p>
+            <p class="subtitle">Twelve classifiers from scratch in Java, compared on the same 5,620 digits</p>
             <div class="project-meta">
                 <span><i class="fas fa-university"></i> Middlesex University</span>
                 <span><i class="fas fa-book"></i> CST 3170 - Machine Learning</span>
-                <span><i class="fas fa-trophy"></i> 98.35% Accuracy</span>
-                <span><i class="fas fa-code"></i> Pure Java Implementation</span>
+                <span><i class="fas fa-trophy"></i> 98.35% at best</span>
+                <span><i class="fas fa-code"></i> Java, no ML library</span>
             </div>
         </div>
     </div>
@@ -56,383 +56,71 @@
 <!-- Main Content -->
 <main class="project-content">
     <div class="container">
-        
-        <!-- Executive Summary -->
+
         <section class="content-section">
             <h2>Project Overview</h2>
             <div class="highlight-box">
-                <p>A comprehensive Java implementation of fundamental machine learning algorithms achieving <strong>98.35% accuracy</strong> on handwritten digit recognition, demonstrating deep understanding of ML theory and software engineering principles. This project showcases my ability to implement complex machine learning algorithms from scratch without relying on external ML libraries. I developed <strong>12+ different classifiers</strong> ranging from simple k-NN to advanced ensemble methods, all implemented in pure Java with a focus on clean, modular architecture.</p>
+                <p>Coursework for CST 3170. Every classifier here is written from scratch in Java, with no machine learning library, and all of them read the same 5,620 handwritten digits, each a grid of 8 by 8 grey values. The best one reads <strong>98.35%</strong> of them correctly.</p>
             </div>
         </section>
 
-        <!-- The Challenge -->
         <section class="content-section">
-            <h2>The Challenge</h2>
-            <div class="challenge-description">
-                <p>As part of my CST 3170 Machine Learning coursework, I was tasked with implementing and comparing various ML algorithms for digit recognition. Rather than using existing libraries, the challenge was to build each algorithm from the ground up, demonstrating both theoretical understanding and practical coding skills.</p>
-                <div class="challenge-highlights">
-                    <div class="highlight-item">
-                        <i class="fas fa-ban"></i>
-                        <h4>No External Libraries</h4>
-                        <p>Pure implementation without ML frameworks</p>
-                    </div>
-                    <div class="highlight-item">
-                        <i class="fas fa-brain"></i>
-                        <h4>Deep Understanding Required</h4>
-                        <p>Must grasp mathematical foundations</p>
-                    </div>
-                    <div class="highlight-item">
-                        <i class="fas fa-rocket"></i>
-                        <h4>Performance Goals</h4>
-                        <p>Achieve competitive accuracy rates</p>
-                    </div>
-                </div>
+            <h2>Results</h2>
+            <div class="result-table" tabindex="0" role="region" aria-label="Digits read correctly by each classifier">
+                <table>
+                    <thead><tr><th scope="col">Classifier</th><th scope="col">Read correctly</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Vote of 1-nearest neighbour, neural network and weighted 3-nearest</th><td>98.35 to 98.36%</td></tr>
+                        <tr><th scope="row">Weighted 4-nearest neighbours</th><td>98.33%</td></tr>
+                        <tr><th scope="row">1-nearest neighbour</th><td>98.26%</td></tr>
+                        <tr><th scope="row">Weighted 3-nearest neighbours</th><td>98.19%</td></tr>
+                        <tr><th scope="row">Weighted 5-nearest neighbours</th><td>98.11%</td></tr>
+                        <tr><th scope="row">Hybrid of 1-nearest neighbour and neural network</th><td>97.42 to 97.58%</td></tr>
+                        <tr><th scope="row">Neural network, 100 hidden units</th><td>97.21 to 97.46%</td></tr>
+                        <tr><th scope="row">Linear support vector machine</th><td>92.81%</td></tr>
+                        <tr><th scope="row">Gradient boosted trees</th><td>92.17 to 92.72%</td></tr>
+                        <tr><th scope="row">Support vector machine with centroid distances</th><td>90.52%</td></tr>
+                        <tr><th scope="row">Random forest, ten trees</th><td>83.68 to 86.39%</td></tr>
+                        <tr><th scope="row">Decision tree</th><td>85.59%</td></tr>
+                    </tbody>
+                </table>
             </div>
+            <p>Each classifier learns from one half of the digits and is tested on the other half, then the halves swap, and the figure is the average of the two. These come from three runs of the public code on 23 December 2026. Where there are two figures, the classifier starts from random numbers, so its result moves from run to run.</p>
         </section>
 
-        <!-- Technical Implementation -->
         <section class="content-section">
-            <h2>Technical Highlights</h2>
-            
-            <div class="algorithms-showcase">
-                <h3>Key Algorithms Implemented</h3>
-                <div class="algorithm-grid">
-                    <div class="algorithm-category">
-                        <h4><i class="fas fa-map-marker-alt"></i> Instance-Based Learning</h4>
-                        <ul>
-                            <li>1-NN (Nearest Neighbor)</li>
-                            <li>Weighted k-NN with configurable k values</li>
-                        </ul>
-                    </div>
-                    <div class="algorithm-category">
-                        <h4><i class="fas fa-network-wired"></i> Neural Networks</h4>
-                        <ul>
-                            <li>Multi-Layer Perceptron with backpropagation</li>
-                            <li>ReLU activation functions</li>
-                            <li>Softmax output layer</li>
-                        </ul>
-                    </div>
-                    <div class="algorithm-category">
-                        <h4><i class="fas fa-vector-square"></i> Support Vector Machines</h4>
-                        <ul>
-                            <li>Linear SVM with one-vs-all multiclass strategy</li>
-                            <li>Enhanced with centroid features</li>
-                        </ul>
-                    </div>
-                    <div class="algorithm-category">
-                        <h4><i class="fas fa-tree"></i> Tree-Based Methods</h4>
-                        <ul>
-                            <li>Decision Trees with entropy splitting</li>
-                            <li>Random Forest with bootstrap aggregating</li>
-                            <li>Gradient Boosted Trees with softmax</li>
-                        </ul>
-                    </div>
-                    <div class="algorithm-category">
-                        <h4><i class="fas fa-layer-group"></i> Ensemble Methods</h4>
-                        <ul>
-                            <li>Voting classifier combining multiple models</li>
-                            <li>Hybrid classifier with intelligent switching</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="architecture-section">
-                <h3>Technical Architecture</h3>
-                <div class="architecture-features">
-                    <div class="feature-card">
-                        <i class="fas fa-cube"></i>
-                        <h4>Interface-Based Design</h4>
-                        <p>Clean interface-based design pattern for extensibility</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-puzzle-piece"></i>
-                        <h4>Modular Structure</h4>
-                        <p>Easy addition of new classifiers through common interfaces</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-tachometer-alt"></i>
-                        <h4>Optimized Operations</h4>
-                        <p>Efficient matrix operations for neural network computations</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-chart-line"></i>
-                        <h4>Gradient Descent</h4>
-                        <p>Custom implementation of optimization algorithms</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-check-double"></i>
-                        <h4>Cross-Validation</h4>
-                        <p>Framework for robust evaluation and testing</p>
-                    </div>
-                </div>
-            </div>
+            <h2>What the Numbers Say</h2>
+            <ul>
+                <li><strong>The vote barely wins.</strong> It beats a single nearest neighbour by about a tenth of a point, five or six digits in 5,620, and it has to train a neural network to do it.</li>
+                <li><strong>The simplest idea is hard to beat.</strong> The four nearest neighbour versions take places two to five, ahead of the neural network.</li>
+                <li><strong>More features made things worse.</strong> Giving the support vector machine the distance to the average of each digit took it from 92.81% to 90.52%.</li>
+                <li><strong>Ten trees are not a steady forest.</strong> Its result moved by almost three points between runs, and in two of the three it did worse than one decision tree. Its trees are also shallower, five levels against ten.</li>
+            </ul>
         </section>
 
-        <!-- Results & Achievements -->
         <section class="content-section">
-            <h2>Results & Achievements</h2>
-            
-            <div class="results-showcase">
-                <div class="performance-metrics">
-                    <h3>Performance Metrics</h3>
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-value">98.35%</div>
-                            <div class="metric-label">Best Accuracy<br><small>(Voting Ensemble)</small></div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">3,600+</div>
-                            <div class="metric-label">Samples Processed<br><small>Efficiently</small></div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">2-fold</div>
-                            <div class="metric-label">Cross-Validation<br><small>Robust Results</small></div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">&lt;1s</div>
-                            <div class="metric-label">Prediction Time<br><small>Optimized Speed</small></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accomplishments">
-                    <h3>Key Accomplishments</h3>
-                    <ul>
-                        <li><strong>12+ ML algorithms</strong> implemented completely from scratch</li>
-                        <li><strong>Performance comparable</strong> to industry-standard libraries</li>
-                        <li><strong>Automated experiment runner</strong> with detailed logging capabilities</li>
-                        <li><strong>Visualization tools</strong> for performance analysis and comparison</li>
-                        <li><strong>Extensible architecture</strong> for easy algorithm additions</li>
-                    </ul>
-                </div>
-            </div>
+            <h2>How It Is Built</h2>
+            <ul>
+                <li><strong>One interface.</strong> Every classifier trains and predicts through the same <code>Classifier</code> interface, so a new one can join the comparison without changing the others.</li>
+                <li><strong>Neural network.</strong> One hidden layer with ReLU, a softmax output, and backpropagation written by hand.</li>
+                <li><strong>Trees.</strong> A decision tree that splits on Gini impurity, a random forest on bootstrap samples, and boosted trees for ten classes.</li>
+                <li><strong>Support vector machine.</strong> One linear machine for each digit, one against all the rest.</li>
+            </ul>
         </section>
 
-        <!-- Skills Demonstrated -->
-        <section class="content-section">
-            <h2>Technical Skills Demonstrated</h2>
-            
-            <div class="skills-breakdown">
-                <div class="skill-category-detail">
-                    <h3><i class="fas fa-brain"></i> Machine Learning</h3>
-                    <ul>
-                        <li>Deep understanding of classification algorithms</li>
-                        <li>Feature engineering (centroid distance features)</li>
-                        <li>Hyperparameter tuning and optimization</li>
-                        <li>Ensemble methods and model combination</li>
-                        <li>Cross-validation and performance evaluation</li>
-                    </ul>
-                </div>
-                
-                <div class="skill-category-detail">
-                    <h3><i class="fas fa-code"></i> Software Engineering</h3>
-                    <ul>
-                        <li>Object-oriented design with clean interfaces</li>
-                        <li>Modular, maintainable code structure</li>
-                        <li>Comprehensive documentation</li>
-                        <li>Automated testing and experimentation</li>
-                        <li>Cross-platform compatibility (Windows/Linux/Mac)</li>
-                    </ul>
-                </div>
-                
-                <div class="skill-category-detail">
-                    <h3><i class="fas fa-database"></i> Data Processing</h3>
-                    <ul>
-                        <li>Efficient data loading and preprocessing</li>
-                        <li>Matrix operations and linear algebra</li>
-                        <li>Statistical analysis and metrics calculation</li>
-                        <li>Result visualization and reporting</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Unique Aspects -->
-        <section class="content-section">
-            <h2>What Sets This Project Apart</h2>
-            <div class="unique-features">
-                <div class="unique-item">
-                    <div class="unique-number">1</div>
-                    <h3>Pure Implementation</h3>
-                    <p>Every algorithm coded from scratch, demonstrating deep understanding rather than library usage</p>
-                </div>
-                <div class="unique-item">
-                    <div class="unique-number">2</div>
-                    <h3>Comprehensive Scope</h3>
-                    <p>Covers major ML paradigms - instance-based, neural, SVM, tree-based, and ensemble methods</p>
-                </div>
-                <div class="unique-item">
-                    <div class="unique-number">3</div>
-                    <h3>Production Quality</h3>
-                    <p>Clean code, proper documentation, automated scripts, and professional presentation</p>
-                </div>
-                <div class="unique-item">
-                    <div class="unique-number">4</div>
-                    <h3>Educational Value</h3>
-                    <p>Serves as a reference implementation for understanding ML algorithms</p>
-                </div>
-                <div class="unique-item">
-                    <div class="unique-number">5</div>
-                    <h3>Extensibility</h3>
-                    <p>Designed to easily add new algorithms or datasets</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Real-World Applications -->
-        <section class="content-section">
-            <h2>Real-World Applications</h2>
-            <div class="applications-grid">
-                <div class="application-card">
-                    <i class="fas fa-microchip"></i>
-                    <h3>Embedded Systems</h3>
-                    <p>Custom ML solutions for systems with limited dependencies</p>
-                </div>
-                <div class="application-card">
-                    <i class="fas fa-graduation-cap"></i>
-                    <h3>Educational Platforms</h3>
-                    <p>Teaching ML concepts through clear implementations</p>
-                </div>
-                <div class="application-card">
-                    <i class="fas fa-flask"></i>
-                    <h3>Research Projects</h3>
-                    <p>Modified algorithm implementations for experiments</p>
-                </div>
-                <div class="application-card">
-                    <i class="fas fa-tachometer-alt"></i>
-                    <h3>Performance-Critical Apps</h3>
-                    <p>Optimized code for high-speed requirements</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Code Quality -->
-        <section class="content-section">
-            <h2>Code Quality & Development Process</h2>
-            <div class="code-quality-section">
-                <div class="quality-indicators">
-                    <h3>Code Quality Indicators</h3>
-                    <ul>
-                        <li>Well-structured Java code following best practices</li>
-                        <li>Comprehensive comments explaining algorithm logic</li>
-                        <li>Modular design with clear separation of concerns</li>
-                        <li>Efficient implementations with optimized operations</li>
-                        <li>Robust error handling and edge case management</li>
-                    </ul>
-                </div>
-                
-                <div class="dev-process">
-                    <h3>Development Process</h3>
-                    <div class="process-timeline">
-                        <div class="process-step">
-                            <i class="fas fa-book"></i>
-                            <p>Research on each algorithm's theory</p>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-code-branch"></i>
-                            <p>Incremental implementation with testing</p>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-chart-line"></i>
-                            <p>Performance optimization through profiling</p>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-check-circle"></i>
-                            <p>Comprehensive evaluation framework</p>
-                        </div>
-                        <div class="process-step">
-                            <i class="fas fa-terminal"></i>
-                            <p>User-friendly execution scripts</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Project Impact -->
-        <section class="content-section">
-            <h2>Project Impact</h2>
-            <div class="impact-showcase">
-                <div class="learning-outcomes">
-                    <h3>Learning Outcomes</h3>
-                    <ul>
-                        <li>Mastered fundamental ML algorithms at implementation level</li>
-                        <li>Gained deep insight into algorithm strengths and trade-offs</li>
-                        <li>Developed skills in performance optimization</li>
-                        <li>Enhanced ability to debug and improve ML systems</li>
-                    </ul>
-                </div>
-                
-                <div class="portfolio-value">
-                    <h3>Portfolio Value</h3>
-                    <ul>
-                        <li>Demonstrates both theoretical knowledge and practical skills</li>
-                        <li>Shows ability to tackle complex projects independently</li>
-                        <li>Highlights clean coding and documentation practices</li>
-                        <li>Proves capability to deliver end-to-end solutions</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Future Enhancements -->
-        <section class="content-section">
-            <h2>Future Enhancements</h2>
-            <div class="future-plans">
-                <div class="enhancement-card">
-                    <i class="fas fa-brain"></i>
-                    <h4>Deep Learning</h4>
-                    <p>CNN implementations for better accuracy</p>
-                </div>
-                <div class="enhancement-card">
-                    <i class="fas fa-globe"></i>
-                    <h4>Web Interface</h4>
-                    <p>Interactive demonstrations online</p>
-                </div>
-                <div class="enhancement-card">
-                    <i class="fas fa-rocket"></i>
-                    <h4>GPU Acceleration</h4>
-                    <p>Neural network training optimization</p>
-                </div>
-                <div class="enhancement-card">
-                    <i class="fas fa-database"></i>
-                    <h4>More Datasets</h4>
-                    <p>MNIST, CIFAR-10 support</p>
-                </div>
-                <div class="enhancement-card">
-                    <i class="fas fa-video"></i>
-                    <h4>Real-time Recognition</h4>
-                    <p>Live digit recognition application</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Call to Action -->
         <section class="content-section cta-section">
-            <h2>Explore the Code</h2>
-            <p>View the complete source code, documentation, and results on GitHub. Try running the experiments yourself with the provided automated scripts. The modular architecture makes it easy to add your own classifiers or datasets to compare against these implementations.</p>
+            <h2>Run It Yourself</h2>
+            <p>It needs a Java development kit and nothing else. The digits are in the repository.</p>
+            <pre class="run-it" tabindex="0" role="region" aria-label="Commands to run the comparison"><code>git clone https://github.com/Chris0Jeky/Java-ML-Classifiers-From-Scratch.git
+cd Java-ML-Classifiers-From-Scratch
+javac -d out src/*.java
+java -cp out Main</code></pre>
+            <p>It ends with a ranking of all twelve. The ones that start from random numbers can swap places with a neighbour.</p>
             <div class="cta-buttons">
-                <a href="https://github.com/Chris0Jeky/Java-ML-Classifiers-From-Scratch" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                    <i class="fab fa-github"></i> View on GitHub
-                </a>
+                <a href="https://github.com/Chris0Jeky/Java-ML-Classifiers-From-Scratch" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> View on GitHub</a>
                 <a href="../portfolio.html#contact" class="btn btn-secondary">Get In Touch</a>
             </div>
         </section>
-
-        <!-- Navigation -->
-        <nav class="project-nav">
-            <a href="gear-train-problem.html" class="nav-prev">
-                <i class="fas fa-arrow-left"></i>
-                <span>Previous Project</span>
-                <strong>Gear Train Problem</strong>
-            </a>
-            <a href="nipd-research.html" class="nav-next">
-                <span>Next Project</span>
-                <strong>NIPD Research</strong>
-                <i class="fas fa-arrow-right"></i>
-            </a>
-        </nav>
 
     </div>
 </main>
