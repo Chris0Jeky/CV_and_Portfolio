@@ -53,13 +53,16 @@ window.YokaiSurvivors = function YokaiSurvivors() {
       if (gameRef.current) { gameRef.current.destroy(); gameRef.current = null; }
       return;
     }
-    var t = setTimeout(function() {
+    // The game's own script comes last, so a quick visitor can get here first.
+    var t = setInterval(function() {
+      if (!window.SurvivorsGame) return;
+      clearInterval(t);
       if (canvasRef.current && !gameRef.current) {
         gameRef.current = new window.SurvivorsGame(canvasRef.current);
         gameRef.current.start();
       }
     }, 50);
-    return function() { clearTimeout(t); };
+    return function() { clearInterval(t); };
   }, [open]);
 
   useEffect(function() {

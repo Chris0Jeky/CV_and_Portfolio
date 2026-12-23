@@ -34,12 +34,12 @@ def fetch(name):
 
 
 def characters():
-    """Every printable ASCII character, and every other one written anywhere in the page's sources."""
+    """Every printable ASCII character, and every other one written anywhere in the page's sources, with its capital."""
     found = set(map(chr, range(32, 127)))
     for file in [PAGE / "portfolio.html", PAGE / "pulseboard.js", *(PAGE / "portfolio").glob("*.js*")]:
         text = re.sub(r"&text=[^\"]*", "", file.read_text("utf8"))
         text = html.unescape(re.sub(r"\\u\{?([0-9a-fA-F]{4,5})\}?", lambda m: chr(int(m[1], 16)), text))
-        found |= {c for c in text if ord(c) > 159}
+        found |= {c for c in text + text.upper() if ord(c) > 159}   # the page sets some words in capitals with CSS
     return found
 
 
@@ -47,7 +47,7 @@ def main():
     used, held = characters(), {}
     OUT.mkdir(exist_ok=True)
     for name, (source, limits) in CUTS.items():
-        font = instancer.instantiateVariableFont(TTFont(io.BytesIO(fetch(source))), limits)
+        font = instancer.instantiateVariableFont(TTFont(io.BytesIO(fetch(source)), recalcTimestamp=False), limits)
         options = subset.Options(flavor="woff2", hinting=False)
         cutter = subset.Subsetter(options)
         wanted = {"caveat.woff2": set(HAND), "caveat-games.woff2": used - set(HAND)}.get(name, used)
