@@ -47,9 +47,10 @@ ENTRY:
   fleet/chart.js                    ← Draws the chart
   fleet/page.js                     ← Everything else on the front page
   fleet/style.css                   ← Front page styles, day and night
-  fleet/fleet.json, titles.json     ← Snapshot of public pull requests, read from GitHub on 19 December 2026;
-                                      the figures in index.html and the IdleHarbor count in
-                                      fleet/page.js come from the same reading, so change them together
+  fleet/fleet.json, titles.json     ← Public pull requests, as last read from GitHub. Never edit them, or anything
+                                      marked data-fact in index.html, by hand: `node scripts/refresh-harbour.mjs`
+                                      reads them again (about ten minutes, needs `gh` signed in as the owner),
+                                      and writes nothing if a private repository's name would show
 
 TO TRY (one page for each project with nothing else to open on the web):
   loomward/                         ← "What if it were gone?": a sketch of one Loomward screen with a made-up folder. It must

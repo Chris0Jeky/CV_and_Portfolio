@@ -118,8 +118,9 @@ async function chart() {
     const X = m => m / LAST * w, most = Math.max(...art.days), foot = h - 19;
     art.days.forEach((n, d) => { const t = n / most * (foot - 8); g.fillStyle = d * DAY <= at ? ink : soft; g.fillRect(X(d * DAY), foot - t, Math.max(1, w / art.days.length - .8), t); });
     g.fillStyle = ink; g.fillRect(0, foot, w, 1); g.font = "12px 'IBM Plex Sans', sans-serif"; g.textBaseline = "middle";
-    for (let m = 4; m < 12; m++) {
-      const t = (Date.UTC(2026, m, 1) - START) / 6e4, x = X(t), next = X((Date.UTC(2026, m + 1, 1) - START) / 6e4);
+    for (let m = 4, t = 0; t < LAST; m++) {
+      t = (Date.UTC(2026, m, 1) - START) / 6e4;
+      const x = X(t), next = X((Date.UTC(2026, m + 1, 1) - START) / 6e4);
       g.fillStyle = ink; if (m % 2) g.fillRect(x, foot + 1, Math.min(next, w) - x, 3.5);
       g.fillStyle = muted; if (x + 22 < w) g.fillText(date(t, {month: "short"}), x + 2, foot + 12);
     }
@@ -193,10 +194,10 @@ async function chart() {
 
 /** A town for each project, drawn from its own count. */
 function glyphs(fleet) {
-  const more = {IdleHarbor: 91, SwarmingLilMen: 155};          // not among the nine named harbours
+  const most = Math.max(...fleet.ports.slice(0, -1).map(p => p.merged));
   for (const li of document.querySelectorAll("[data-port]")) {
     const c = li.querySelector("canvas"), g = c.getContext("2d"), css = getComputedStyle(root), id = li.dataset.port;
-    const n = more[id] ?? fleet.ports.find(p => p.id === id).merged, k = 60 / Math.sqrt(1325);
+    const n = fleet.towns[id] ?? fleet.ports.find(p => p.id === id).merged, k = 60 / Math.sqrt(most);
     c.width = c.height = 256; g.scale(2, 2);
     g.fillStyle = css.getPropertyValue("--land"); g.beginPath(); g.arc(64, 64, 64, 0, 7); g.fill();
     g.fillStyle = css.getPropertyValue("--town");
