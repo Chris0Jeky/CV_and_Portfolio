@@ -1,6 +1,6 @@
 # Pulseboard SDK v3
 
-The live portfolio (`Portfolio/portfolio.html`) loads `Portfolio/pulseboard.js`, the Pulseboard SDK 3.3.0
+The live portfolio (`Portfolio/portfolio.html`) loads `Portfolio/pulseboard.js`, the Pulseboard SDK 3.3.1
 built for project id `portfolio` by Pulseboard's `observatory/adapters/build-sdk.mjs` (Chris0Jeky/Pulseboard#105).
 Do not edit the artifact: rebuild it from a Pulseboard checkout and update the sha256 in `observatory.lock.json`.
 

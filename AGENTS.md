@@ -76,6 +76,9 @@ GAME:
 ARCHIVE (reference only — do not edit):
   Portfolio/archive/*               ← Previous versions
 
+CHECKS:
+  .github/workflows/check.yml       ← `npm test` and the link check on every pull request, and on main. It publishes nothing
+
 AGENT INFRASTRUCTURE:
   .claude/settings.json             ← Guardrails and permissions
   .claude/skills/*/SKILL.md         ← Workflow skills
