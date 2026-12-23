@@ -27,7 +27,9 @@ window.Contact = function Contact() {
           <div>
             <p style={{ fontSize: 19, lineHeight: 1.6, marginTop: 0 }}>
               The fastest way to reach me is email. Recruiters, hiring managers and
-              collaborators are all welcome.
+              collaborators are all welcome. My CV is here{' '}
+              <a href="../CV/cv.html">to read</a> or{' '}
+              <a href="../CV/Cristian-Tcaci-CV.pdf">as a PDF, two pages</a>.
             </p>
 
             <div style={{ marginTop: 32 }}>

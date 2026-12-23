@@ -18,6 +18,7 @@ function Nav() {
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
+          <a href="../CV/cv.html">CV</a>
           <a href="#contact">Contact</a>
         </nav>
         <span className="nav-status" style={{ color: 'var(--ink-dim)' }}>

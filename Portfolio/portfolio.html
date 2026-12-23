@@ -337,6 +337,13 @@
     .nav-inner .mobile-menu-btn { min-width: 44px; min-height: 44px; }
   }
 
+  /* Between a tablet and a desk the bar has room for the links, but not for the counter too. */
+  @media (max-width: 1240px) {
+    .nav-inner { gap: 16px; }
+    .nav-inner > a { white-space: nowrap; }
+    .nav-inner > a span, .nav-inner #tcaci-counter { display: none; }
+    .nav-links { gap: 22px; }
+  }
   /* Phone */
   @media (max-width: 359px) { .nav-inner .tcaci-toggle-label { display: none; } }
   @media (max-width: 719px) {
@@ -376,6 +383,7 @@
   <a href="#experience">Experience</a>
   <a href="#projects">Projects</a>
   <a href="#skills">Skills</a>
+  <a href="../CV/cv.html">CV</a>
   <a href="#contact">Contact</a>
   <button type="button" class="btn mobile-nav-palette" id="mobile-nav-palette" aria-haspopup="dialog" aria-controls="command-palette">Command palette</button>
 </dialog>

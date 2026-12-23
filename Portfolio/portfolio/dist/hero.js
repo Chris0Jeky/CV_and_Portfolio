@@ -146,6 +146,9 @@ window.Hero = function Hero(_ref) {
     href: "#projects"
   }, "\u25B7 Selected work"), /*#__PURE__*/React.createElement("a", {
     className: "btn",
+    href: "../CV/cv.html"
+  }, "\u25B7 CV"), /*#__PURE__*/React.createElement("a", {
+    className: "btn",
     href: "#contact"
   }, "\u2709 Get in touch"))), /*#__PURE__*/React.createElement(ProposalCard, {
     state: state,

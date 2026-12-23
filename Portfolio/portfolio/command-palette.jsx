@@ -27,6 +27,9 @@ window.CommandPalette = function CommandPalette() {
     { kind: 'nav', label: 'go to · skills',      hint: '§04',   action: () => location.hash = '#skills' },
     { kind: 'nav', label: 'go to · contact',     hint: '§05',   action: () => location.hash = '#contact' },
 
+    { kind: 'nav', label: 'read · CV',           hint: 'page',  action: () => { location.href = '../CV/cv.html'; } },
+    { kind: 'nav', label: 'read · CV as a PDF',  hint: 'two pages', action: () => { location.href = '../CV/Cristian-Tcaci-CV.pdf'; } },
+
     // ── Projects ──
     { kind: 'open', label: 'open · wealthlens repo',      hint: 'github', action: () => { window.PortfolioPulse?.project('wealthlens', 'repo'); window.open('https://github.com/Chris0Jeky/wealthlens-hq', '_blank'); } },
     { kind: 'open', label: 'open · wealthlens live site',  hint: 'pages',  action: () => { window.PortfolioPulse?.project('wealthlens', 'site'); window.open('https://chris0jeky.github.io/wealthlens-hq/', '_blank'); } },
