@@ -172,7 +172,7 @@ h1, h2, h3, h4, h5 {
     letter-spacing: 1px;
 }
 
-.btn-primary, .nav-container .btn-primary {
+.btn-primary, .nav-container .btn-primary, .nav-container .btn-primary:hover {
     background: var(--gradient-1);
     color: white;
     border: none;
@@ -415,7 +415,7 @@ h1, h2, h3, h4, h5 {
 /* Challenge Grid */
 .challenge-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: 25px;
 }
 
@@ -569,12 +569,12 @@ h1, h2, h3, h4, h5 {
 }
 
 @media (min-width: 769px) {
-    .flow-step > p, .flow-step > ul {
+    .content-section .flow-step > p, .content-section .flow-step > ul {
         grid-column: 2;
-        margin-top: 0;
+        margin: 0;
     }
 
-    .flow-step > h4 {
+    .content-section .flow-step > h4 {
         margin-top: 8px;
     }
 }
@@ -604,7 +604,7 @@ h1, h2, h3, h4, h5 {
 /* Metrics Grid */
 .metrics-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
     gap: 25px;
     margin-bottom: 40px;
 }
@@ -681,7 +681,7 @@ h1, h2, h3, h4, h5 {
 /* Recognition Cards */
 .recognition-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 25px;
 }
 
@@ -723,7 +723,7 @@ h1, h2, h3, h4, h5 {
 /* Growth Timeline */
 .growth-timeline {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: 30px;
 }
 

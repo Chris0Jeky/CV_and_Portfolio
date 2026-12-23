@@ -17,7 +17,7 @@
         /* Custom styles for this case study */
         .model-showcase {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
             gap: 30px;
             margin-top: 40px;
         }
@@ -57,7 +57,7 @@
         
         .model-metrics {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
             gap: 15px;
             margin: 20px 0;
         }

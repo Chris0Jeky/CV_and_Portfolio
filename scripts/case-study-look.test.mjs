@@ -32,3 +32,12 @@ test('no case study sets text too dark to read on its dark page, or a white card
 test('links that open a new tab do not hand over this one', () => {
   for (const page of pages) for (const [tag] of read(page).matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(tag, /rel="noopener/, `${page}: ${tag}`);
 });
+
+test('the filled button in the top bar keeps its white label when it is pointed at', () => {
+  const rule = css.match(/([^{}]*)\{\s*background: var\(--gradient-1\);\s*color: white;/)[1];
+  assert.match(rule, /\.nav-container \.btn-primary:hover/);
+});
+
+test('no grid asks for a column wider than a small phone', () => {
+  for (const [name, text] of [['project-detail.css', css], ...pages.map(page => [page, read(page)])]) assert.doesNotMatch(text, /minmax\(\d{3}px/, name);
+});
