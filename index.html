@@ -39,7 +39,7 @@
     <div class="title" id="title">
       <h1 id="question">How does one person run a fleet?</h1>
       <p>I’m Chris, a software engineer in London. AI agents do most of the typing in my own projects. Every vessel here is a real pull request from my public repositories, and it reaches harbour at the minute it was merged.</p>
-      <p class="count"><strong data-fact="merged">6,357</strong> merged since 1 May 2026, in <strong data-fact="repos">39</strong> repositories. <span class="read">Read from GitHub on <span data-fact="taken">23 December 2026</span>, with <span data-fact="week">473</span> merged in the seven days before.</span></p>
+      <p class="count"><strong data-fact="merged">6,362</strong> merged since 1 May 2026, in <strong data-fact="repos">39</strong> repositories. <span class="read">Read from GitHub on <span data-fact="taken">23 December 2026</span>, with <span data-fact="week">478</span> merged in the seven days before.</span></p>
       <div class="acts"><button type="button" id="pick">Pick a vessel for me</button></div>
     </div>
     <div class="card" id="card" hidden></div>
@@ -52,7 +52,7 @@
       <canvas id="tide" aria-hidden="true"></canvas>
       <input type="range" id="date" min="0" max="1000" value="700" step="1" aria-label="Date shown on the chart">
     </div>
-    <p class="today"><span id="day" data-fact="taken">23 December 2026</span><span id="tally" data-fact="tally">6,357 in harbour</span></p>
+    <p class="today"><span id="day" data-fact="taken">23 December 2026</span><span id="tally" data-fact="tally">6,362 in harbour</span></p>
   </div>
   </div>
   <p class="key">
@@ -121,15 +121,15 @@
 <section class="numbers" id="numbers">
   <h2>What the log says, and what it can’t</h2>
   <dl class="figures">
-    <div><dt>merged into <span data-fact="repos">39</span> public repositories</dt><dd data-fact="merged">6,357</dd></div>
+    <div><dt>merged into <span data-fact="repos">39</span> public repositories</dt><dd data-fact="merged">6,362</dd></div>
     <div><dt>closed without merging</dt><dd data-fact="closed">238</dd></div>
-    <div><dt>is the middle wait from opening to merging</dt><dd><span data-fact="wait">41</span><small> min</small></dd></div>
-    <div><dt>merged on the busiest day, <span data-fact="busiest-day">27 September</span></dt><dd data-fact="busiest">243</dd></div>
+    <div><dt>is the middle wait from opening to merging</dt><dd><span data-fact="wait">40</span><small> min</small></dd></div>
+    <div><dt>merged on the busiest day, <span data-fact="busiest-day">27 September 2026</span></dt><dd data-fact="busiest">243</dd></div>
   </dl>
   <div class="wait">
     <h3 id="waith">How long they waited outside</h3>
-    <ol id="waits" aria-labelledby="waith">
-      <li style="--n:1370" data-wait="0">under 15 min <b data-fact="wait-0">1,370</b></li><li style="--n:2393" data-wait="1">15 to 60 min <b data-fact="wait-1">2,393</b></li><li style="--n:1131" data-wait="2">1 to 4 hours <b data-fact="wait-2">1,131</b></li><li style="--n:835" data-wait="3">4 to 24 hours <b data-fact="wait-3">835</b></li><li style="--n:484" data-wait="4">1 to 7 days <b data-fact="wait-4">484</b></li><li style="--n:144" data-wait="5">longer <b data-fact="wait-5">144</b></li>
+    <ol id="waits" style="--most:2397" aria-labelledby="waith">
+      <li style="--n:1370" data-wait="0">under 15 min <b data-fact="wait-0">1,370</b></li><li style="--n:2397" data-wait="1">15 to 60 min <b data-fact="wait-1">2,397</b></li><li style="--n:1132" data-wait="2">1 to 4 hours <b data-fact="wait-2">1,132</b></li><li style="--n:835" data-wait="3">4 to 24 hours <b data-fact="wait-3">835</b></li><li style="--n:484" data-wait="4">1 to 7 days <b data-fact="wait-4">484</b></li><li style="--n:144" data-wait="5">longer <b data-fact="wait-5">144</b></li>
     </ol>
   </div>
   <ul class="caveats">
@@ -173,7 +173,7 @@
 <section class="harbours" id="harbours">
   <div class="lead">
     <h2>What the fleet built</h2>
-    <p>Each town is drawn from its own record: one dot for each pull request merged by <span data-fact="taken">23 December 2026</span>. The projects themselves are as they stood on 23 December. Each one has something to try, watch or download.</p>
+    <p>Each town is drawn from its own record: one dot for each pull request merged by <span data-fact="taken">23 December 2026</span>. The projects themselves are as they stood on 23 December 2026. Each one has something to try, watch or download.</p>
   </div>
   <ul class="ports" id="ports">
     <li id="port-NavSentinel" data-port="NavSentinel"><canvas aria-hidden="true"></canvas><div><h3><a href="https://chris0jeky.github.io/NavSentinel/" target="_blank" rel="noopener noreferrer">Heedline</a></h3><p>A browser guard that notices when a page tries to turn your click into something else, and tells you why it stepped in.</p><p class="state">Early. Not in the Chrome Web Store, and not independently tested.</p><p class="go"><a href="https://chris0jeky.github.io/NavSentinel/" target="_blank" rel="noopener noreferrer">See it catch a fake CAPTCHA</a></p></div></li>
@@ -213,7 +213,7 @@
 
 <footer>
   <h2>How this chart was surveyed</h2>
-  <p>The record is every pull request opened by my account in my public repositories and closed between 1 May 2026 and the last reading, taken from GitHub on <span data-fact="taken">23 December 2026</span> at <span data-fact="time">07:38</span> UTC. Forks, private repositories and dependency robots are left out. Arrival dates are real. The six days’ sail before each arrival is drawn so that you can see the vessel, and is not how long the work took. A longer vessel changed more lines. The coast is imaginary. Some titles are left out, such as those that mention a private project.</p>
+  <p>The record is every pull request opened by my account in my public repositories and closed between 1 May 2026 and the last reading, taken from GitHub on <span data-fact="taken">23 December 2026</span> at <span data-fact="time">07:54</span> UTC. Forks, private repositories and dependency robots are left out. Arrival dates are real. The six days’ sail before each arrival is drawn so that you can see the vessel, and is not how long the work took. A longer vessel changed more lines. The coast is imaginary. Some titles are left out, such as those that mention a private project.</p>
 </footer>
 
 <svg class="defs" aria-hidden="true">

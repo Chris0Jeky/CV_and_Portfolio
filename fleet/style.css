@@ -164,7 +164,7 @@ output { font-variant-numeric: tabular-nums; }
 .figures dt { color: var(--muted); margin-top: 8px; line-height: 1.4; }
 .wait { margin-top: 60px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px var(--gap); }
 .wait ol { display: grid; gap: 7px; }
-.wait li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; font-size: 15px; background: linear-gradient(var(--shoal2), var(--shoal2)) 0 / calc(var(--n) / 2332 * 100%) 100% no-repeat var(--shoal); font-variant-numeric: tabular-nums; }
+.wait li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; font-size: 15px; background: linear-gradient(var(--shoal2), var(--shoal2)) 0 / calc(var(--n) / var(--most) * 100%) 100% no-repeat var(--shoal); font-variant-numeric: tabular-nums; }
 .wait b { font-weight: 600; }
 .caveats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: 56px; }
 .caveats strong { display: block; font: 500 23px/1.2 var(--serif); margin-bottom: 6px; }
