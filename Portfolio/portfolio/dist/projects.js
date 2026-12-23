@@ -279,7 +279,7 @@ var CATALOG = [{
   name: 'Thread-safe C++ Music Library',
   cat: 'systems · c++17',
   stack: 'C++17 · std::thread',
-  desc: 'High-performance, thread-safe music library with fuzzy and regex search, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.',
+  desc: 'Thread-safe music library with its own search engine, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.',
   links: [{
     label: 'project page',
     href: 'https://chris0jeky.github.io/CPP-ThreadSafe-Music-Library/'

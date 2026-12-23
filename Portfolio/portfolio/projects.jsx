@@ -101,7 +101,7 @@ const CATALOG = [
   desc: 'Real-time multiplayer tower defence with a C++ WebSocket game server, HTML5 Canvas frontend, and a JSON-based client-server protocol. The least forgiving WebSocket use-case there is: low latency, high frequency, no excuses.',
   links: [{ label: 'repo', href: 'https://github.com/Chris0Jeky/Celestial-Siege' }] },
 { num: '022', name: 'Thread-safe C++ Music Library', cat: 'systems · c++17', stack: 'C++17 · std::thread',
-  desc: 'High-performance, thread-safe music library with fuzzy and regex search, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.',
+  desc: 'Thread-safe music library with its own search engine, full metadata support, and the kind of locking discipline that means the readme is shorter than the locks themselves.',
   links: [{ label: 'project page', href: 'https://chris0jeky.github.io/CPP-ThreadSafe-Music-Library/' }, { label: 'case study', href: 'projects/cpp-audio-library.html' }] }];
 
 

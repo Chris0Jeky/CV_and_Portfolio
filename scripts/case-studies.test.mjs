@@ -49,3 +49,8 @@ test('the research page shows the paper\'s results and links to its code', () =>
   assert.doesNotMatch(page, /critical mass|small-world networks promote|reputation-based/i);
   assert.ok(page.includes('href="https://github.com/Chris0Jeky/N-person-prisoners-dilemma-simulation"'));
 });
+
+test('the C++ library card claims no speed, since nothing in its repository measures it', () => {
+  const card = readFileSync(new URL('../portfolio/projects.jsx', folder), 'utf8').match(/desc: '([^']*music library[^']*)'/)[1];
+  assert.doesNotMatch(card, /performance|fast|regex/i);
+});
