@@ -324,10 +324,11 @@ function Timeline() {
     { year: 'Jul 2025 —', title: 'Metricalgo · Software Engineer', body: 'Options analytics platform (closed beta). Built the AI research assistant; backtest data path and correctness.' },
     { year: 'Jun 2025 —', title: 'Middlesex University · UK Recruitment & Outreach Coordinator', body: 'Reporting chain, data pipelines, SharePoint List + Microsoft Graph sync. Full-time since April 2026; joined as Outreach Contractor and Workshop Lead.' },
     { year: 'Apr 2025 —', title: 'Middlesex University · Researcher', body: 'Multi-agent reinforcement learning: when cooperation emerges among many players. Lead author of the paper below.' },
-    { year: 'Mar 2025 —', title: 'DeliveraSoft · DevOps Engineer & Full-Stack Developer (Freelance)', body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.' },
+    { year: 'Mar 2025 —', title: 'DeliveraSoft · DevOps Engineer & Full-Stack Developer (Freelance)', body: 'Remote. Automation, data cleaning, landing pages and fixes, usually starting from a loose brief.' },
     { year: '2025', title: 'BSc (Hons) Computer Science · First Class · Middlesex', body: 'With Industrial Placement.' },
     { year: '2025', title: 'SGAI-AI 2025 · Springer publication', body: 'Lead author on the N-Person Prisoners\' Dilemma paper; presented it at the conference.' },
-    { year: '2023 — 25', title: 'Middlesex University · Student Ambassador & Student Voice Leader', body: 'Nov 2023 – Jun 2025. Represented the university at events, and took student feedback to faculty and departmental boards.' },
+    { year: '2025', title: 'Middlesex University · Lead Ambassador', body: 'Jan 2025 – Jun 2025.' },
+    { year: '2024 — 25', title: 'Middlesex University · Student Ambassador & Student Voice Leader', body: 'Nov 2024 – Jun 2025. Represented the university at events, and took student feedback to faculty and departmental boards.' },
     { year: '2023 — 24', title: 'GE Digital · Software Engineer Intern', body: 'Jun 2023 – Sep 2024, Cambridge. Smallworld and Magik, with a GE Spotlight Award, "Deliver with Focus", for the December 2023 release. Then automated the port checks on AWS deployments, which people had run by hand, across 72 products and about 140 Jenkins pipelines.' },
     { year: '2022 — 23', title: 'MP Moran · Stock Controller', body: 'Feb 2022 – Jun 2023, London. Managed inventory accuracy.' },
   ];

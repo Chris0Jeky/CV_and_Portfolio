@@ -564,7 +564,7 @@ function Timeline() {
   }, {
     year: 'Mar 2025 —',
     title: 'DeliveraSoft · DevOps Engineer & Full-Stack Developer (Freelance)',
-    body: 'Remote, two-person team. Automation, data cleaning, landing pages and fixes for small-business clients, usually starting from a loose brief.'
+    body: 'Remote. Automation, data cleaning, landing pages and fixes, usually starting from a loose brief.'
   }, {
     year: '2025',
     title: 'BSc (Hons) Computer Science · First Class · Middlesex',
@@ -574,9 +574,13 @@ function Timeline() {
     title: 'SGAI-AI 2025 · Springer publication',
     body: 'Lead author on the N-Person Prisoners\' Dilemma paper; presented it at the conference.'
   }, {
-    year: '2023 — 25',
+    year: '2025',
+    title: 'Middlesex University · Lead Ambassador',
+    body: 'Jan 2025 – Jun 2025.'
+  }, {
+    year: '2024 — 25',
     title: 'Middlesex University · Student Ambassador & Student Voice Leader',
-    body: 'Nov 2023 – Jun 2025. Represented the university at events, and took student feedback to faculty and departmental boards.'
+    body: 'Nov 2024 – Jun 2025. Represented the university at events, and took student feedback to faculty and departmental boards.'
   }, {
     year: '2023 — 24',
     title: 'GE Digital · Software Engineer Intern',
