@@ -65,7 +65,7 @@ window.About = function About() {
     style: {
       color: 'var(--teal)'
     }
-  }, "Independent R&D"), " \u2014 evenings and weekends: a development pipeline that takes a task from an issue to a merged pull request behind a plain-Python merge gate, plus", ' ', /*#__PURE__*/React.createElement("strong", null, "Taskdeck"), ", ", /*#__PURE__*/React.createElement("strong", null, "Heedline"), " and local-asset-studio. I also take contract work through", ' ', /*#__PURE__*/React.createElement("strong", null, "DeliveraSoft"), " for small-business clients.")), /*#__PURE__*/React.createElement("p", {
+  }, "Independent R&D"), " \u2014 evenings and weekends: a development pipeline that takes a task from an issue to a merged pull request behind a plain-Python merge gate, plus", ' ', /*#__PURE__*/React.createElement("strong", null, "Taskdeck"), ", ", /*#__PURE__*/React.createElement("strong", null, "Heedline"), " and local-asset-studio. I also take on contract work as", ' ', /*#__PURE__*/React.createElement("strong", null, "DeliveraSoft"), ".")), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 17,
       lineHeight: 1.7,
@@ -83,7 +83,7 @@ window.About = function About() {
       lineHeight: 1.7,
       color: 'var(--ink-2)'
     }
-  }, "I have a First Class BSc (Hons) in Computer Science with Industrial Placement from Middlesex University (2025). I speak English and Italian fluently, and Romanian is my native language."), /*#__PURE__*/React.createElement("div", {
+  }, "I have a First Class BSc (Hons) in Computer Science with Industrial Placement from Middlesex University (2025). Italian and Romanian are my native languages, and I speak English fluently."), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 32,
       fontFamily: 'var(--hand)',

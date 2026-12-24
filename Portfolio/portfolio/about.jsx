@@ -41,8 +41,8 @@ window.About = function About() {
                 and weekends: a development pipeline that takes a task from an issue to a
                 merged pull request behind a plain-Python merge gate, plus{' '}
                 <strong>Taskdeck</strong>, <strong>Heedline</strong> and
-                local-asset-studio. I also take contract work through{' '}
-                <strong>DeliveraSoft</strong> for small-business clients.
+                local-asset-studio. I also take on contract work as{' '}
+                <strong>DeliveraSoft</strong>.
               </li>
             </ul>
 
@@ -66,8 +66,8 @@ window.About = function About() {
 
             <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--ink-2)' }}>
               I have a First Class BSc (Hons) in Computer Science with Industrial Placement
-              from Middlesex University (2025). I speak English and Italian fluently, and
-              Romanian is my native language.
+              from Middlesex University (2025). Italian and Romanian are my native
+              languages, and I speak English fluently.
             </p>
 
             <div style={{ marginTop: 32, fontFamily: 'var(--hand)', color: 'var(--rouge)', fontSize: 30, lineHeight: 1 }}>
