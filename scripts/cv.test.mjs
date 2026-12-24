@@ -37,6 +37,14 @@ test('DeliveraSoft is one person, with no client or company it cannot show', () 
   }
 });
 
+test('Italian and Romanian are both native, on every CV and in both places on the portfolio', () => {
+  for (const name of ['cv.html', 'cv-academic.html']) assert.match(read(name), /Italian and Romanian, native\. English, fluent\./, name);
+  assert.match(read('cv-in-depth.html'), /Italian and Romanian \(native\), English \(fluent\)/);
+  const about = read('../Portfolio/portfolio/about.jsx').replace(/\s+/g, ' ');
+  assert.match(about, /Italian and Romanian are my native languages/);
+  assert.match(about, /it, ro \(native\) · en \(fluent\)/);
+});
+
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 test('each job on the longer CV has the employer, title and dates of the short one, in one article', () => {

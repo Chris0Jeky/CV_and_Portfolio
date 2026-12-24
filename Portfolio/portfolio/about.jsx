@@ -123,7 +123,7 @@ function Sidebar() {
         <div><span className="prompt">▸</span> role <span className="dim">=</span> "software engineer"</div>
         <div><span className="prompt">▸</span> focus <span className="dim">=</span> "data pipelines · platforms · developer tooling"</div>
         <div><span className="prompt">▸</span> region <span className="dim">=</span> "GB-LDN"</div>
-        <div><span className="prompt">▸</span> languages <span className="dim">=</span> <span className="ok">"en, it (fluent) · ro (native)"</span></div>
+        <div><span className="prompt">▸</span> languages <span className="dim">=</span> <span className="ok">"it, ro (native) · en (fluent)"</span></div>
         <div><span className="prompt">▸</span> automation <span className="dim">=</span> <span className="ok">"proposal-first"</span></div>
         <div><span className="prompt">▸</span> stance <span className="dim">=</span> <span className="cyan">"local-first"</span></div>
       </div>

@@ -172,7 +172,7 @@ function Sidebar() {
     className: "dim"
   }, "="), " ", /*#__PURE__*/React.createElement("span", {
     className: "ok"
-  }, "\"en, it (fluent) \xB7 ro (native)\"")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+  }, "\"it, ro (native) \xB7 en (fluent)\"")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "prompt"
   }, "\u25B8"), " automation ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
