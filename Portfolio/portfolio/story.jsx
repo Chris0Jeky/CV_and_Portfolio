@@ -127,8 +127,7 @@ window.CommonThread = function CommonThread() {
             ran and, unless it is small and safe, a reviewer that never saw the author’s reasoning.
           </p>
           <p>
-            I choose what to build, set those rules, and settle what only a person should. The front
-            page draws my public pull requests, since May 2026, as ships.
+            I choose what to build, set those rules, and settle what only a person should. The chart of the fleet draws my public pull requests, since May 2026, as ships.
           </p>
         </Plate>
       </div>

@@ -46,8 +46,8 @@ CV (professional resume):
 
 ENTRY:
   index.html, front/                ← Front page: the paid offer, then proof. The offer and the lead project are each one
-                                      marked part of the HTML. A new offer also needs a new title and
-                                      description at the top of the file
+                                      marked part of the HTML. A new offer also needs both titles
+                                      and both descriptions at the top of the file changed
   fleet/index.html                  ← One person, a fleet of agents (sea chart of pull requests)
   fleet/chart.js                    ← Draws the chart
   fleet/page.js                     ← Everything else on the chart page
