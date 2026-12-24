@@ -197,7 +197,7 @@ window.CommonThread = function CommonThread() {
     caption: "The front-page chart, stopped at 30 September 2026. An outlined ship was closed without merging.",
     links: [{
       label: 'Open the chart',
-      href: '../index.html'
+      href: '../fleet/index.html'
     }, {
       label: 'The public tools behind it',
       href: '#feature-workshop'

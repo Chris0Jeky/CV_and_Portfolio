@@ -119,7 +119,7 @@ window.CommonThread = function CommonThread() {
           image={{ src: 'images/tools/fleet-chart.webp', w: 1200, h: 1199,
             alt: 'A sea chart: small black ships, each a pull request, cross to harbours named after projects such as Alibi, Heedline and WealthLens. A few outlined ships turn back.' }}
           caption="The front-page chart, stopped at 30 September 2026. An outlined ship was closed without merging."
-          links={[{ label: 'Open the chart', href: '../index.html' },
+          links={[{ label: 'Open the chart', href: '../fleet/index.html' },
             { label: 'The public tools behind it', href: '#feature-workshop' }]}>
           <p>
             Agents do most of the typing in my own projects, and the rule covers them too. An

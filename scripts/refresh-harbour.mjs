@@ -1,5 +1,5 @@
-// Reads the public pull requests behind the front page's chart from GitHub again, and writes fleet/fleet.json,
-// fleet/titles.json and the figures in index.html.
+// Reads the public pull requests behind the chart in fleet/ from GitHub again, and writes fleet/fleet.json,
+// fleet/titles.json and the figures in fleet/index.html.
 //
 //   node scripts/refresh-harbour.mjs
 //
@@ -153,7 +153,7 @@ export function facts({ taken, figures: f }) {
 export function rewrite(html, fleet) {
   const told = facts(fleet), seen = new Set();
   const text = html.replace(/(<(\w+)\b[^>]*\bdata-fact="([\w-]+)"[^>]*>)[^<]*(?=<)/g, (_, open, tag, name) => {
-    if (!(name in told)) throw new Error('index.html has a data-fact this command does not know');
+    if (!(name in told)) throw new Error('fleet/index.html has a data-fact this command does not know');
     seen.add(name);
     return open + told[name];
   }).replace(/--n:\d+(?="[^>]*data-wait="(\d)")/g, (_, i) => `--n:${fleet.figures.waits[i]}`)
@@ -162,9 +162,9 @@ export function rewrite(html, fleet) {
     if (!fleet.towns[id] && !fleet.ports.some(p => p.id === id)) throw new Error(`Project ${i + 1} on the page has no public merged pull request any more. Take it off the page first`);
   });
   const [quick, soon] = fleet.figures.waits;
-  if (/More than half merged within the hour/.test(html) && quick + soon <= fleet.figures.merged / 2) throw new Error('index.html says more than half merged within the hour, and that is no longer so. Change that sentence first');
+  if (/More than half merged within the hour/.test(html) && quick + soon <= fleet.figures.merged / 2) throw new Error('fleet/index.html says more than half merged within the hour, and that is no longer so. Change that sentence first');
   const missing = Object.keys(told).filter(name => !seen.has(name));
-  if (missing.length) throw new Error(`index.html has no place for: ${missing.join(', ')}`);
+  if (missing.length) throw new Error(`fleet/index.html has no place for: ${missing.join(', ')}`);
   return text;
 }
 
@@ -185,9 +185,9 @@ export function refresh({ read, run = ask, scopes = signedInScopes, now = () => 
   if (list(first) !== list(again)) throw new Error('The list of public repositories changed during the reading. Run it again');
   const see = { open: again.open, hidden: [...new Set([...first.hidden, ...again.hidden, host])] };
   const { fleet, titles } = build({ pulls, taken, before, hides: finder(see.hidden) });
-  const html = rewrite(read('index.html'), fleet), slips = leaks({ fleet, titles, html }, see);
+  const html = rewrite(read('fleet/index.html'), fleet), slips = leaks({ fleet, titles, html }, see);
   if (slips) throw new Error(`${slips} of the names, links or titles to be shown are not public, or contain the name of a private repository`);
-  return { fleet, files: { 'fleet/fleet.json': JSON.stringify(fleet) + '\n', 'fleet/titles.json': JSON.stringify(titles) + '\n', 'index.html': html }, blank: titles.filter(t => !t[1]).length };
+  return { fleet, files: { 'fleet/fleet.json': JSON.stringify(fleet) + '\n', 'fleet/titles.json': JSON.stringify(titles) + '\n', 'fleet/index.html': html }, blank: titles.filter(t => !t[1]).length };
 }
 
 /** Puts all the files in place, or none: if one cannot be replaced, the old ones go back. */

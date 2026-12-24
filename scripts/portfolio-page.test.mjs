@@ -84,8 +84,8 @@ test('every catalogue row but Historical Stats Tools leads somewhere', () => {
   }
 });
 
-test('every harbour on the front page chart is on the portfolio too', () => {
-  const front = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+test('every harbour on the chart of the fleet is on the portfolio too', () => {
+  const front = readFileSync(new URL('../fleet/index.html', import.meta.url), 'utf8');
   const ports = [...front.matchAll(/data-port="([^"]+)"/g)].map(m => m[1]);
   assert.ok(ports.length > 5);
   const page = ['projects', 'story', 'navsentinel', 'wealthlens'].map(name => read(`portfolio/${name}.jsx`)).join('\n');
@@ -267,7 +267,7 @@ test('a click or a key ends the cover, a modifier alone does not, and nothing li
   assert.equal(left.on.keydown, undefined);
 });
 
-test('a hidden button on the front page stays hidden on a phone', () => {
+test('a hidden button on the chart page stays hidden on a phone', () => {
   const css = read('../fleet/style.css');
   for (const [, selectors] of css.matchAll(/([^{}]+)\{[^{}]*display:/g)) {
     assert.doesNotMatch(selectors, /\.quiet(?!:not\(\[hidden\]\))/, 'display on .quiet would show the button before page.js can run it');

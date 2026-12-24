@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-const html = read('index.html'), page = read('fleet/page.js'), { ports, towns } = JSON.parse(read('fleet/fleet.json'));
+const html = read('fleet/index.html'), page = read('fleet/page.js'), { ports, towns } = JSON.parse(read('fleet/fleet.json'));
 const entries = new Map([...html.matchAll(/<li id="([^"]+)" data-port="([^"]+)">.*?<h3><a href="([^"]+)".*?<p class="go"><a href="([^"]+)"[^>]*>([^<]+)</g)].map(([, id, port, href, go, text]) => [port, { id, href, go, text }]));
 
 /** The links the shipped card builds for one harbour, as [text, address] pairs. */
@@ -40,7 +40,7 @@ test('the live page comes first, and a project without one starts with what it o
     ['More about it below', '#port-MDviewer'],
   ]);
   assert.deepEqual(links(port('Loomward')), [
-    ['Pull a folder out and see what is lost', 'loomward/'],
+    ['Pull a folder out and see what is lost', '../loomward/'],
     ['Source on GitHub', 'https://github.com/Chris0Jeky/Loomward'],
     ['More about it below', '#port-Loomward'],
   ]);
@@ -82,7 +82,7 @@ test('every project card has something to open in one press, and what it opens o
     assert.ok(found.length > 0, `${name} has no link to press`);
     for (const [, href, rest] of found) {
       if (href.startsWith('https://')) assert.match(rest, /target="_blank" rel="noopener noreferrer"/, name);
-      else assert.ok(existsSync(new URL(`../${href}index.html`, import.meta.url)), `${name}: ${href}`);
+      else assert.ok(existsSync(new URL(`../fleet/${href}index.html`, import.meta.url)), `${name}: ${href}`);
     }
   }
 });
