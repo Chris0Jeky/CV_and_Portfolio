@@ -35,14 +35,27 @@ test('the offer is one part of the page: its line and its button are nowhere els
 test('the made-up delivery note says it is made up, and is told in words', () => {
   assert.match(offer, /<figcaption>[^<]*made-up/);
   const told = offer.match(/role="img" aria-label="([^"]+)"/)[1].toLowerCase();
-  for (const [, item] of offer.matchAll(/<p class="row(?: ask)?"><span>([^<,]+)/g)) assert.ok(told.includes(item.toLowerCase()), item);
+  const rows = [...offer.matchAll(/<p class="row(?: ask)?"><span>([^<,]+).*?<\/span><span>(\d+)<\/span><span>([\d?]+)<\/span><\/p>/g)];
+  assert.equal(rows.length, 4);
+  for (const [, item, ordered, arrived] of rows) {
+    const words = told.slice(told.indexOf(item.toLowerCase())).split('.')[0];
+    assert.ok(told.includes(item.toLowerCase()), item);
+    assert.deepEqual(words.match(/\d+/g).slice(0, 2), arrived === '?' ? [ordered] : [ordered, arrived], item);
+    if (arrived === '?') assert.match(words, /question mark/);
+    else if (ordered !== arrived) assert.ok(words.includes(`${ordered - arrived} short`), item);
+  }
+  assert.ok(told.includes(offer.match(/<p class="hand">([^<]+)</)[1].toLowerCase()));
 });
 
 test('day and night colours are those of the chart', () => {
-  const colours = css => [...css.matchAll(/--(sea|shoal|land|land2|text|muted|rule|link|note|focus): (#[0-9a-f]{6})/g)].map(m => m.slice(1).join(' ')).sort();
-  const own = colours(read('front/style.css')), theirs = colours(read('fleet/style.css'));
-  assert.ok(own.length >= 18);
-  for (const colour of own) assert.ok(theirs.includes(colour), colour);
+  const names = ['sea', 'shoal', 'land', 'land2', 'text', 'muted', 'rule', 'link', 'note', 'focus'];
+  const palettes = css => {
+    const night = css.indexOf('color-scheme: dark'), of = part => Object.fromEntries(names.map(name => [name, part.match(new RegExp(`--${name}: (#[0-9a-f]{6})`))?.[1]]));
+    return { day: of(css.slice(0, night)), night: of(css.slice(night)) };
+  };
+  const own = palettes(read('front/style.css'));
+  assert.deepEqual(own, palettes(read('fleet/style.css')));
+  for (const palette of Object.values(own)) for (const name of names) assert.ok(palette[name], name);
 });
 
 test('its pictures exist', () => {
