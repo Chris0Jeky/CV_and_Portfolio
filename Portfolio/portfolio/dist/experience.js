@@ -574,9 +574,9 @@ function Timeline() {
     title: 'SGAI-AI 2025 · Springer publication',
     body: 'Lead author on the N-Person Prisoners\' Dilemma paper; presented it at the conference.'
   }, {
-    year: '2023 — 25',
+    year: '2024 — 25',
     title: 'Middlesex University · Student Ambassador & Student Voice Leader',
-    body: 'Nov 2023 – Jun 2025. Represented the university at events, and took student feedback to faculty and departmental boards.'
+    body: 'Nov 2024 – Jun 2025. Represented the university at events, and took student feedback to faculty and departmental boards.'
   }, {
     year: '2023 — 24',
     title: 'GE Digital · Software Engineer Intern',
