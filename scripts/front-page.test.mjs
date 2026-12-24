@@ -43,7 +43,7 @@ test('the made-up delivery note says it is made up, and is told in words', () =>
     assert.deepEqual(words.match(/\d+/g).slice(0, 2), arrived === '?' ? [ordered] : [ordered, arrived], item);
     if (arrived === '?') assert.match(words, /question mark/);
     else if (ordered !== arrived) assert.ok(words.includes(`${ordered - arrived} short`) && offer.includes(`>${ordered - arrived} short</small>`), item);
-    const paper = offer.match(new RegExp(`<li><span>${item}[^<]*</span>(.*?)</li>`))[1].match(/\\d+/g);
+    const paper = offer.match(new RegExp(`<li><span>${item}[^<]*</span>(.*?)</li>`))[1].match(/\d+/g);
     assert.deepEqual(paper.slice(0, arrived === '?' ? 1 : 2), ordered === arrived || arrived === '?' ? [ordered] : [ordered, arrived], item);
   }
   assert.ok(told.includes(offer.match(/<p class="hand">([^<]+)</)[1].toLowerCase()));
