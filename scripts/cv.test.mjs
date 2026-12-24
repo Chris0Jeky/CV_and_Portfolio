@@ -31,6 +31,20 @@ test('no page claims more about the GE port checks than was done', () => {
   }
 });
 
+test('DeliveraSoft is one person, with no client or company it cannot show', () => {
+  for (const name of ['cv.html', 'cv-academic.html', 'cv-in-depth.html', '../Portfolio/projects/deliverasoft-case-study.html', '../Portfolio/portfolio/experience.jsx', '../Portfolio/portfolio/about.jsx']) {
+    assert.doesNotMatch(read(name), /two-person|team of two|small-business clients|fortune 500/i, name);
+  }
+});
+
+test('Italian and Romanian are both native, on every CV and in both places on the portfolio', () => {
+  for (const name of ['cv.html', 'cv-academic.html']) assert.match(read(name), /Italian and Romanian, native\. English, fluent\./, name);
+  assert.match(read('cv-in-depth.html'), /Italian and Romanian \(native\), English \(fluent\)/);
+  const about = read('../Portfolio/portfolio/about.jsx').replace(/\s+/g, ' ');
+  assert.match(about, /Italian and Romanian are my native languages/);
+  assert.match(about, /it, ro \(native\) · en \(fluent\)/);
+});
+
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 test('each job on the longer CV has the employer, title and dates of the short one, in one article', () => {
@@ -41,7 +55,7 @@ test('each job on the longer CV has the employer, title and dates of the short o
   const short = experience(read('cv.html')).map(job => {
     const [, title, employer] = job.match(/<h3>([^<]+)<span>· ([^<,]+)/);
     return { title: text(title), employer: text(employer), when: text(job.match(/class="when">([^<]+)/)[1]) };
-  }).filter(job => !/^(Researcher|Student Ambassador|Stock Controller)/.test(job.title)); // left out, or only named in a list
+  }).filter(job => !/^(Researcher|Lead Ambassador|Student Ambassador|Stock Controller)/.test(job.title)); // left out, or only named in a list
   assert.equal(short.length, 5);
   assert.equal(long.length, short.length);
   for (const { title, employer, when } of short) {
