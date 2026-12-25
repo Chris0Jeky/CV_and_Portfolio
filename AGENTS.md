@@ -45,12 +45,15 @@ CV (professional resume):
   CV/style.css                      ← Standard and academic CV: phone, desk and two A4 pages
 
 ENTRY:
-  index.html                        ← Front page: one person, a fleet of agents (sea chart of pull requests)
+  index.html, front/                ← Front page: the paid offer, then proof. The offer and the lead project are each one
+                                      marked part of the HTML. A new offer also needs both titles
+                                      and both descriptions at the top of the file changed
+  fleet/index.html                  ← One person, a fleet of agents (sea chart of pull requests)
   fleet/chart.js                    ← Draws the chart
-  fleet/page.js                     ← Everything else on the front page
-  fleet/style.css                   ← Front page styles, day and night
+  fleet/page.js                     ← Everything else on the chart page
+  fleet/style.css                   ← Chart page styles, day and night
   fleet/fleet.json, titles.json     ← Public pull requests, as last read from GitHub. Never edit them, or anything
-                                      marked data-fact in index.html, by hand: `node scripts/refresh-harbour.mjs`
+                                      marked data-fact in fleet/index.html, by hand: `node scripts/refresh-harbour.mjs`
                                       reads them again (about ten minutes, needs `gh` signed in as the owner),
                                       and writes nothing if a private repository's name would show
 
@@ -138,8 +141,9 @@ The portfolio uses a dark premium aesthetic. Preserve these principles:
 - **Animations**: Subtle, purposeful. No gratuitous motion. Respect `prefers-reduced-motion`.
 - **Spacing**: Consistent rhythm using CSS custom properties
 
-The front page (`index.html`, `fleet/`) is the exception: an engraved sea chart with its own day and night
-palettes in `fleet/style.css`, set in Newsreader and IBM Plex Sans. Keep it as it is when applying the rules above.
+The chart page (`fleet/`) and the front page (`index.html`, `front/`) are the exception: an engraved sea chart with its
+own day and night palettes in `fleet/style.css`, set in Newsreader and IBM Plex Sans, and a front page that repeats
+those colours in `front/style.css`. Keep them as they are when applying the rules above.
 
 The longer CV (`CV/cv-in-depth.html`, `CV/in-depth.css`) is the second exception: four print colours on paper, set in
 Archivo and IBM Plex Mono.

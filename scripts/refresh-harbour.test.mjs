@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { ask, build, facts, finder, leaks, refresh, replace, repositories, rewrite } from './refresh-harbour.mjs';
 
 const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
-const fleet = JSON.parse(read('fleet/fleet.json')), titles = JSON.parse(read('fleet/titles.json')), html = read('index.html');
+const fleet = JSON.parse(read('fleet/fleet.json')), titles = JSON.parse(read('fleet/titles.json')), html = read('fleet/index.html');
 
 test('the figures and dates on the front page are those of the reading', () => {
   assert.equal(rewrite(html, fleet), html);
@@ -85,7 +85,7 @@ function github(seen, { title = 'Paint the hull', login = 'Chris0Jeky', during =
 }
 const files = {
   'fleet/fleet.json': JSON.stringify({ start: '2026-05-01', ports: [{ id: 'Tug', name: 'The tug' }, { id: 'other', name: 'Other ports' }], port: [] }), 'fleet/titles.json': '[]',
-  'index.html': html.replace(/<a [^>]*>|<li id="port-[^>]*>/g, '').replace(/chris0jeky\.github\.io/g, 'example.org'),
+  'fleet/index.html': html.replace(/<a [^>]*>|<li id="port-[^>]*>/g, '').replace(/chris0jeky\.github\.io/g, 'example.org'),
 };
 const go = (run, over = {}) => refresh({ read: name => files[name], run, scopes: () => 'gist, repo', now: () => new Date('2026-05-03T00:00:00Z'), host: 'mypc', ...over });
 const calm = { Tug: [['PUBLIC', 'a']], Quay: [['PUBLIC', 'b']], SecretDock: [['PRIVATE', 'c']] };
@@ -93,8 +93,8 @@ const calm = { Tug: [['PUBLIC', 'a']], Quay: [['PUBLIC', 'b']], SecretDock: [['P
 test('a whole reading writes three files that agree', () => {
   const { files: out } = go(github(calm));
   assert.deepEqual(JSON.parse(out['fleet/titles.json']), [[1, 'Paint the hull', 'Quay'], [1, 'Paint the hull']]);
-  assert.match(out['index.html'], /Read from GitHub on <span data-fact="taken">3 May 2026/);
-  assert.equal(rewrite(out['index.html'], JSON.parse(out['fleet/fleet.json'])), out['index.html']);
+  assert.match(out['fleet/index.html'], /Read from GitHub on <span data-fact="taken">3 May 2026/);
+  assert.equal(rewrite(out['fleet/index.html'], JSON.parse(out['fleet/fleet.json'])), out['fleet/index.html']);
 });
 
 test('the command refuses, and names nothing, when something private would show', () => {
@@ -107,10 +107,10 @@ test('the command refuses, and names nothing, when something private would show'
   refuses(github({ ...calm, Hold: [['PRIVATE', 'd']], SecretDock: [['PRIVATE', 'c'], ['PUBLIC', 'c']] }), /public repositories changed/);
   refuses(github(calm, { during: { visibility: 'PRIVATE' } }), /stopped being public/);
   refuses(github(calm, { during: { id: 'z' } }), /stopped being public/);
-  refuses(github(calm), /does not know/, { read: name => files[name] + (name === 'index.html' ? '<b data-fact="SecretDock">0</b>' : '') });
+  refuses(github(calm), /does not know/, { read: name => files[name] + (name === 'fleet/index.html' ? '<b data-fact="SecretDock">0</b>' : '') });
   refuses(github({ ...calm, Tug: [['PRIVATE', 'a']] }), /Harbour 1 .*no public/);
   for (const extra of ['the secret dock', '<a href="https://github.com/Chris0Jeky/Dock9">', '<b data-port="Quay2">']) {
-    refuses(github(calm), /not public, or contain|Project 1 .*no public/, { read: name => files[name] + (name === 'index.html' ? extra : '') });
+    refuses(github(calm), /not public, or contain|Project 1 .*no public/, { read: name => files[name] + (name === 'fleet/index.html' ? extra : '') });
   }
   refuses(github(calm), /may not see every private/, { scopes: () => 'public_repo, repo:status' });
 });

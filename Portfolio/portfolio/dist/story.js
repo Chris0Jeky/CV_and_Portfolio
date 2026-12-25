@@ -194,15 +194,15 @@ window.CommonThread = function CommonThread() {
       h: 1199,
       alt: 'A sea chart: small black ships, each a pull request, cross to harbours named after projects such as Alibi, Heedline and WealthLens. A few outlined ships turn back.'
     },
-    caption: "The front-page chart, stopped at 30 September 2026. An outlined ship was closed without merging.",
+    caption: "The chart of the fleet, stopped at 30 September 2026. An outlined ship was closed without merging.",
     links: [{
       label: 'Open the chart',
-      href: '../index.html'
+      href: '../fleet/index.html'
     }, {
       label: 'The public tools behind it',
       href: '#feature-workshop'
     }]
-  }, /*#__PURE__*/React.createElement("p", null, "Agents do most of the typing in my own projects, and the rule covers them too. An agent\u2019s word that something is finished counts for nothing: a change needs checks that ran and, unless it is small and safe, a reviewer that never saw the author\u2019s reasoning."), /*#__PURE__*/React.createElement("p", null, "I choose what to build, set those rules, and settle what only a person should. The front page draws my public pull requests, since May 2026, as ships."))));
+  }, /*#__PURE__*/React.createElement("p", null, "Agents do most of the typing in my own projects, and the rule covers them too. An agent\u2019s word that something is finished counts for nothing: a change needs checks that ran and, unless it is small and safe, a reviewer that never saw the author\u2019s reasoning."), /*#__PURE__*/React.createElement("p", null, "I choose what to build, set those rules, and settle what only a person should. The chart of the fleet draws my public pull requests, since May 2026, as ships."))));
 };
 function LedgerRow(_ref) {
   var name = _ref.name,

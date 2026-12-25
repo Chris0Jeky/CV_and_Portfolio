@@ -118,8 +118,8 @@ window.CommonThread = function CommonThread() {
           meta="Coding agents · the rules they work under"
           image={{ src: 'images/tools/fleet-chart.webp', w: 1200, h: 1199,
             alt: 'A sea chart: small black ships, each a pull request, cross to harbours named after projects such as Alibi, Heedline and WealthLens. A few outlined ships turn back.' }}
-          caption="The front-page chart, stopped at 30 September 2026. An outlined ship was closed without merging."
-          links={[{ label: 'Open the chart', href: '../index.html' },
+          caption="The chart of the fleet, stopped at 30 September 2026. An outlined ship was closed without merging."
+          links={[{ label: 'Open the chart', href: '../fleet/index.html' },
             { label: 'The public tools behind it', href: '#feature-workshop' }]}>
           <p>
             Agents do most of the typing in my own projects, and the rule covers them too. An
@@ -127,8 +127,7 @@ window.CommonThread = function CommonThread() {
             ran and, unless it is small and safe, a reviewer that never saw the author’s reasoning.
           </p>
           <p>
-            I choose what to build, set those rules, and settle what only a person should. The front
-            page draws my public pull requests, since May 2026, as ships.
+            I choose what to build, set those rules, and settle what only a person should. The chart of the fleet draws my public pull requests, since May 2026, as ships.
           </p>
         </Plate>
       </div>
