@@ -21,6 +21,15 @@ for (const [name, port] of [['main', 8101], ['new', 8102]]) for (const width of 
   if (name === 'new') { await p.keyboard.press('Space'); await p.waitForTimeout(300); await note('space: again'); }
   console.log(name, width, calm ? 'calm' : 'motion', JSON.stringify(log), 'errors', JSON.stringify(errors)); await p.close();
 }
+for (const width of [390, 1280]) {
+  const p = await b.newPage({ viewport: { width, height: 800 } });
+  await p.goto('http://localhost:8102/results/'); const go = p.locator('[data-film] .acts button').first(), film = p.locator('[data-film] video');
+  await go.focus(); await p.waitForTimeout(900); console.log('new tabbed-to', width, await go.textContent(), await film.evaluate(v => v.paused));
+  await p.keyboard.press('Enter'); await p.waitForTimeout(400); console.log('new then enter', width, await go.textContent(), await film.evaluate(v => v.paused)); await p.close();
+  const q = await b.newPage({ viewport: { width, height: 800 } }); await q.addInitScript(() => { HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('no', 'NotAllowedError')); });
+  await q.goto('http://localhost:8102/results/'); await q.locator('[data-film] video').evaluate(v => v.scrollIntoView({ block: 'center' })); await q.waitForTimeout(900);
+  console.log('new refused', width, 'controls', await q.locator('[data-film] video').evaluate(v => v.controls), 'button shown', await q.locator('[data-film] .acts button').first().isVisible()); await q.close();
+}
 for (const width of [390, 1280]) { const seen = {};
   for (const [name, port] of [['main', 8101], ['new', 8102]]) {
     const p = await b.newPage({ viewport: { width, height: 800 }, reducedMotion: 'reduce' }); const errors = []; p.on('pageerror', e => errors.push(e.message));
