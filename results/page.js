@@ -120,11 +120,33 @@ for (const piece of document.querySelectorAll('[data-number]')) {
 // A short film: it runs once when you reach it, and rests on its last picture.
 for (const piece of document.querySelectorAll('[data-film]')) {
   const film = piece.querySelector('video'), acts = piece.querySelector('.acts');
-  const play = () => { film.currentTime = 0; film.play().catch(() => { film.controls = true; }); };
-  film.addEventListener('pause', () => { go.textContent = 'Play it again'; go.hidden = false; });
-  const go = button(calm ? `Play the film, ${piece.dataset.seconds} seconds` : 'Play it', play);
+  const initial = calm ? `Play the film, ${piece.dataset.seconds} seconds` : 'Play it';
+  let watch, handled = false;
+  const play = () => {
+    if (film.ended) film.currentTime = 0;
+    // Pressing pause before the film has started also rejects. Any other reason means that the browser will not play it
+    // for us, so its own controls take over, in the same place as the button.
+    film.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      const held = document.activeElement === go;
+      film.controls = true; go.hidden = true; if (held) film.focus();
+    });
+  };
+  const go = button(initial, () => {
+    handled = true; watch?.disconnect();
+    if (film.paused || film.ended) play(); else film.pause();
+  });
+  const label = () => {
+    go.textContent = film.ended ? 'Play it again' : !film.paused ? 'Pause the film' : film.currentTime > 0 ? 'Resume the film' : initial;
+  };
+  for (const event of ['play', 'pause', 'ended']) film.addEventListener(event, label);
   film.controls = false; acts.append(go);
   if (calm) continue;
-  const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { watch.disconnect(); go.hidden = document.activeElement !== go; play(); } }, { threshold: mostOf(film, .7) });
+  watch = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    // Someone already on the button has the choice: a film that starts under their finger would be paused by it.
+    if (!handled && document.activeElement !== go) play();
+  }, { threshold: mostOf(film, .7) });
   watch.observe(film);
 }
