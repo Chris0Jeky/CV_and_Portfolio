@@ -19,7 +19,7 @@ function scene(calm) {
     createElement: () => ({ hidden: false, addEventListener(k, f) { this[k] = f; } }) };
   runInNewContext(code, { document: doc, matchMedia: () => ({ matches: calm }), innerHeight: 800,
     IntersectionObserver: class { constructor(fn) { watch = fn; } observe() {} disconnect() { disconnected = true; } } });
-  return { film, go, listeners, enter() { if (!disconnected) watch([{ isIntersecting: true }]); } };
+  return { film, go, doc, listeners, enter() { if (!disconnected) watch([{ isIntersecting: true }]); } };
 }
 
 test('one keyboard-operable film button pauses, resumes in place and replays only after ending', () => {
@@ -42,9 +42,24 @@ test('automatic playback keeps a pause button; entering the viewport does not ov
   assert.equal(manual.film.paused, true); assert.equal(manual.film.currentTime, 1);
 });
 
-test('a rejected playback request preserves the native controls fallback', async () => {
-  const { film, go } = scene(true);
+test('a film that starts as you reach its button waits for your press', () => {
+  const { film, go, doc, enter } = scene(false);
+  doc.activeElement = go; enter();
+  assert.equal(film.paused, true);
+  go.click(); assert.equal(film.paused, false); assert.equal(go.textContent, 'Pause the film');
+});
+
+test('when the browser refuses to play, its own controls replace the button and keep the focus', async () => {
+  const { film, go, doc } = scene(true);
+  let focused = false; film.focus = () => { focused = true; }; doc.activeElement = go;
   film.play = () => Promise.reject(new Error('not allowed'));
-  go.click(); await Promise.resolve();
-  assert.equal(film.controls, true);
+  go.click(); await new Promise(setImmediate);
+  assert.equal(film.controls, true); assert.equal(go.hidden, true); assert.equal(focused, true);
+});
+
+test('a pause before the film has started keeps the button', async () => {
+  const { film, go } = scene(true);
+  film.play = () => Promise.reject(Object.assign(new Error('interrupted'), { name: 'AbortError' }));
+  go.click(); await new Promise(setImmediate);
+  assert.equal(film.controls, false); assert.equal(go.hidden, false);
 });
