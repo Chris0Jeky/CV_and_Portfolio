@@ -1,0 +1,15 @@
+name: tmp film check
+on: { push: { branches: [claude/tmp-film-check] } }
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - run: |
+          git worktree add /tmp/main origin/main
+          mkdir /tmp/pw && npm install --prefix /tmp/pw --ignore-scripts playwright-core@1.57.0
+          (cd /tmp/main && python3 -m http.server 8101 >/dev/null 2>&1 &) ; (python3 -m http.server 8102 >/dev/null 2>&1 &) ; sleep 1
+          node tmp-film-check.mjs
