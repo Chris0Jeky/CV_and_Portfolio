@@ -1,11 +1,11 @@
-import {createChart} from "./chart.js";
+import {chartCalendar, createChart} from "./chart.js";
 
 const $ = id => document.getElementById(id);
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 const DAY = 1440, START = Date.UTC(2026, 4, 1);
 const still = matchMedia("(prefers-reduced-motion: reduce)"), dark = matchMedia("(prefers-color-scheme: dark)");
 const number = n => n.toLocaleString("en-GB"), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const date = (min, how = {day: "numeric", month: "long", year: "numeric"}) => new Intl.DateTimeFormat("en-GB", {...how, timeZone: "UTC"}).format(START + min * 6e4);
+const {day: date, month} = chartCalendar(START);
 
 // ---- Day and night -------------------------------------------------------------------------
 const root = document.documentElement, night = () => (root.dataset.theme || (dark.matches ? "dark" : "light")) === "dark", repaint = [];
@@ -37,6 +37,12 @@ async function chart() {
   });
   const LAST = art.last + DAY * 2;
   range.max = Math.ceil(LAST / 60); range.step = 6;
+  // Only the pixel positions change with the viewport. The month boundaries and words do not.
+  const ticks = [];
+  for (let m = 4, t = 0; t < LAST; m++) {
+    t = (Date.UTC(2026, m, 1) - START) / 6e4;
+    ticks.push({start: t, end: (Date.UTC(2026, m + 1, 1) - START) / 6e4, shaded: Boolean(m % 2), label: month(t)});
+  }
 
   fleet.ports.forEach((p, id) => {
     const li = make("li"), b = make("button", p.name);
@@ -118,11 +124,10 @@ async function chart() {
     const X = m => m / LAST * w, most = Math.max(...art.days), foot = h - 19;
     art.days.forEach((n, d) => { const t = n / most * (foot - 8); g.fillStyle = d * DAY <= at ? ink : soft; g.fillRect(X(d * DAY), foot - t, Math.max(1, w / art.days.length - .8), t); });
     g.fillStyle = ink; g.fillRect(0, foot, w, 1); g.font = "12px 'IBM Plex Sans', sans-serif"; g.textBaseline = "middle";
-    for (let m = 4, t = 0; t < LAST; m++) {
-      t = (Date.UTC(2026, m, 1) - START) / 6e4;
-      const x = X(t), next = X((Date.UTC(2026, m + 1, 1) - START) / 6e4);
-      g.fillStyle = ink; if (m % 2) g.fillRect(x, foot + 1, Math.min(next, w) - x, 3.5);
-      g.fillStyle = muted; if (x + 22 < w) g.fillText(date(t, {month: "short"}), x + 2, foot + 12);
+    for (const tick of ticks) {
+      const x = X(tick.start), next = X(tick.end);
+      g.fillStyle = ink; if (tick.shaded) g.fillRect(x, foot + 1, Math.min(next, w) - x, 3.5);
+      g.fillStyle = muted; if (x + 22 < w) g.fillText(tick.label, x + 2, foot + 12);
     }
     const x = X(at); g.fillStyle = note; g.fillRect(x - 1, 0, 2, foot + 4); g.beginPath(); g.moveTo(x - 6, 0); g.lineTo(x + 6, 0); g.lineTo(x, 8); g.fill();
   }
