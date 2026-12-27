@@ -124,7 +124,13 @@ for (const piece of document.querySelectorAll('[data-film]')) {
   let watch, handled = false;
   const play = () => {
     if (film.ended) film.currentTime = 0;
-    film.play().catch(error => { if (error.name !== 'AbortError') film.controls = true; });
+    // Pressing pause before the film has started also rejects. Any other reason means that the browser will not play it
+    // for us, so its own controls take over, in the same place as the button.
+    film.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      const held = document.activeElement === go;
+      film.controls = true; go.hidden = true; if (held) film.focus();
+    });
   };
   const go = button(initial, () => {
     handled = true; watch?.disconnect();
@@ -139,7 +145,8 @@ for (const piece of document.querySelectorAll('[data-film]')) {
   watch = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     watch.disconnect();
-    if (!handled) play();
+    // Someone already on the button has the choice: a film that starts under their finger would be paused by it.
+    if (!handled && document.activeElement !== go) play();
   }, { threshold: mostOf(film, .7) });
   watch.observe(film);
 }
