@@ -4,6 +4,13 @@ const {PI, sin, cos, min, max, hypot, sqrt, floor, round, atan2, abs, exp} = Mat
 const clamp = (v, a = 0, b = 1) => min(b, max(a, v));
 const ease = k => k * k * (3 - 2 * k);
 
+/** Two UTC formatters for the date readout and month ticks; scrubbing must not build them per frame. */
+export function chartCalendar(start) {
+  const day = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+  const month = new Intl.DateTimeFormat("en-GB", {month: "short", timeZone: "UTC"});
+  return {day: min => day.format(start + min * 6e4), month: min => month.format(start + min * 6e4)};
+}
+
 /** A repeatable random number from 0 to 1 for a whole number and a salt. */
 export function chance(n, salt = 0) {
   let z = Math.imul(n + 1, 0x9e3779b1) ^ Math.imul(salt + 7, 0x85ebca6b);
