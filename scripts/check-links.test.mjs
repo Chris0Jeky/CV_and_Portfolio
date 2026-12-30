@@ -266,3 +266,23 @@ test('touchpoints: the bare address counts in the middle of a sentence', () => {
     assert.deepEqual(touchpoints, ['NOTES.md:1', 'NOTES.md:2', 'NOTES.md:3', 'NOTES.md:4']);
   });
 });
+
+test('shared path components are listed once per scan, without losing exact-case or directory-index checks', async t => {
+  const fs = (await import('node:fs')).default;
+  const { syncBuiltinESMExports } = await import('node:module');
+  const original = fs.readdirSync, counts = new Map();
+  const spy = t.mock.method(fs, 'readdirSync', function (where, ...args) {
+    counts.set(where, (counts.get(where) ?? 0) + 1);
+    return original(where, ...args);
+  });
+  syncBuiltinESMExports();
+  try {
+    const anchors = '<a href="project/cards/example.html">one</a><a href="project/cards/">cards</a>';
+    withSite(site({ 'index.html': page(anchors.repeat(30) + '<a href="project/Cards/">bad</a>'),
+      'project/cards/index.html': page(''), 'project/cards/example.html': page('') }), result => {
+      assert.equal(result.checked, 61); assert.equal(result.broken.length, 1);
+      assert.match(result.broken[0], /project\/Cards/);
+      assert.ok([...counts.values()].every(n => n <= 2), 'at most one walk and one lookup per directory');
+    });
+  } finally { spy.mock.restore(); syncBuiltinESMExports(); }
+});
