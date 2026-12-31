@@ -12,7 +12,7 @@ var LEDGER = [{
   name: 'Loomward',
   kind: 'file map · prototype',
   href: '#tool-loomward',
-  proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It does not move, rename or delete your files.',
+  proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It reads only the folders you pick, and does not move, rename or delete your files.',
   open: {
     label: 'Try a sketch of it',
     href: '../loomward/'
@@ -131,7 +131,7 @@ window.CommonThread = function CommonThread() {
       label: 'Repo',
       href: 'https://github.com/Chris0Jeky/Loomward'
     }]
-  }, /*#__PURE__*/React.createElement("p", null, "Is your disk full? Loomward shows which folders take the room, what could move to another drive, and which files have the same content. Where it could not look it says so instead of showing a zero."), /*#__PURE__*/React.createElement("p", null, "It does not move, rename or delete your files. The Windows builds are unsigned and early."), /*#__PURE__*/React.createElement("p", null, "Newest, in the nightly test builds: \u201CIf it were gone\u201D. Take a folder away and it says what you would really lose, counting a file as safe only after comparing it with its copy byte by byte.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "Is your disk full? Pick the folders to look at, and Loomward shows what takes the room and which files have the same content. Where it could not look it says so instead of showing a zero."), /*#__PURE__*/React.createElement("p", null, "It does not move, rename or delete your files. The Windows builds are unsigned and early."), /*#__PURE__*/React.createElement("p", null, "Newest, in the nightly test builds: \u201CMake room\u201D proposes what could move to another drive, and you do the moving. \u201CIf it were gone\u201D takes a folder away and says what you would really lose, counting a file as safe only after comparing it with its copy byte by byte.")), /*#__PURE__*/React.createElement("div", {
     className: "plate-pair"
   }, /*#__PURE__*/React.createElement(Plate, {
     id: "tool-studio",

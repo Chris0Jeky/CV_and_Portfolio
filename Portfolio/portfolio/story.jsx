@@ -6,7 +6,7 @@
 // Check it there before changing a word.
 const LEDGER = [
   { name: 'Loomward', kind: 'file map · prototype', href: '#tool-loomward',
-    proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It does not move, rename or delete your files.',
+    proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It reads only the folders you pick, and does not move, rename or delete your files.',
     open: { label: 'Try a sketch of it', href: '../loomward/' } },
   { name: 'Taskdeck', kind: 'task board · beta', href: '#feature-taskdeck',
     proof: 'Turns a pasted email or a loose note into a drafted change to your board. The draft waits until you click apply.',
@@ -66,15 +66,16 @@ window.CommonThread = function CommonThread() {
             { label: 'Windows test builds', href: 'https://github.com/Chris0Jeky/Loomward/releases' },
             { label: 'Repo', href: 'https://github.com/Chris0Jeky/Loomward' }]}>
           <p>
-            Is your disk full? Loomward shows which folders take the room, what could move to
-            another drive, and which files have the same content. Where it could not look it says
-            so instead of showing a zero.
+            Is your disk full? Pick the folders to look at, and Loomward shows what takes the room
+            and which files have the same content. Where it could not look it says so instead of
+            showing a zero.
           </p>
           <p>
             It does not move, rename or delete your files. The Windows builds are unsigned and early.
           </p>
           <p>
-            Newest, in the nightly test builds: “If it were gone”. Take a folder away and it says what you would really lose,
+            Newest, in the nightly test builds: “Make room” proposes what could move to another drive, and you do the moving.
+            “If it were gone” takes a folder away and says what you would really lose,
             counting a file as safe only after comparing it with its copy byte by byte.
           </p>
         </Plate>
