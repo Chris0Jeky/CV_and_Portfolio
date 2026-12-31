@@ -12,7 +12,7 @@ var LEDGER = [{
   name: 'Loomward',
   kind: 'file map · prototype',
   href: '#tool-loomward',
-  proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It reads only the folders you pick, and does not move, rename or delete your files.',
+  proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It scans only the folders you pick, and does not move, rename or delete your files.',
   open: {
     label: 'Try a sketch of it',
     href: '../loomward/'

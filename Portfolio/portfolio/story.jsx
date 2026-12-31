@@ -6,7 +6,7 @@
 // Check it there before changing a word.
 const LEDGER = [
   { name: 'Loomward', kind: 'file map · prototype', href: '#tool-loomward',
-    proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It reads only the folders you pick, and does not move, rename or delete your files.',
+    proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It scans only the folders you pick, and does not move, rename or delete your files.',
     open: { label: 'Try a sketch of it', href: '../loomward/' } },
   { name: 'Taskdeck', kind: 'task board · beta', href: '#feature-taskdeck',
     proof: 'Turns a pasted email or a loose note into a drafted change to your board. The draft waits until you click apply.',
