@@ -17,7 +17,7 @@ new MutationObserver(label).observe(root, {attributeFilter: ["data-theme"]});
 
 // ---- The chart ---------------------------------------------------------------------------------
 const PLACES = {
-  "local-asset-studio": "A workshop for making images on one PC.", NavSentinel: "A browser guard, once called NavSentinel.", Loomward: "A memory for the files on your PC.",
+  "local-asset-studio": "A workshop for making images on one PC.", NavSentinel: "A browser guard, once called NavSentinel.", Loomward: "Shows what fills your disk.",
   Alibi: "A cabinet of logic puzzles.", "wealthlens-hq": "Charts of wealth in Britain, with their sources.", "agent-harness": "The rules the fleet sails by.",
   "developer-lens": "Looks back over a body of work.", CommitAtlas: "Pictures of GitHub work, with sources.", MDviewer: "A Markdown reader with careful PDFs."
 };
