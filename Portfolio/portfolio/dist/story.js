@@ -12,7 +12,7 @@ var LEDGER = [{
   name: 'Loomward',
   kind: 'file map · prototype',
   href: '#tool-loomward',
-  proof: 'Maps the folders you pick and marks what it could not read, instead of guessing. It does not move, rename or delete your files.',
+  proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It does not move, rename or delete your files.',
   open: {
     label: 'Try a sketch of it',
     href: '../loomward/'
@@ -131,7 +131,7 @@ window.CommonThread = function CommonThread() {
       label: 'Repo',
       href: 'https://github.com/Chris0Jeky/Loomward'
     }]
-  }, /*#__PURE__*/React.createElement("p", null, "What is this file part of, where does it live, and may anything act on it? Most disk tools blur the three. Loomward keeps them apart, and where it could not look it says so instead of showing a zero."), /*#__PURE__*/React.createElement("p", null, "It does not move, rename or delete your files. The Windows builds are unsigned and early."), /*#__PURE__*/React.createElement("p", null, "Newest, in the nightly test builds: \u201CIf it were gone\u201D. Take a folder away and it says what you would really lose, counting a file as safe only after comparing it with its copy byte by byte.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "Is your disk full? Loomward shows which folders take the room, what could move to another drive, and which files have the same content. Where it could not look it says so instead of showing a zero."), /*#__PURE__*/React.createElement("p", null, "It does not move, rename or delete your files. The Windows builds are unsigned and early."), /*#__PURE__*/React.createElement("p", null, "Newest, in the nightly test builds: \u201CIf it were gone\u201D. Take a folder away and it says what you would really lose, counting a file as safe only after comparing it with its copy byte by byte.")), /*#__PURE__*/React.createElement("div", {
     className: "plate-pair"
   }, /*#__PURE__*/React.createElement(Plate, {
     id: "tool-studio",

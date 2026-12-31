@@ -6,7 +6,7 @@
 // Check it there before changing a word.
 const LEDGER = [
   { name: 'Loomward', kind: 'file map · prototype', href: '#tool-loomward',
-    proof: 'Maps the folders you pick and marks what it could not read, instead of guessing. It does not move, rename or delete your files.',
+    proof: 'Is your disk full? See what fills it, and what you would lose if a folder were gone. It does not move, rename or delete your files.',
     open: { label: 'Try a sketch of it', href: '../loomward/' } },
   { name: 'Taskdeck', kind: 'task board · beta', href: '#feature-taskdeck',
     proof: 'Turns a pasted email or a loose note into a drafted change to your board. The draft waits until you click apply.',
@@ -66,8 +66,8 @@ window.CommonThread = function CommonThread() {
             { label: 'Windows test builds', href: 'https://github.com/Chris0Jeky/Loomward/releases' },
             { label: 'Repo', href: 'https://github.com/Chris0Jeky/Loomward' }]}>
           <p>
-            What is this file part of, where does it live, and may anything act on it? Most disk
-            tools blur the three. Loomward keeps them apart, and where it could not look it says
+            Is your disk full? Loomward shows which folders take the room, what could move to
+            another drive, and which files have the same content. Where it could not look it says
             so instead of showing a zero.
           </p>
           <p>
