@@ -75,23 +75,17 @@ function decodeComponents(path) {
 // Pages serve from a case-sensitive file system, but Windows and macOS checkouts are not, so a mis-cased link works
 // locally and 404s live. Compare each component's spelling with its parent's listing; a directory needs an index.html,
 // and an address that ends in a slash needs a directory.
-function resolvesExactly(root, resolved, asDirectory) {
+function resolvesExactly(root, resolved, asDirectory, directoryEntries) {
   const where = relative(root, resolved);
   if (where === '..' || where.startsWith(`..${sep}`) || isAbsolute(where)) return false;
   let current = root;
   for (const part of where ? where.split(sep) : []) {
-    let listing;
-    try {
-      listing = readdirSync(current);
-    } catch {
-      return false;
-    }
-    if (!listing.includes(part)) return false;
+    if (!directoryEntries(current)?.has(part)) return false;
     current = join(current, part);
   }
   if (!existsSync(current)) return false;
   if (!statSync(current).isDirectory()) return !asDirectory;
-  return readdirSync(current).includes('index.html') && statSync(join(current, 'index.html')).isFile();
+  return Boolean(directoryEntries(current)?.has('index.html')) && statSync(join(current, 'index.html')).isFile();
 }
 
 export function checkSite(rootDir) {
@@ -100,6 +94,15 @@ export function checkSite(rootDir) {
   const files = walk(root);
   const html = files.filter(path => path.endsWith('.html'));
 
+  // One snapshot per check, populated only for directories a link actually uses. A new check sees edits.
+  const listings = new Map();
+  const directoryEntries = path => {
+    if (!listings.has(path)) {
+      try { listings.set(path, new Set(readdirSync(path))); }
+      catch { listings.set(path, null); }
+    }
+    return listings.get(path);
+  };
   const broken = [];
   let checked = 0;
   for (const file of html) {
@@ -118,7 +121,7 @@ export function checkSite(rootDir) {
         broken.push(`${rel(file)}: "${target}" ${parts}`);
         continue;
       }
-      if (!resolvesExactly(root, resolve(dirname(file), ...parts), ['', '.', '..'].includes(parts.at(-1)))) {
+      if (!resolvesExactly(root, resolve(dirname(file), ...parts), ['', '.', '..'].includes(parts.at(-1)), directoryEntries)) {
         broken.push(`${rel(file)}: "${target}" does not resolve to a file in the repository (exact case, directory needs index.html)`);
       }
     }
